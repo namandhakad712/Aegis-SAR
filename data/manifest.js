@@ -92,7 +92,7 @@ window.AEGIS_MANIFEST = {
   {
    "id": "seg009_033035",
    "caseType": "REVISIT_PAIR",
-   "region": "Indo-Myanmar border highlands (frame 141 A, segment 009)",
+   "region": "Ayeyarwady (Irrawaddy) river basin lowlands, Myanmar (between Mandalay and Yangon, ~100 km NNW of Yangon) (frame 141 A, segment 009)",
    "t0": {
     "granuleId": "NISAR_L2_PR_GCOV_033_141_A_009_4005_DHDH_A_20261021T231054_20261021T231059_P05036_N_P_J_001",
     "utc": "2026-10-21T23:10:54.000000000"
@@ -4688,6 +4688,12 @@ window.AEGIS_MANIFEST = {
     "discreteMax_m2": 50000.0,
     "interpretation": "broad regional CPR patches (51 patches, 9,360,000 m2 total = ~0.18 km2 avg per patch) = surface-state shift between epochs (post-monsoon drying regime); discrete small-area candidates are the tip-and-cue targets pending persistence re-lock (dual-period rule needs a 3rd epoch)"
    },
+   "caseClass": "RIVERINE_CONFOUNDER_LIBRARY",
+   "geoVerdict": {
+    "in_country": "MYANMAR",
+    "nearest_indian_mainland_border_km": 727.4,
+    "border_relevance": "NONE \u2014 AOI is ~800 km from the India-Myanmar border and outside India entirely; the 454 flagged clusters are river-corridor change processes (channel migration, sandbar / vegetation dynamics) and are retained deliberately as a confounder library for gate calibration."
+   },
    "evidenceMap": "assets/cases/seg009_033035_maps.png",
    "rulesVerdicts": [
     {
@@ -4710,6 +4716,420 @@ window.AEGIS_MANIFEST = {
    ]
   }
  ],
- "generatedUtc": "2026-12-23T14:48:26.216625Z",
- "honesty": "Every number comes from real NISAR HDF5 pixels or the live CMR catalog. Bhoonidhi S-band is geo-gated and reported as unreachable \u2014 never faked. Pending lists are never promoted."
+ "taskingQueue": {
+  "status": "QUEUED \u2014 awaiting operator Earthdata JWT reissue to fetch+process",
+  "zones": {
+   "INDIA_MYANMAR_EAST": {
+    "desc": "Mizoram/Manipur/Nagaland border sector",
+    "bbox": "92.6,21.9,94.9,25.5",
+    "collections": {
+     "GCOV": {
+      "hits": 75,
+      "top": [
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_141_A_014_4005_DHDH_A_20261220T231315_20261220T231349_P05036_N_F_J_001",
+        "time": "2026-12-20T23:13:15.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_141_A_013_4005_DHDH_A_20261220T231241_20261220T231316_P05036_N_F_J_001",
+        "time": "2026-12-20T23:12:41.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_141_A_012_4005_DHDH_A_20261220T231208_20261220T231242_P05036_N_F_J_001",
+        "time": "2026-12-20T23:12:08.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_091_D_076_4005_DHDH_A_20261217T123423_20261217T123458_P05036_N_F_J_001",
+        "time": "2026-12-17T12:34:23.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_091_D_075_4005_DHDH_A_20261217T123350_20261217T123424_P05036_N_F_J_001",
+        "time": "2026-12-17T12:33:50.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_062_D_078_4005_DHDH_A_20261215T121851_20261215T121926_P05036_N_F_J_001",
+        "time": "2026-12-15T12:18:51.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_062_D_077_4005_DHDH_A_20261215T121818_20261215T121852_P05036_N_F_J_001",
+        "time": "2026-12-15T12:18:18.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_062_D_076_4005_DHDH_A_20261215T121744_20261215T121819_P05036_N_F_J_001",
+        "time": "2026-12-15T12:17:44.000Z"
+       }
+      ]
+     },
+     "GUNW": {
+      "hits": 73,
+      "top": [
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_091_D_076_038_2000_SH_20261205T123423_20261205T123457_20261217T123423_20261217T123458_P05036_N_F_J_001",
+        "time": "2026-12-05T12:34:23.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_091_D_075_038_2000_SH_20261205T123349_20261205T123424_20261217T123350_20261217T123424_P05036_N_F_J_001",
+        "time": "2026-12-05T12:33:49.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_062_D_078_038_2000_SH_20261203T121851_20261203T121925_20261215T121851_20261215T121926_P05036_N_F_J_001",
+        "time": "2026-12-03T12:18:51.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_062_D_077_038_2000_SH_20261203T121817_20261203T121852_20261215T121818_20261215T121852_P05036_N_F_J_001",
+        "time": "2026-12-03T12:18:17.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_062_D_076_038_2000_SH_20261203T121744_20261203T121818_20261215T121744_20261215T121819_P05036_N_F_J_001",
+        "time": "2026-12-03T12:17:44.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_040_A_015_038_4000_SH_20261201T230528_20261201T230603_20261213T230529_20261213T230604_P05036_N_F_J_001",
+        "time": "2026-12-01T23:05:28.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_040_A_014_038_4000_SH_20261201T230455_20261201T230529_20261213T230455_20261213T230530_P05036_N_F_J_001",
+        "time": "2026-12-01T23:04:55.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_040_A_013_038_4000_SH_20261201T230421_20261201T230456_20261213T230422_20261213T230456_P05036_N_F_J_001",
+        "time": "2026-12-01T23:04:21.000Z"
+       }
+      ]
+     }
+    }
+   },
+   "ARUNACHAL_EAST": {
+    "desc": "Arunachal Pradesh eastern sector",
+    "bbox": "94.2,26.9,97.0,29.2",
+    "collections": {
+     "GCOV": {
+      "hits": 62,
+      "top": [
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_134_D_075_2005_QPDH_A_20261220T120851_20261220T120914_P05036_N_P_J_001",
+        "time": "2026-12-20T12:08:51.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_134_D_075_2005_DHDH_M_20261220T120851_20261220T120926_P05036_N_F_J_001",
+        "time": "2026-12-20T12:08:51.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_112_A_016_4005_DHDH_A_20261218T225743_20261218T225818_P05036_N_F_J_001",
+        "time": "2026-12-18T22:57:43.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_112_A_015_4005_DHDH_A_20261218T225710_20261218T225744_P05036_N_F_J_001",
+        "time": "2026-12-18T22:57:10.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_062_D_075_4005_DHDH_A_20261215T121711_20261215T121745_P05036_N_F_J_001",
+        "time": "2026-12-15T12:17:11.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_062_D_074_4005_DHDH_A_20261215T121637_20261215T121712_P05036_N_F_J_001",
+        "time": "2026-12-15T12:16:37.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_040_A_016_4005_DHDH_A_20261213T230603_20261213T230637_P05036_N_F_J_001",
+        "time": "2026-12-13T23:06:03.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_040_A_015_4005_DHDH_A_20261213T230529_20261213T230604_P05036_N_F_J_001",
+        "time": "2026-12-13T23:05:29.000Z"
+       }
+      ]
+     },
+     "GUNW": {
+      "hits": 60,
+      "top": [
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_062_D_075_038_2000_SH_20261203T121710_20261203T121745_20261215T121711_20261215T121745_P05036_N_F_J_001",
+        "time": "2026-12-03T12:17:10.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_062_D_074_038_2000_SH_20261203T121637_20261203T121711_20261215T121637_20261215T121712_P05036_N_F_J_001",
+        "time": "2026-12-03T12:16:37.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_040_A_016_038_4000_SH_20261201T230602_20261201T230637_20261213T230603_20261213T230637_P05036_N_F_J_001",
+        "time": "2026-12-01T23:06:02.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_040_A_015_038_4000_SH_20261201T230528_20261201T230603_20261213T230529_20261213T230604_P05036_N_F_J_001",
+        "time": "2026-12-01T23:05:28.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_011_A_016_038_4000_SH_20261129T224923_20261129T224958_20261211T224924_20261211T224958_P05036_N_F_J_001",
+        "time": "2026-11-29T22:49:23.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_011_A_015_038_4000_SH_20261129T224850_20261129T224924_20261211T224850_20261211T224925_P05036_N_F_J_001",
+        "time": "2026-11-29T22:48:50.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_036_163_D_075_037_2000_SH_20261128T122529_20261128T122604_20261210T122530_20261210T122604_P05036_N_F_J_001",
+        "time": "2026-11-28T12:25:29.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_036_163_D_074_037_2000_SH_20261128T122455_20261128T122530_20261210T122456_20261210T122531_P05036_N_F_J_001",
+        "time": "2026-11-28T12:24:55.000Z"
+       }
+      ]
+     }
+    }
+   },
+   "LADAKH_NORTH": {
+    "desc": "Ladakh high-altitude sector",
+    "bbox": "75.8,32.6,80.3,35.4",
+    "collections": {
+     "GCOV": {
+      "hits": 124,
+      "top": [
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_135_D_072_2005_QPDH_A_20261220T134703_20261220T134734_P05036_N_F_J_001",
+        "time": "2026-12-20T13:47:03.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_135_D_071_2005_QPDH_A_20261220T134630_20261220T134704_P05036_N_F_J_001",
+        "time": "2026-12-20T13:46:30.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_135_D_070_2005_QPDH_A_20261220T134615_20261220T134631_P05036_N_P_J_001",
+        "time": "2026-12-20T13:46:15.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_135_D_070_2005_DHDH_M_20261220T134556_20261220T134631_P05036_N_F_J_001",
+        "time": "2026-12-20T13:45:56.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_127_A_020_4005_DHDH_A_20261219T235814_20261219T235823_P05036_N_P_J_001",
+        "time": "2026-12-19T23:58:14.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_127_A_020_2005_DHDH_M_20261219T235814_20261219T235849_P05036_N_F_J_001",
+        "time": "2026-12-19T23:58:14.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_127_A_019_4005_DHDH_A_20261219T235740_20261219T235815_P05036_N_F_J_001",
+        "time": "2026-12-19T23:57:40.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_127_A_018_4005_DHDH_A_20261219T235706_20261219T235741_P05036_N_F_J_001",
+        "time": "2026-12-19T23:57:06.000Z"
+       }
+      ]
+     },
+     "GUNW": {
+      "hits": 105,
+      "top": [
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_055_A_019_038_4000_SH_20261203T000559_20261203T000634_20261215T000600_20261215T000634_P05036_N_F_J_001",
+        "time": "2026-12-03T00:05:59.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_055_A_018_038_4000_SH_20261203T000525_20261203T000600_20261215T000526_20261215T000601_P05036_N_F_J_001",
+        "time": "2026-12-03T00:05:25.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_034_D_072_038_2000_SH_20261201T133843_20261201T133918_20261213T133844_20261213T133919_P05036_N_F_J_001",
+        "time": "2026-12-01T13:38:43.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_034_D_071_038_2000_SH_20261201T133810_20261201T133844_20261213T133810_20261213T133845_P05036_N_F_J_001",
+        "time": "2026-12-01T13:38:10.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_034_D_070_038_2000_SH_20261201T133736_20261201T133811_20261213T133736_20261213T133811_P05036_N_F_J_001",
+        "time": "2026-12-01T13:37:36.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_026_A_020_038_4000_SH_20261130T234954_20261130T235010_20261212T234955_20261212T235011_P05036_N_P_J_001",
+        "time": "2026-11-30T23:49:54.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_026_A_020_038_2000_SH_20261130T234954_20261130T235029_20261212T234955_20261212T235029_P05036_N_F_J_001",
+        "time": "2026-11-30T23:49:54.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_026_A_019_038_4000_SH_20261130T234920_20261130T234955_20261212T234921_20261212T234956_P05036_N_F_J_001",
+        "time": "2026-11-30T23:49:20.000Z"
+       }
+      ]
+     }
+    }
+   },
+   "THAR_WEST": {
+    "desc": "Thar desert / Rajasthan western sector",
+    "bbox": "68.2,24.2,71.8,29.5",
+    "collections": {
+     "GCOV": {
+      "hits": 126,
+      "top": [
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_142_A_015_4005_DHDH_A_20261221T005342_20261221T005416_P05036_N_F_J_001",
+        "time": "2026-12-21T00:53:42.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_142_A_014_4005_DHDH_A_20261221T005308_20261221T005343_P05036_N_F_J_001",
+        "time": "2026-12-21T00:53:08.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_135_D_076_2005_QPDH_A_20261220T134918_20261220T134954_P05036_N_F_J_001",
+        "time": "2026-12-20T13:49:18.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_135_D_075_2005_QPDH_A_20261220T134844_20261220T134919_P05036_N_F_J_001",
+        "time": "2026-12-20T13:48:44.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_113_A_017_4005_DHDH_A_20261219T003810_20261219T003845_P05036_N_F_J_001",
+        "time": "2026-12-19T00:38:10.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_113_A_016_4005_DHDH_A_20261219T003736_20261219T003811_P05036_N_F_J_001",
+        "time": "2026-12-19T00:37:36.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_113_A_015_4005_DHDH_A_20261219T003703_20261219T003737_P05036_N_F_J_001",
+        "time": "2026-12-19T00:37:03.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_113_A_014_4005_DHDH_A_20261219T003629_20261219T003704_P05036_N_F_J_001",
+        "time": "2026-12-19T00:36:29.000Z"
+       }
+      ]
+     },
+     "GUNW": {
+      "hits": 117,
+      "top": [
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_092_D_075_038_2000_SH_20261205T141342_20261205T141417_20261217T141343_20261217T141417_P05036_N_F_J_001",
+        "time": "2026-12-05T14:13:42.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_092_D_074_038_2000_SH_20261205T141309_20261205T141343_20261217T141309_20261217T141344_P05036_N_F_J_001",
+        "time": "2026-12-05T14:13:09.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_092_D_073_038_2000_SH_20261205T141235_20261205T141310_20261217T141235_20261217T141310_P05036_N_F_J_001",
+        "time": "2026-12-05T14:12:35.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_063_D_076_038_2000_SH_20261203T135737_20261203T135811_20261215T135737_20261215T135812_P05036_N_F_J_001",
+        "time": "2026-12-03T13:57:37.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_063_D_075_038_2000_SH_20261203T135703_20261203T135738_20261215T135704_20261215T135738_P05036_N_F_J_001",
+        "time": "2026-12-03T13:57:03.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_063_D_074_038_2000_SH_20261203T135630_20261203T135704_20261215T135630_20261215T135705_P05036_N_F_J_001",
+        "time": "2026-12-03T13:56:30.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_041_A_016_038_4000_SH_20261202T004555_20261202T004630_20261214T004556_20261214T004630_P05036_N_F_J_001",
+        "time": "2026-12-02T00:45:55.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_041_A_015_038_4000_SH_20261202T004522_20261202T004556_20261214T004522_20261214T004557_P05036_N_F_J_001",
+        "time": "2026-12-02T00:45:22.000Z"
+       }
+      ]
+     }
+    }
+   },
+   "RANN_WEST": {
+    "desc": "Rann of Kachchh western sector",
+    "bbox": "68.4,22.9,71.2,24.6",
+    "collections": {
+     "GCOV": {
+      "hits": 67,
+      "top": [
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_142_A_014_4005_DHDH_A_20261221T005308_20261221T005343_P05036_N_F_J_001",
+        "time": "2026-12-21T00:53:08.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_142_A_013_4005_DHDH_A_20261221T005233_20261221T005309_P05036_N_F_J_001",
+        "time": "2026-12-21T00:52:33.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_135_D_077_2005_QPDH_A_20261220T134957_20261220T135026_P05036_N_F_J_001",
+        "time": "2026-12-20T13:49:57.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_135_D_076_2005_QPDH_A_20261220T134918_20261220T134954_P05036_N_F_J_001",
+        "time": "2026-12-20T13:49:18.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_113_A_014_4005_DHDH_A_20261219T003629_20261219T003704_P05036_N_F_J_001",
+        "time": "2026-12-19T00:36:29.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_113_A_013_4005_DHDH_A_20261219T003556_20261219T003630_P05036_N_F_J_001",
+        "time": "2026-12-19T00:35:56.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_063_D_077_4005_DHDH_A_20261215T135811_20261215T135846_P05036_N_F_J_001",
+        "time": "2026-12-15T13:58:11.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GCOV_038_063_D_076_4005_DHDH_A_20261215T135801_20261215T135812_P05036_N_P_J_001",
+        "time": "2026-12-15T13:58:01.000Z"
+       }
+      ]
+     },
+     "GUNW": {
+      "hits": 62,
+      "top": [
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_063_D_077_038_2000_SH_20261203T135810_20261203T135845_20261215T135811_20261215T135846_P05036_N_F_J_001",
+        "time": "2026-12-03T13:58:10.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_063_D_076_038_2000_SH_20261203T135737_20261203T135811_20261215T135737_20261215T135812_P05036_N_F_J_001",
+        "time": "2026-12-03T13:57:37.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_041_A_014_038_4000_SH_20261202T004448_20261202T004523_20261214T004449_20261214T004523_P05036_N_F_J_001",
+        "time": "2026-12-02T00:44:48.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_037_041_A_013_038_4000_SH_20261202T004414_20261202T004449_20261214T004415_20261214T004450_P05036_N_F_J_001",
+        "time": "2026-12-02T00:44:14.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_036_164_D_076_037_2000_SH_20261128T140556_20261128T140630_20261210T140553_20261210T140631_P05036_N_F_J_001",
+        "time": "2026-11-28T14:05:56.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_036_142_A_014_037_4000_SH_20261127T005307_20261127T005341_20261209T005307_20261209T005342_P05036_N_F_J_001",
+        "time": "2026-11-27T00:53:07.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_036_142_A_013_037_4000_SH_20261127T005232_20261127T005308_20261209T005233_20261209T005308_P05036_N_F_J_001",
+        "time": "2026-11-27T00:52:32.000Z"
+       },
+       {
+        "granuleId": "NISAR_L2_PR_GUNW_036_135_D_077_037_2000_SH_20261126T134954_20261126T135025_20261208T134957_20261208T135026_P05036_N_F_J_001",
+        "time": "2026-11-26T13:49:54.000Z"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "generatedUtc": "2026-12-23T15:46:53.038907+00:00",
+ "engineGitSha": "dev",
+ "honesty": {
+  "items": [
+   "Every number comes from real NISAR HDF5 pixels or the live CMR catalog \u2014 zero synthetic values.",
+   "Bhoonidhi S-band is DNS-geo-gated from non-India egress and reported as unreachable \u2014 never faked.",
+   "Pending single-pair candidates are never promoted; Gate-3 dual-period persistence is required.",
+   "Out-of-country confounder cases are labeled RIVERINE_CONFOUNDER_LIBRARY and never presented as border findings.",
+   "NISAR L1/L2 latency is 36-72h on a 12-day repeat \u2014 this is STRATEGIC PATTERN-OF-LIFE / EOB, not live tracking."
+  ]
+ }
 };

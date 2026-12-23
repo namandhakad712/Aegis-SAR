@@ -1,634 +1,242 @@
-/* AEGIS EVIDENCE ARCHIVE — MAIN APPLICATION
-   Renders every section from window.AEGIS_MANIFEST. No invented data:
-   missing fields render as em dash. GSAP for motion, three.js for terrain.
-*/
+/* AEGIS EVIDENCE ARCHIVE — map-first app.
+   Every rendered value comes from window.AEGIS_MANIFEST (real processed NISAR
+   artifacts). Missing fields render as em dash. No synthetic fallbacks. */
+(function () {
+  'use strict';
 
-import { M, REDUCED, FINE_POINTER, fmtInt, fmtVal, esc, sumField, pathGet, clamp } from './util.js';
-import { initHero } from './hero.js';
-import { initDossier, openDossier } from './dossier.js';
+  var M = window.AEGIS_MANIFEST;
 
-/* ------------------------------------------------------------------ */
-/* boot                                                                */
-/* ------------------------------------------------------------------ */
-
-if (!window.gsap || REDUCED){
-  document.documentElement.classList.remove('js');
-}
-if (window.gsap && window.ScrollTrigger && !REDUCED){
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-let terrainAPI = null;
-
-function fail(msg){
-  const el = document.getElementById('hero-status');
-  if (el) el.textContent = msg;
-  document.documentElement.classList.remove('js');
-}
-
-async function main(){
-  if (!M){
-    fail('DATA SOURCE UNAVAILABLE \u2014 manifest.js DID NOT DEFINE window.AEGIS_MANIFEST. NOTHING WILL BE FAKED.');
-    return;
-  }
-
-  renderHero();
-  renderOperations();
-  initTerrainWhenVisible();   // deferred: three.js loads when #stage nears viewport
-  renderEvidence();
-  renderMethod();
-  renderProvenance();
-  initDossier({ toast: showToast, getTerrain: () => terrainAPI });
-  initCursor();
-  initProgress();
-  if (window.gsap && window.ScrollTrigger && !REDUCED){
-    initMotion();
-  } else {
-    finishStatic();
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* HERO                                                                */
-/* ------------------------------------------------------------------ */
-
-function renderHero(){
-  const cases = M.cases || [];
-  const c0 = cases[0] || {};
-
-  const eyebrow = document.getElementById('hero-eyebrow-text');
-  if (eyebrow) eyebrow.textContent = (M.mission && M.mission.platform ? M.mission.platform : 'AEGIS-SAR')
-    + ' // DUAL-BAND L+S FOPEN';
-
-  const sub = document.getElementById('hero-subtitle');
-  if (sub) sub.textContent = (M.mission && M.mission.subtitle) ? M.mission.subtitle : '\u2014';
-
-  const st = document.getElementById('hero-status');
-  if (st){
-    const mi = M.mission || {};
-    const item = (k, v) => k + ' <b>' + esc(v !== undefined && v !== null ? v : '\u2014') + '</b>';
-    const parts = [
-      item('SENSOR', mi.sensor),
-      item('COLLECTION', mi.collection),
-      item('CRID', mi.crid),
-      item('RECORD GENERATED', M.generatedUtc),
-    ];
-    st.innerHTML = parts.join('<span class="sep">//</span>');
-  }
-
-  const side = document.getElementById('hero-side');
-  if (side){
-    const g = c0.grid || {};
-    const p = c0.physics || {};
-    const bits = [];
-    if (g.epsg !== undefined) bits.push('EPSG ' + fmtVal(g.epsg));
-    if (g.pixelM !== undefined) bits.push(fmtVal(g.pixelM) + ' M PIXEL GRID');
-    if (p.zFlag !== undefined) bits.push('MAD Z > ' + fmtVal(p.zFlag));
-    if (Array.isArray(p.annulus_m) && p.annulus_m.length === 2){
-      bits.push('ANNULUS ' + fmtInt(p.annulus_m[0]) + '\u2013' + fmtInt(p.annulus_m[1]) + ' M');
-    }
-    side.textContent = bits.join(' \u00B7 ');
-  }
-
-  initHero(document.getElementById('hero-gl'), REDUCED);
-
-  /* bottom-right telemetry — same real aggregates as the operations strip */
-  const tele = document.getElementById('hero-tele');
-  if (tele){
-    const cs = (M.cases || []);
-    const f = sumField(cs, 'flaggedCount');
-    const r = sumField(cs, 'regime.broadPatchCount');
-    const s = sumField(cs, 'regime.lowSnrFlagCount');
-    tele.innerHTML =
-      'FLAGGED <b>' + (f !== null ? fmtInt(f) : '\u2014') + '</b><br>' +
-      'REGIME <span class="t-amber">' + (r !== null ? fmtInt(r) : '\u2014') + '</span><br>' +
-      'LOW-SNR <span class="t-red">' + (s !== null ? fmtInt(s) : '\u2014') + '</span><br>' +
-      'CASE FILES <b>' + fmtInt(cs.length) + '</b>';
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* OPERATIONS                                                          */
-/* ------------------------------------------------------------------ */
-
-function renderOperations(){
-  const cases = (M.cases || []).filter(c => c && (c.flaggedClusters || c.flaggedCount !== undefined));
-  const grid = document.getElementById('operations-sub');
-  if (grid){
-    grid.textContent = 'SOURCE: ' + ((M.mission && M.mission.collection) || '\u2014')
-      + ' \u00B7 CRID ' + ((M.mission && M.mission.crid) || '\u2014')
-      + ' \u00B7 COUNTS AGGREGATED FROM ' + cases.length + ' CASE FILE'
-      + (cases.length === 1 ? '' : 'S') + ' ON RECORD';
-  }
-
-  const candidates = sumField(cases, 'flaggedCount');
-  const area = sumField(cases, 'flaggedAreaTotalM2');
-  const pixels = sumField(cases, 'validPixels');
-  const looks = (cases.length === 1) ? cases[0].meanNumberOfLooks : undefined;
-  const regimePatches = sumField(cases, 'regime.broadPatchCount');
-  const lowSnr = sumField(cases, 'regime.lowSnrFlagCount');
-
-  els('.stat-block').forEach((b, i) => { b.dataset.index = '0' + (i + 1); });
-
-  countTo('stat-candidates', candidates, fmtInt);
-  countTo('stat-area', area, fmtInt);
-  countTo('stat-pixels', pixels, fmtInt);
-  countTo('stat-looks', looks, (v) => Number(v).toFixed(2));
-
-  const nc = document.getElementById('note-candidates');
-  if (nc){
-    nc.textContent = cases.length === 1
-      ? 'discrete candidates \u00B7 single case file on record'
-      : 'summed discrete candidates across ' + cases.length + ' case files';
-  }
-
-  countTo('triple-candidates', candidates, fmtInt);
-  countTo('triple-regime', regimePatches, fmtInt);
-  countTo('triple-lowsnr', lowSnr, fmtInt);
-
-  const snr = cases.length === 1 ? pathGet(cases[0], 'regime.snrFloorDb') : undefined;
-  const nl = document.getElementById('note-lowsnr');
-  if (nl){
-    nl.textContent = 'edge flags below SNR floor'
-      + (snr !== undefined && snr !== null ? ' ' + fmtVal(snr) + ' dB' : '')
-      + ' \u00B7 excluded from candidates';
-  }
-
-  const foot = document.getElementById('triple-foot');
-  if (foot){
-    foot.textContent = 'ONE DIFFERENCE FIELD, THREE MUTUALLY EXCLUSIVE POPULATIONS. '
-      + 'A = TIP-AND-CUE TARGETS. B AND C ARE EXCLUDED BY DESIGN \u2014 REPORTED, NEVER MERGED, NEVER DROPPED SILENTLY.';
-  }
-
-  /* supporting chips (single case = its values; multi case = honest sums) */
-  const chips = document.getElementById('ops-chips');
-  if (chips){
-    const one = cases.length === 1;
-    const r0 = one ? (cases[0].regime || {}) : {};
-    const chip = (k, v) => (v === undefined || v === null) ? '' :
-      '<li><span>' + k + '</span><b>' + v + '</b></li>';
-    const patchArea = sumField(cases, 'regime.broadPatchAreaTotal_m2');
-    const lowArea = sumField(cases, 'regime.lowSnrFlagArea_m2');
-    chips.innerHTML = [
-      chip('DISCRETE MAX AREA', one && r0.discreteMax_m2 !== undefined ? fmtInt(r0.discreteMax_m2) + ' m\u00B2' : undefined),
-      chip('SNR FLOOR', one && r0.snrFloorDb !== undefined ? fmtVal(r0.snrFloorDb) + ' dB' : undefined),
-      chip('REGIME PATCH AREA', patchArea !== null ? fmtInt(patchArea) + ' m\u00B2' : undefined),
-      chip('LOW-SNR AREA', lowArea !== null ? fmtInt(lowArea) + ' m\u00B2' : undefined),
-      chip('FIELD MEDIAN dCPR', one && r0.median_dCPR_dB !== undefined ? fmtVal(r0.median_dCPR_dB) + ' dB' : undefined),
-      chip('FIELD MEDIAN dHH', one && r0.median_dHH_dB !== undefined ? fmtVal(r0.median_dHH_dB) + ' dB' : undefined),
-    ].join('');
-  }
-
-  const rn = document.getElementById('regime-note');
-  if (rn){
-    const interp = cases.length === 1 ? pathGet(cases[0], 'regime.interpretation') : undefined;
-    rn.textContent = interp || 'regime interpretation will render here per case when published by the pipeline.';
-  }
-}
-
-function countTo(id, target, format){
-  const el = document.getElementById(id);
-  if (!el) return;
-  if (target === null || target === undefined || Number.isNaN(Number(target))){
-    el.textContent = '\u2014';
-    return;
-  }
-  const t = Number(target);
-  if (REDUCED || !window.gsap){
-    el.textContent = format(t);
-    return;
-  }
-  const obj = { v: 0 };
-  gsap.to(obj, {
-    v: t,
-    duration: 1.9,
-    ease: 'power3.out',
-    scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-    onUpdate(){ el.textContent = format(obj.v); },
-  });
-}
-
-async function initTerrainWhenVisible(){
-  /* three.js is 79% of initial payload — load it only when the terrain
-     section nears the viewport (IntersectionObserver, reduced-motion safe). */
-  const stage = document.getElementById('stage');
-  if (!stage){
-    await renderTerrain();
-    return;
-  }
-  if (!('IntersectionObserver' in window)){
-    await renderTerrain();
-    return;
-  }
-  await new Promise(resolve => {
-    const io = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)){
-        io.disconnect();
-        resolve(renderTerrain());
-      }
-    }, { rootMargin: '600px 0px' });
-    io.observe(stage);
-  });
-}
-
-/* ------------------------------------------------------------------ */
-/* TERRAIN                                                             */
-/* ------------------------------------------------------------------ */
-
-async function renderTerrain(){
-  const stage = document.getElementById('stage');
-  const canvas = document.getElementById('terrain-gl');
-  if (!stage || !canvas) return;
-
-  const clustersTotal = (M.cases || []).reduce(
-    (a, c) => a + ((c && Array.isArray(c.flaggedClusters)) ? c.flaggedClusters.length : 0), 0);
-
-  let bounds = null;
-  try{
-    const mod = await import('./terrain.js');
-    terrainAPI = mod.initTerrain(stage, canvas, M.cases || [], REDUCED);
-    if (terrainAPI) bounds = terrainAPI.bounds;
-  }catch(err){
-    console.warn('AEGIS: terrain module unavailable (three.js CDN unreachable?)', err);
-  }
-  if (!terrainAPI){
-    stage.classList.add('no-gl');
-    const fb = document.getElementById('stage-fallback');
-    if (fb) fb.hidden = false;
-  }
-
-  /* HUD text — real bounds computed from the actual cluster coordinates */
-  const cases = M.cases || [];
-  let mnLat = Infinity, mxLat = -Infinity, mnLon = Infinity, mxLon = -Infinity;
-  let mnZ = Infinity, mxZ = -Infinity;
-  for (const c of cases){
-    for (const k of (c && c.flaggedClusters) || []){
-      mnLat = Math.min(mnLat, k.lat); mxLat = Math.max(mxLat, k.lat);
-      mnLon = Math.min(mnLon, k.lon); mxLon = Math.max(mxLon, k.lon);
-      mnZ = Math.min(mnZ, k.mean_Zstruct_std); mxZ = Math.max(mxZ, k.mean_Zstruct_std);
-    }
-  }
-  const hasBounds = Number.isFinite(mnLat);
-
-  const sub = document.getElementById('terrain-sub');
-  if (sub){
-    sub.textContent = clustersTotal + ' REAL CLUSTERS PLOTTED AT MEASURED LAT/LON \u00B7 '
-      + 'LOCAL FLAT PROJECTION AROUND CASE CENTROID \u00B7 COLUMN HEIGHT SCALES WITH mean_Zstruct_std (3 \u2192 max)';
-  }
-  const tl = document.getElementById('hud-tl');
-  if (tl){
-    tl.textContent = cases.map(c => c.id).join(' \u00B7 ') || '\u2014';
-  }
-  const tr = document.getElementById('hud-tr');
-  if (tr && hasBounds){
-    tr.textContent = 'N ' + mxLat.toFixed(5) + ' \u00B7 S ' + mnLat.toFixed(5)
-      + ' / E ' + mxLon.toFixed(5) + ' \u00B7 W ' + mnLon.toFixed(5);
-  }
-  const bl = document.getElementById('hud-bl');
-  if (bl){
-    const g = (cases[0] && cases[0].grid) || {};
-    bl.textContent = clustersTotal + ' CLUSTERS'
-      + (g.epsg !== undefined ? ' \u00B7 EPSG:' + g.epsg : '');
-  }
-  const zr = document.getElementById('legend-zrange');
-  if (zr && Number.isFinite(mnZ)){
-    zr.textContent = '(' + fmtVal(mnZ) + ' \u2192 ' + fmtVal(mxZ) + ')';
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* EVIDENCE CARDS                                                      */
-/* ------------------------------------------------------------------ */
-
-function caseCard(c, idx){
-  const rows = [];
-  const isRelock = c.caseType === 'DUAL_PERIOD_PERSISTENCE_RELOCK';
-  if (isRelock){
-    const pa = c.pairA || {}, pb = c.pairB || {};
-    rows.push(['PAIR A', (pa.t0 && pa.t0.utc ? String(pa.t0.utc).slice(0, 10) : '\u2014')
-      + ' \u2192 ' + (pa.t1 && pa.t1.utc ? String(pa.t1.utc).slice(0, 10) : '\u2014')]);
-    rows.push(['PAIR B', (pb.t0 && pb.t0.utc ? String(pb.t0.utc).slice(0, 10) : '\u2014')
-      + ' \u2192 ' + (pb.t1 && pb.t1.utc ? String(pb.t1.utc).slice(0, 10) : '\u2014')]);
-  } else {
-    rows.push(['EPOCH T0', c.t0 && c.t0.utc ? String(c.t0.utc).slice(0, 10) : '\u2014']);
-    rows.push(['EPOCH T1', c.t1 && c.t1.utc ? String(c.t1.utc).slice(0, 10) : '\u2014']);
-    rows.push(['REVISIT', (c.revisitDays !== undefined && c.revisitDays !== null
-      ? fmtVal(c.revisitDays) + ' D' : '\u2014')]);
-    rows.push(['FLAGGED AREA', (c.flaggedAreaTotalM2 !== undefined && c.flaggedAreaTotalM2 !== null
-      ? fmtInt(c.flaggedAreaTotalM2) + ' m\u00B2' : '\u2014')]);
-  }
-  rows.push(['CRID', c.crid || '\u2014']);
-
-  const num = String(idx + 1).padStart(2, '0');
-  const headline = isRelock
-    ? ['CONFIRMED', (c.confirmedCount !== undefined && c.confirmedCount !== null
-        ? fmtInt(c.confirmedCount) : '\u2014')]
-    : ['CANDIDATES', (c.flaggedCount !== undefined && c.flaggedCount !== null
-        ? fmtInt(c.flaggedCount) : '\u2014')];
-
-  return '<article class="case-card" role="button" tabindex="0" data-reveal '
-    + 'data-case="' + esc(c.id) + '" '
-    + 'aria-label="Open case file ' + esc(c.id) + ' dossier">'
-    + '<div class="card-top">'
-      + '<span class="card-stamp mono">CASE FILE</span>'
-      + '<span class="card-chip mono' + (isRelock ? ' is-relock' : '') + '">' + esc(c.caseType || '\u2014') + '</span>'
-    + '</div>'
-    + '<h3 class="card-region">' + esc(c.region || c.id) + '</h3>'
-    + '<div class="card-rows">'
-      + rows.map(([k, v]) =>
-        '<p class="card-row"><span class="k mono">' + esc(k) + '</span><span class="v mono">' + esc(v) + '</span></p>'
-      ).join('')
-    + '</div>'
-    + '<p class="card-row" style="border-top:1px dashed var(--line)">'
-      + '<span class="k mono">' + headline[0] + '</span>'
-      + '<span class="v is-acc mono">' + esc(headline[1]) + '</span>'
-    + '</p>'
-    + '<div class="card-foot mono">'
-      + '<span class="card-open">OPEN DOSSIER \u2192</span>'
-      + '<span class="card-no">FILE ' + num + '</span>'
-    + '</div>'
-  + '</article>';
-}
-
-function dormantSlot(){
-  const g3 = ((M.gates || []).find(g => g.id === 'G3') || {}).detail || '';
-  return '<div class="slot-dormant" data-reveal aria-label="Dormant case slot awaiting the next independent pair">'
-    + '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">'
-      + '<p class="slot-tag mono">SLOT 02 // DUAL_PERIOD_PERSISTENCE_RELOCK</p>'
-      + '<p class="slot-status mono">AWAITING 3RD EPOCH</p>'
-    + '</div>'
-    + '<p class="slot-body">' + esc(g3 ? 'G3 // ' + g3 + '.' : '')
-    + ' This slot stays empty until the next independent pair lands. '
-    + esc(M.honesty || '') + '</p>'
-    + '<p class="slot-foot mono">SCHEMA SUPPORTED \u00B7 NO INSTANCE ON RECORD \u00B7 NOT PROMOTED</p>'
-  + '</div>';
-}
-
-function renderEvidence(){
-  const gridEl = document.getElementById('cards-grid');
-  if (!gridEl) return;
-  const cases = M.cases || [];
-  const hasRelock = cases.some(c => c.caseType === 'DUAL_PERIOD_PERSISTENCE_RELOCK');
-  let html = cases.map((c, i) => caseCard(c, i)).join('');
-  if (!hasRelock) html += dormantSlot();
-  gridEl.innerHTML = html;
-
-  const sub = document.getElementById('evidence-sub');
-  if (sub){
-    sub.textContent = cases.length + ' CASE FILE' + (cases.length === 1 ? '' : 'S') + ' ON RECORD'
-      + ' \u00B7 CLICK A CARD TO OPEN THE FULL DOSSIER'
-      + ' \u00B7 DUAL-PERIOD RELOCK SLOT ' + (hasRelock ? 'OCCUPIED' : 'AWAITS THE NEXT INDEPENDENT PAIR');
-  }
-
-  gridEl.querySelectorAll('.case-card').forEach((card) => {
-    const c = cases.find(x => x.id === card.getAttribute('data-case'));
-    if (!c) return;
-    card.addEventListener('click', () => openDossier(c));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' '){
-        e.preventDefault();
-        openDossier(c);
-      }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
-  });
-}
+  }
+  function fmt(v, unit) {
+    if (v == null || (typeof v === 'number' && !isFinite(v))) return '—';
+    if (typeof v === 'number') {
+      var s = v.toLocaleString('en-US');
+      return unit ? s + unit : s;
+    }
+    return esc(v) + (unit ? esc(unit) : '');
+  }
+  function $(id) { return document.getElementById(id); }
 
-/* ------------------------------------------------------------------ */
-/* METHOD                                                              */
-/* ------------------------------------------------------------------ */
-
-function renderMethod(){
-  const chain = document.getElementById('physics-chain');
-  if (chain){
-    const steps = [
-      'GAMMA0 dB',
-      '2\u20134 KM ANNULUS DETREND',
-      'MAD Z-SCORING',
-      'DIFFERENCE-FIELD RE-STANDARDIZATION',
-      'Z>3 CLUSTERS',
-      'SNR / REGIME / LOW-SNR SEPARATION',
-    ];
-    chain.innerHTML = steps.map(s => '<li>' + s + '</li>').join('');
+  /* ---------------- geo helpers (case centroids from real data) ---------------- */
+  function caseBounds(c) {
+    // cluster bbox from the case's own flagged clusters (real geolocation)
+    var pts = (c.flaggedClusters || []).filter(function (k) {
+      return k && isFinite(k.lat) && isFinite(k.lon);
+    });
+    if (!pts.length) return null;
+    var lats = pts.map(function (p) { return p.lat; });
+    var lons = pts.map(function (p) { return p.lon; });
+    return [[Math.min.apply(null, lats), Math.min.apply(null, lons)],
+            [Math.max.apply(null, lats), Math.max.apply(null, lons)]];
+  }
+  function caseCenter(c) {
+    var b = caseBounds(c);
+    if (!b) return null;
+    return [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2];
+  }
+  function isConfounder(c) {
+    return (c.caseClass === 'RIVERINE_CONFOUNDER_LIBRARY') ||
+           (c.geoVerdict && c.geoVerdict.in_country && c.geoVerdict.in_country !== 'INDIA');
   }
 
-  const note = document.getElementById('chain-note');
-  if (note){
-    const c0 = (M.cases || [])[0] || {};
-    const p = c0.physics || {};
-    const bits = [];
-    if (p.zStruct) bits.push('ZSTRUCT // ' + p.zStruct + '.');
-    if (p.diffFieldMedianZ !== undefined) bits.push('DIFF-FIELD MEDIAN Z ' + fmtVal(p.diffFieldMedianZ)
-      + (p.diffFieldMadZ !== undefined ? ' \u00B7 MAD Z ' + fmtVal(p.diffFieldMadZ) : '') + '.');
-    note.textContent = bits.join(' ') || '\u2014';
+  /* ---------------- map ---------------- */
+  var PAL = {
+    pair: '#F59E0B', conf: '#10B981', pend: '#FACC15',
+    confounder: '#A78BFA', danger: '#F43F5E'
+  };
+
+  function initMap() {
+    if (!window.L) { $('map-note').textContent = 'MAP LIBRARY UNAVAILABLE — case files below remain fully viewable.'; return null; }
+    var map = L.map('map', { scrollWheelZoom: !L.Browser.mobile, zoomControl: true, attributionControl: true });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var india = L.rectangle([[6.5, 68.0], [37.5, 97.5]], {
+      color: '#334155', weight: 1, fill: false, dashArray: '2 6', interactive: false
+    }).addTo(map);
+
+    var seenAny = false;
+    (M.cases || []).forEach(function (c) {
+      var ctr = caseCenter(c);
+      if (!ctr) return;
+      seenAny = true;
+      var conf = isConfounder(c);
+      var color = conf ? PAL.confounder : (c.caseType === 'DUAL_PERIOD_PERSISTENCE_RELOCK' ? PAL.conf : PAL.pair);
+      var b = caseBounds(c);
+      L.rectangle(b, {
+        color: color, weight: 1.4, fillOpacity: 0.06, fillColor: color
+      }).addTo(map).bindPopup(casePopup(c, color));
+
+      // top clusters as points at true coordinates (up to 60 to keep it viewable)
+      (c.flaggedClusters || []).slice(0, 60).forEach(function (k) {
+        L.circleMarker([k.lat, k.lon], {
+          radius: 3.5, color: conf ? PAL.confounder : PAL.pend,
+          weight: 1, fillOpacity: 0.85, fillColor: conf ? PAL.confounder : PAL.pend
+        }).addTo(map).bindPopup(clusterPopup(c, k));
+      });
+    });
+
+    if (seenAny) {
+      map.fitBounds([[6.5, 68.0], [37.5, 97.5]], { padding: [24, 24] });
+    } else {
+      map.fitBounds([[6.5, 68.0], [37.5, 97.5]]);
+    }
+    $('map-note').textContent = seenAny
+      ? 'DASHED SLATE = INDIA EXTENT · CASE RECTANGLES + CLUSTER POINTS AT TRUE COORDINATES · CLICK ANY FEATURE'
+      : 'NO CASES YET — MAP SHOWS THE MONITORED EXTENT (INDIA).';
+    return map;
   }
 
-  const rulesOl = document.getElementById('spine-rules');
-  if (rulesOl){
-    rulesOl.innerHTML = (M.rules || []).map(r =>
-      '<li class="spine-item" data-reveal>'
-      + '<div class="spine-head"><span class="spine-id">' + esc(r.id) + '</span>'
-      + '<span class="spine-name">' + esc(r.name) + '</span></div>'
-      + '<p class="spine-detail">' + esc(r.detail || '\u2014') + '</p>'
-      + '</li>').join('');
+  function casePopup(c, color) {
+    var conf = isConfounder(c);
+    return '<div style="min-width:210px">' +
+      '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:.06em;color:' + color + '">' +
+        esc(c.caseType || 'CASE') + '</div>' +
+      '<div style="font-weight:600;font-size:13px;margin:2px 0">' + esc(c.id) + '</div>' +
+      '<div style="font-size:11px;color:#94A3B8">' + esc(c.region || '—') + '</div>' +
+      (conf ? '<div style="font-size:10px;color:#A78BFA;margin-top:4px">OUT-OF-COUNTRY RIVERINE CONFOUNDER — retained as gate-calibration library, NOT a border finding.</div>' : '') +
+      '<div style="font-size:11px;margin-top:6px">Candidates: <b>' + fmt(c.flaggedCount != null ? c.flaggedCount : (c.confirmedCount != null ? c.confirmedCount : null)) + '</b> · Revisit: <b>' + fmt(c.revisitDays, ' d') + '</b></div>' +
+      '<div style="font-size:10px;color:#94A3B8;margin-top:4px">Case file below ↓</div></div>';
+  }
+  function clusterPopup(c, k) {
+    return '<div style="min-width:190px"><div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;color:#94A3B8">CLUSTER #' + fmt(k.id) + '</div>' +
+      '<table style="font-size:11px;margin-top:4px;border-collapse:collapse">' +
+      '<tr><td style="color:#94A3B8;padding-right:10px">lat/lon</td><td style="font-family:\'JetBrains Mono\',monospace">' +
+        Number(k.lat).toFixed(4) + ', ' + Number(k.lon).toFixed(4) + '</td></tr>' +
+      '<tr><td style="color:#94A3B8;padding-right:10px">area</td><td style="font-family:\'JetBrains Mono\',monospace">' + fmt(k.area_m2, ' m²') + '</td></tr>' +
+      '<tr><td style="color:#94A3B8;padding-right:10px">ΔHH</td><td style="font-family:\'JetBrains Mono\',monospace">' + fmt(k.mean_dHH_dB, ' dB') + '</td></tr>' +
+      '<tr><td style="color:#94A3B8;padding-right:10px">ΔCPR</td><td style="font-family:\'JetBrains Mono\',monospace">' + fmt(k.mean_dCPR_dB, ' dB') + '</td></tr>' +
+      '<tr><td style="color:#94A3B8;padding-right:10px">Z-struct</td><td style="font-family:\'JetBrains Mono\',monospace">' + fmt(k.mean_Zstruct_std) + '</td></tr>' +
+      '</table></div>';
   }
 
-  const gatesOl = document.getElementById('spine-gates');
-  if (gatesOl){
-    gatesOl.innerHTML = (M.gates || []).map(g => {
-      const pending = /pending/i.test(g.detail || '');
-      return '<li class="spine-item' + (pending ? ' is-pending' : '') + '" data-reveal>'
-        + '<div class="spine-head"><span class="spine-id">' + esc(g.id) + '</span>'
-        + '<span class="spine-name">' + esc(g.name) + '</span>'
-        + (pending ? '<span class="spine-status mono">PENDING LIVE-SOURCE INTEGRATION</span>' : '')
-        + '</div>'
-        + '<p class="spine-detail">' + esc(g.detail || '\u2014') + '</p>'
-        + '</li>';
+  /* ---------------- case files ---------------- */
+  function verdictChip(v) {
+    var cls = v.ok === true ? 'v-ok' : (v.ok === false ? 'v-fail' : 'v-warn');
+    return '<span class="verdict ' + cls + '">' + esc(v.rule) + ': ' +
+      (v.ok === true ? 'PASS' : v.ok === false ? 'FAIL' : 'PENDING') + '</span>';
+  }
+
+  function caseCard(c) {
+    var conf = isConfounder(c);
+    var typeCls = c.caseType === 'DUAL_PERIOD_PERSISTENCE_RELOCK' ? 'ct-persistence' : 'ct-pair';
+    if (conf) typeCls = 'ct-confounder';
+    var evid = c.evidenceMap || c.evidenceMapB;
+    var img = evid ? '<img class="case-map" loading="lazy" alt="Evidence map for ' + esc(c.id) +
+      '" src="' + esc(evid) + '">' :
+      '<div class="case-map" style="display:flex;align-items:center;justify-content:center;color:#94A3B8;font-size:11px;min-height:120px">EVIDENCE MAP — (not yet produced)</div>';
+
+    var n = c.flaggedCount != null ? c.flaggedCount : c.confirmedCount;
+    var top = (c.flaggedClusters || []).slice().sort(function (a, b) { return (b.area_m2 || 0) - (a.area_m2 || 0); }).slice(0, 12);
+    var chips = top.map(function (k, i) {
+      return '<span class="c-chip' + (i < 3 ? ' c-top' : '') + '" title="' +
+        esc('lat ' + k.lat.toFixed(4) + ' lon ' + k.lon.toFixed(4) + ' · ' + k.area_m2 + ' m² · ΔHH ' + k.mean_dHH_dB + ' dB') +
+        '">#' + fmt(k.id) + ' ' + fmt(k.area_m2) + 'm²</span>';
+    }).join('');
+
+    var note = conf
+      ? '<b>GEO VERDICT:</b> ' + esc(c.geoVerdict && c.geoVerdict.border_relevance || 'out-of-country confounder') +
+        ' Retained deliberately as a <b>confounder library</b> — these 454 river-corridor change clusters calibrate the '
+      + 'gates against natural channel-migration false positives. Never presented as border findings.'
+      : (c.case_note || '');
+
+    return '<article class="case" id="case-' + esc(c.id) + '">' +
+      '<div class="case-banner"><span class="case-type ' + typeCls + '">' + esc(c.caseType) +
+        (conf ? ' · RIVERINE_CONFOUNDER_LIBRARY' : '') + '</span>' +
+        '<span class="mono" style="font-size:10px;color:#94A3B8;padding-right:10px">' + esc(c.crid || '—') + '</span></div>' +
+      '<div class="case-body">' +
+        '<div class="case-left">' + img +
+          '<div class="cluster-strip">' + chips + '</div></div>' +
+        '<div class="case-right">' +
+          '<dl class="kv">' +
+            '<dt>Region (verified)</dt><dd>' + fmt(c.region) + '</dd>' +
+            '<dt>T0 granule</dt><dd title="' + esc(c.t0 && c.t0.granuleId) + '">' + fmt(c.t0 && c.t0.granuleId ? c.t0.granuleId.slice(0, 44) + '…' : null) + '</dd>' +
+            '<dt>T1 granule</dt><dd title="' + esc(c.t1 && c.t1.granuleId) + '">' + fmt(c.t1 && c.t1.granuleId ? c.t1.granuleId.slice(0, 44) + '…' : null) + '</dd>' +
+            '<dt>Revisit</dt><dd>' + fmt(c.revisitDays, ' d') + (c.jointObservation ? ' · JOINT' : '') + '</dd>' +
+            '<dt>Candidates</dt><dd>' + fmt(n) + '</dd>' +
+            (c.flaggedAreaTotalM2 != null ? '<dt>Flagged area</dt><dd>' + fmt(c.flaggedAreaTotalM2, ' m²') + '</dd>' : '') +
+            (c.grid ? '<dt>Grid</dt><dd>' + fmt(c.grid.rows) + '×' + fmt(c.grid.cols) + ' @ ' + fmt(c.grid.pixelM) + ' m</dd>' : '') +
+            (c.validPixels != null ? '<dt>Valid pixels</dt><dd>' + fmt(c.validPixels) + '</dd>' : '') +
+            (c.meanNumberOfLooks != null ? '<dt>Mean looks</dt><dd>' + fmt(c.meanNumberOfLooks) + '</dd>' : '') +
+            (c.regime && c.regime.snz_zones != null ? '<dt>SNZ zones</dt><dd>' + fmt(c.regime.snz_zones) + '</dd>' : '') +
+            (c.regime && c.regime.low_snr != null ? '<dt>Low-SNR</dt><dd>' + fmt(c.regime.low_snr) + '</dd>' : '') +
+          '</dl>' +
+          '<div class="verdicts">' + (c.rulesVerdicts || []).map(verdictChip).join('') + '</div>' +
+          (note ? '<p class="case-note">' + note + '</p>' : '') +
+        '</div>' +
+      '</div></article>';
+  }
+
+  function renderCases() {
+    var cases = M.cases || [];
+    $('case-count').textContent = cases.length + (cases.length === 1 ? ' FILE' : ' FILES');
+    var inCountry = cases.filter(function (c) { return !isConfounder(c); }).length;
+    $('cases-sub').textContent = cases.length
+      ? 'Every number below is computed from real NISAR HDF5 pixels. ' + inCountry +
+        ' in-corridor case file(s); ' + (cases.length - inCountry) + ' out-of-country confounder case(s) kept for gate calibration. Missing fields render as —.'
+      : 'The archive fills only with real processed pairs.';
+    var host = $('case-list');
+    host.innerHTML = cases.map(caseCard).join('');
+    if (!cases.length) { $('cases-empty').hidden = false; }
+  }
+
+  /* ---------------- tasking queue ---------------- */
+  function renderTasking() {
+    var q = M.taskingQueue;
+    var tbody = $('tasking-table').querySelector('tbody');
+    if (!q || !q.zones) {
+      $('zone-count').textContent = '—';
+      tbody.innerHTML = '<tr><td colspan="5" style="color:#94A3B8">Live CMR tasking queue not attached to this build — see AGENTS.MD §3 step 4 for the hunt command.</td></tr>';
+      return;
+    }
+    var zones = Object.keys(q.zones);
+    $('zone-count').textContent = zones.length + ' ZONES';
+    var total = 0;
+    tbody.innerHTML = zones.map(function (z) {
+      var g = q.zones[z].collections.GCOV ? q.zones[z].collections.GCOV.hits : 0;
+      var w = q.zones[z].collections.GUNW ? q.zones[z].collections.GUNW.hits : 0;
+      total += g + w;
+      var status = (g >= 2) ? '<span style="color:#10B981">PAIRS AVAILABLE</span>' : '<span style="color:#94A3B8">WATCHING</span>';
+      return '<tr><td>' + esc(z) + '</td><td>' + esc(q.zones[z].desc || '—') + '</td>' +
+        '<td class="num">' + fmt(g) + '</td><td class="num">' + fmt(w) + '</td><td>' + status + '</td></tr>';
     }).join('');
   }
-}
 
-/* ------------------------------------------------------------------ */
-/* PROVENANCE                                                          */
-/* ------------------------------------------------------------------ */
-
-function renderProvenance(){
-  const grid = document.getElementById('prov-grid');
-  if (grid){
-    const mi = M.mission || {};
-    const inv = M.inventory || {};
-    const f141 = inv.frame141 || {};
-    const cell = (dt, dd, acc) => '<div><dt class="mono">' + dt + '</dt><dd class="mono' + (acc ? ' is-acc' : '') + '">' + dd + '</dd></div>';
-    const segs = Array.isArray(f141.segments) ? f141.segments : [];
-    const cyc = Array.isArray(f141.cycles) ? f141.cycles : [];
-    const catalog = [
-      (inv.cmrIndiaGranules !== undefined ? 'CMR INDIA GRANULES ' + fmtInt(inv.cmrIndiaGranules) : null),
-      (inv.gunwIndiaGranulesP1 !== undefined ? 'GUNW INDIA P1 ' + fmtInt(inv.gunwIndiaGranulesP1) : null),
-      (segs.length ? 'FRAME 141 SEGMENTS ' + segs.length + ' (' + segs[0] + '\u2013' + segs[segs.length - 1] + ')' : null),
-      (cyc.length ? 'CYCLES ' + cyc.length + ' (' + cyc.join(', ') + ')' : null),
-    ].filter(Boolean).join(' \u00B7 ');
-
-    grid.innerHTML =
-      cell('PLATFORM', esc(mi.platform || '\u2014'), true) +
-      cell('SENSOR', esc(mi.sensor || '\u2014')) +
-      cell('COLLECTION', esc(mi.collection || '\u2014')) +
-      cell('CRID', esc(mi.crid || '\u2014'), true) +
-      cell('SOURCE CATALOG', esc(catalog || '\u2014')) +
-      cell('RECORD GENERATED', esc(M.generatedUtc || '\u2014')) +
-      cell('CASE FILES ON RECORD', fmtInt((M.cases || []).length)) +
-      cell('REAL PIXELS', 'NISAR HDF5 \u2014 NO SYNTHETIC INPUTS', true);
+  /* ---------------- method / honesty ---------------- */
+  function renderMethod() {
+    $('rules-list').innerHTML = (M.rules || []).map(function (r) {
+      return '<li><span class="pid">' + esc(r.id) + '</span><b>' + esc(r.name) + '</b> — ' + esc(r.detail) + '</li>';
+    }).join('');
+    $('gates-list').innerHTML = (M.gates || []).map(function (g) {
+      return '<li><span class="pid">' + esc(g.id) + '</span><b>' + esc(g.name) + '</b> — ' + esc(g.detail) + '</li>';
+    }).join('');
+    var hon = (M.honesty && M.honesty.items) || [];
+    $('honesty-list').innerHTML = hon.map(function (h) {
+      return '<li>' + esc(h) + '</li>';
+    }).join('');
   }
 
-  const sn = document.getElementById('status-note');
-  if (sn) sn.textContent = (M.mission && M.mission.statusNote) || '\u2014';
-  const hn = document.getElementById('honesty-note');
-  if (hn) hn.textContent = M.honesty || '\u2014';
-
-  /* granule marquee — every granule id on record */
-  const ids = [];
-  for (const c of M.cases || []){
-    for (const ep of [c.t0, c.t1]){
-      if (ep && ep.granuleId) ids.push(ep.granuleId);
+  /* ---------------- boot ---------------- */
+  function boot() {
+    if (!M) {
+      document.body.innerHTML = '<div style="padding:40px;font-family:monospace;color:#F43F5E">' +
+        'MANIFEST UNAVAILABLE — NOTHING WILL BE FAKED. (window.AEGIS_MANIFEST missing)</div>';
+      return;
     }
+    $('pill-generated').textContent = 'MANIFEST ' + (M.generatedUtc ? String(M.generatedUtc).replace('T', ' ').slice(0, 16) + 'Z' : '—');
+    $('foot-provenance').textContent = 'Engine ' + (M.engineGitSha || 'dev') + ' · zero synthetic values · pending fields render as —';
+    initMap();
+    renderCases();
+    renderTasking();
+    renderMethod();
   }
-  const track = document.getElementById('marquee-track');
-  if (track){
-    const half = ids.map(g =>
-      '<b>' + esc(g) + '</b><span class="sep">//</span>').join('');
-    track.innerHTML = half + half; /* duplicated for the seamless -50% loop */
-  }
-  const alt = document.getElementById('marquee-alt');
-  if (alt) alt.textContent = ids.join(' \u00B7 ') || '\u2014';
 
-  const gen = document.getElementById('bottombar-gen');
-  if (gen) gen.textContent = 'RECORD GENERATED ' + (M.generatedUtc || '\u2014');
-}
-
-/* ------------------------------------------------------------------ */
-/* MOTION — GSAP intro + scroll reveals                                */
-/* ------------------------------------------------------------------ */
-
-function initMotion(){
-  const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-  tl.to('.hero-title .line-inner', { y: 0, duration: 1.15, stagger: 0.1 }, 0.15)
-    .to('.hero [data-reveal]', { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 }, 0.5);
-
-  /* restrained one-shot glitch accent on the wordmark */
-  tl.to('.hero-title', {
-    duration: 0.09,
-    repeat: 5,
-    x: i => (i % 2 ? 3 : -3),
-    ease: 'none',
-    onComplete(){ gsap.set('.hero-title', { x: 0 }); },
-  }, 1.35);
-
-  const revealEls = els('[data-reveal]').filter(n => !n.closest('.hero'));
-  revealEls.forEach((n) => {
-    gsap.to(n, {
-      opacity: 1,
-      y: 0,
-      duration: 0.95,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: n, start: 'top 92%', once: true },
-    });
-  });
-
-  els('[data-sec-title]').forEach((n) => {
-    gsap.to(n, {
-      opacity: 1,
-      y: 0,
-      duration: 1,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: n, start: 'top 90%', once: true },
-    });
-  });
-}
-
-function finishStatic(){
-  els('[data-reveal]').forEach(n => { n.style.opacity = 1; n.style.transform = 'none'; });
-  els('[data-sec-title]').forEach(n => { n.style.opacity = 1; n.style.transform = 'none'; });
-  els('.hero-title .line-inner').forEach(n => { n.style.transform = 'none'; });
-}
-
-/* ------------------------------------------------------------------ */
-/* CURSOR                                                              */
-/* ------------------------------------------------------------------ */
-
-function initCursor(){
-  if (!FINE_POINTER || REDUCED) return;
-  const cursor = document.getElementById('cursor');
-  const ring = cursor ? cursor.querySelector('.cursor-ring') : null;
-  const dot = cursor ? cursor.querySelector('.cursor-dot') : null;
-  if (!cursor || !ring || !dot) return;
-
-  document.body.classList.add('has-cursor');
-  const pos = { x: innerWidth / 2, y: innerHeight / 2 };
-  const ringPos = { ...pos };
-  const dotPos = { ...pos };
-
-  window.addEventListener('pointermove', (e) => {
-    pos.x = e.clientX; pos.y = e.clientY;
-  }, { passive: true });
-
-  const INTERACTIVE = 'a, button, [role="button"], .copy-btn, #terrain-gl, .evmap-open';
-  document.addEventListener('pointerover', (e) => {
-    if (e.target.closest(INTERACTIVE)) cursor.dataset.state = 'link';
-    else cursor.dataset.state = '';
-  });
-
-  (function loop(){
-    ringPos.x += (pos.x - ringPos.x) * 0.18;
-    ringPos.y += (pos.y - ringPos.y) * 0.18;
-    dotPos.x += (pos.x - dotPos.x) * 0.6;
-    dotPos.y += (pos.y - dotPos.y) * 0.6;
-    ring.style.left = ringPos.x + 'px';
-    ring.style.top = ringPos.y + 'px';
-    dot.style.left = dotPos.x + 'px';
-    dot.style.top = dotPos.y + 'px';
-    requestAnimationFrame(loop);
-  })();
-}
-
-/* ------------------------------------------------------------------ */
-/* SCROLL PROGRESS + TOAST                                             */
-/* ------------------------------------------------------------------ */
-
-function initProgress(){
-  const bar = document.querySelector('#scroll-progress span');
-  if (!bar) return;
-  let ticking = false;
-  function update(){
-    const h = document.documentElement;
-    const max = h.scrollHeight - h.clientHeight;
-    const p = max > 0 ? clamp(h.scrollTop / max, 0, 1) : 0;
-    bar.style.width = (p * 100).toFixed(2) + '%';
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking){ ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  update();
-}
-
-let toastTimer = 0;
-export function showToast(msg){
-  const t = document.getElementById('toast');
-  if (!t) return;
-  t.textContent = msg;
-  t.hidden = false;
-  requestAnimationFrame(() => t.classList.add('show'));
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    t.classList.remove('show');
-    setTimeout(() => { t.hidden = true; }, 300);
-  }, 2600);
-}
-
-/* ------------------------------------------------------------------ */
-
-function els(sel, root){ return Array.from((root || document).querySelectorAll(sel)); }
-function el(sel, root){ return (root || document).querySelector(sel); }
-
-main().catch((err) => {
-  console.error('AEGIS boot failure:', err);
-  fail('ARCHIVE BOOT FAILURE \u2014 ' + (err && err.message ? err.message : 'unknown error') + '. NOTHING WILL BE FAKED.');
-});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

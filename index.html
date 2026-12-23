@@ -3,265 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AEGIS // FOPEN EVIDENCE ARCHIVE</title>
-<meta name="description" content="AEGIS-SAR dual-band L+S FOPEN tip-and-cue detection — live evidence archive of real NISAR case files. All values from real NISAR HDF5 pixels. No synthetic inputs.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060807'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%238dffb0' stroke-width='1.6' opacity='0.9'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%2357e389' stroke-width='1.2' opacity='0.7'/%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%23ffb454'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#060807">
-<meta name="color-scheme" content="dark">
+<title>AEGIS // EVIDENCE ARCHIVE — Border Pattern-of-Life Case Files</title>
+<meta name="description" content="AEGIS-SAR Evidence Archive: real NISAR L-band case files over Indian border corridors. Strategic pattern-of-life / EOB tempo. All values from real HDF5 pixels — zero synthetic inputs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23020617'/%3E%3Cpath d='M6 6h20v20H6z' fill='none' stroke='%2310B981' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FACC15'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/main.css">
-<script>document.documentElement.classList.add('js');</script>
-<script src="./data/manifest.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="">
+<link rel="stylesheet" href="css/main.css">
 </head>
 <body>
+<a class="skip" href="#cases">Skip to case files</a>
 
-<a class="skip-link mono" href="#operations">SKIP TO OPERATIONS DATA</a>
-
-<!-- FX LAYERS -->
-<div class="fx fx-scan" aria-hidden="true"></div>
-<div class="fx fx-grain" aria-hidden="true"></div>
-<div class="fx fx-vig" aria-hidden="true"></div>
-
-<!-- CUSTOM CURSOR -->
-<div class="cursor" id="cursor" aria-hidden="true">
-  <div class="cursor-ring"></div>
-  <div class="cursor-dot"></div>
-</div>
-
-<!-- SCROLL PROGRESS -->
-<div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
-
-<!-- TOP BAR -->
-<header class="topbar" id="topbar">
-  <a class="topbar-brand" href="#hero">
-    <span class="status-dot" aria-hidden="true"></span>
-    <span class="mono">AEGIS-SAR // EVIDENCE ARCHIVE</span>
-  </a>
-  <nav class="topbar-nav mono" aria-label="Section navigation">
-    <a href="#operations">01 OPS</a>
-    <a href="#terrain">02 TERRAIN</a>
-    <a href="#evidence">03 EVIDENCE</a>
-    <a href="#method">04 METHOD</a>
-    <a href="#provenance">05 PROV</a>
-  </nav>
+<header class="topbar">
+  <div class="topbar-id">
+    <span class="glyph" aria-hidden="true"></span>
+    <div>
+      <div class="t-name mono">AEGIS-SAR <span class="dim">// EVIDENCE ARCHIVE</span></div>
+      <div class="t-sub">Border pattern-of-life · open civilian SAR · court-grade provenance</div>
+    </div>
+  </div>
+  <div class="topbar-pills">
+    <span class="pill pill-tempo mono">DATA TEMPO 36–72h EOB</span>
+    <span class="pill mono" id="pill-generated">—</span>
+  </div>
 </header>
 
-<main id="main">
-
-  <!-- ============ 00 / HERO ============ -->
-  <section class="hero" id="hero" aria-label="Introduction">
-    <canvas id="hero-gl" aria-hidden="true"></canvas>
-    <div class="hero-fallback" aria-hidden="true"></div>
-
-    <div class="hero-frame" aria-hidden="true">
-      <span class="corner c-tl"></span><span class="corner c-tr"></span>
-      <span class="corner c-bl"></span><span class="corner c-br"></span>
+<main>
+  <!-- ============ MAP ============ -->
+  <section class="map-panel" aria-label="Case map">
+    <div class="map-head">
+      <h1 class="map-title">Case Map</h1>
+      <div class="map-legend mono">
+        <span><i class="dot dot-pair"></i>revisit-pair AOI</span>
+        <span><i class="dot dot-conf"></i>confirmed (G3)</span>
+        <span><i class="dot dot-pend"></i>pending</span>
+        <span><i class="dot dot-confounder"></i>riverine confounder (out-of-country)</span>
+      </div>
     </div>
+    <div id="map" class="map-canvas" role="application" aria-label="Interactive map of case-file locations"></div>
+    <div class="map-note mono" id="map-note">—</div>
+  </section>
 
-    <p class="hero-side mono" id="hero-side" aria-hidden="true"></p>
-
-    <div class="hero-content">
-      <p class="hero-eyebrow mono" data-reveal><span id="hero-eyebrow-text"></span></p>
-      <h1 class="hero-title" id="hero-title">
-        <span class="line"><span class="line-inner">AEGIS <em>//</em></span></span>
-        <span class="line"><span class="line-inner">FOPEN EVIDENCE</span></span>
-        <span class="line"><span class="line-inner line-outline">ARCHIVE</span></span>
-      </h1>
-      <p class="hero-sub" data-reveal id="hero-subtitle"></p>
-      <div class="hero-status mono" data-reveal id="hero-status" role="status"></div>
+  <!-- ============ CASES ============ -->
+  <section id="cases" class="cases" aria-label="Case files">
+    <div class="sec-head">
+      <h2>Case Files <span class="count mono" id="case-count"></span></h2>
+      <p class="sec-sub" id="cases-sub">—</p>
     </div>
-
-    <div class="hero-tele mono" id="hero-tele" aria-hidden="true"></div>
-
-    <div class="hero-scrollcue" data-reveal aria-hidden="true">
-      <span class="mono">SCROLL // EVIDENCE</span>
-      <span class="scrollcue-line"><span></span></span>
+    <div id="case-list" class="case-list"></div>
+    <div class="empty" id="cases-empty" hidden>
+      <p>No case files yet. The archive fills only with real processed NISAR pairs — never synthetic placeholders.</p>
     </div>
   </section>
 
-  <!-- ============ 01 / OPERATIONS ============ -->
-  <section class="sec sec-operations" id="operations" aria-labelledby="operations-title">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="sec-tag mono"><span class="sec-no">01</span> <span class="slash">//</span> OPERATIONS</p>
-        <h2 class="sec-title" id="operations-title" data-sec-title>Real counts, honestly separated.</h2>
-        <p class="sec-sub mono" id="operations-sub"></p>
-      </header>
+  <!-- ============ TASKING ============ -->
+  <section id="tasking" class="tasking" aria-label="Tasking queue">
+    <div class="sec-head">
+      <h2>Border Tasking Queue <span class="count mono" id="zone-count"></span></h2>
+      <p class="sec-sub">Live CMR inventory over India's border corridors — pairs are fetched &amp; processed when Earthdata auth is live.</p>
+    </div>
+    <div class="table-wrap"><table class="tbl mono" id="tasking-table">
+      <thead><tr><th>Zone</th><th>Region</th><th>GCOV</th><th>GUNW</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
 
-      <div class="ops-grid">
-        <article class="stat-block" data-reveal>
-          <p class="stat-label mono">FLAGGED CANDIDATES</p>
-          <p class="stat-value"><span class="stat-num" id="stat-candidates">0</span></p>
-          <p class="stat-note mono" id="note-candidates"></p>
-        </article>
-        <article class="stat-block" data-reveal>
-          <p class="stat-label mono">FLAGGED AREA TOTAL</p>
-          <p class="stat-value"><span class="stat-num" id="stat-area">0</span><span class="stat-unit mono">m&sup2;</span></p>
-          <p class="stat-note mono">across discrete clusters</p>
-        </article>
-        <article class="stat-block" data-reveal>
-          <p class="stat-label mono">VALID PIXELS</p>
-          <p class="stat-value"><span class="stat-num" id="stat-pixels">0</span></p>
-          <p class="stat-note mono">survived mask intersection</p>
-        </article>
-        <article class="stat-block" data-reveal>
-          <p class="stat-label mono">MEAN LOOKS</p>
-          <p class="stat-value"><span class="stat-num" id="stat-looks">0</span></p>
-          <p class="stat-note mono">multilook, per pixel</p>
-        </article>
-      </div>
-
-      <div class="honesty-triple" id="honesty-triple" data-reveal>
-        <p class="triple-caption mono">THE HONESTY TRIPLE — ONE DETECTION STREAM, THREE EXPLICIT POPULATIONS. NOTHING SILENTLY MERGED, NOTHING SILENTLY DROPPED.</p>
-        <div class="triple-row">
-          <article class="triple-block is-green" data-reveal>
-            <span class="triple-chip mono">A</span>
-            <p class="triple-value" id="triple-candidates">0</p>
-            <p class="triple-label mono">DISCRETE CANDIDATES</p>
-            <p class="triple-note mono">tip-and-cue targets &middot; pending persistence re-lock</p>
-          </article>
-          <div class="triple-link mono" aria-hidden="true">&rarr;</div>
-          <article class="triple-block is-amber" data-reveal>
-            <span class="triple-chip mono">B</span>
-            <p class="triple-value" id="triple-regime">0</p>
-            <p class="triple-label mono">REGIME PATCHES</p>
-            <p class="triple-note mono">broad regional surface-state shift (&asymp;0.18 km&sup2; avg per patch) &middot; excluded from candidates</p>
-          </article>
-          <div class="triple-link mono" aria-hidden="true">&rarr;</div>
-          <article class="triple-block is-red" data-reveal>
-            <span class="triple-chip mono">C</span>
-            <p class="triple-value" id="triple-lowsnr">0</p>
-            <p class="triple-label mono">LOW-SNR EXCLUDED</p>
-            <p class="triple-note mono" id="note-lowsnr"></p>
-          </article>
-        </div>
-        <p class="triple-foot mono" id="triple-foot"></p>
-      </div>
-
-      <ul class="chip-row mono" id="ops-chips" data-reveal aria-label="Supporting acquisition statistics"></ul>
-      <p class="regime-note mono" id="regime-note" data-reveal></p>
+  <!-- ============ METHOD ============ -->
+  <section id="method" class="method" aria-label="Method">
+    <div class="sec-head">
+      <h2>Physics, Gates &amp; Honesty Rules</h2>
+      <p class="sec-sub">The exact pipeline every case passed (or honestly failed) — no step hidden, no caveat dropped.</p>
+    </div>
+    <div class="method-grid">
+      <div class="m-block"><h3 class="mono">Ingestion rules</h3><ul id="rules-list" class="plain"></ul></div>
+      <div class="m-block"><h3 class="mono">Confounder gates</h3><ul id="gates-list" class="plain"></ul></div>
+      <div class="m-block"><h3 class="mono">Honesty contract</h3><ul id="honesty-list" class="plain"></ul></div>
     </div>
   </section>
 
-  <!-- ============ 02 / TERRAIN ============ -->
-  <section class="sec sec-terrain" id="terrain" aria-labelledby="terrain-title">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="sec-tag mono"><span class="sec-no">02</span> <span class="slash">//</span> TERRAIN</p>
-        <h2 class="sec-title" id="terrain-title" data-sec-title>Candidates at true coordinates.</h2>
-        <p class="sec-sub mono" id="terrain-sub"></p>
-      </header>
-
-      <div class="stage" id="stage" data-reveal>
-        <canvas id="terrain-gl" tabindex="0" aria-label="Three-dimensional map of flagged cluster candidates at their measured coordinates. Use arrow keys to rotate, plus and minus to zoom."></canvas>
-        <div class="stage-hud mono" aria-hidden="true">
-          <span class="hud hud-tl" id="hud-tl"></span>
-          <span class="hud hud-tr" id="hud-tr"></span>
-          <span class="hud hud-bl" id="hud-bl"></span>
-          <span class="hud hud-br">DRAG ROTATE &middot; WHEEL ZOOM &middot; HOVER INSPECT</span>
-        </div>
-        <div class="stage-legend mono" aria-hidden="true">
-          <p><span class="leg-bar leg-green" aria-hidden="true"></span>COLUMN HEIGHT &prop; mean_Zstruct_std <span id="legend-zrange"></span></p>
-          <p><span class="leg-bar leg-green slim" aria-hidden="true"></span>MARKER = FLAGGED CLUSTER &middot; TRUE LAT/LON</p>
-        </div>
-        <div class="stage-tip mono" id="stage-tip" role="status" aria-live="polite" hidden></div>
-        <div class="stage-fallback mono" id="stage-fallback" hidden>WEBGL UNAVAILABLE &mdash; TACTICAL TERRAIN VIEW DISABLED. CLUSTER COORDINATES REMAIN AVAILABLE IN THE DOSSIER TABLES.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 03 / EVIDENCE ============ -->
-  <section class="sec sec-evidence" id="evidence" aria-labelledby="evidence-title">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="sec-tag mono"><span class="sec-no">03</span> <span class="slash">//</span> EVIDENCE</p>
-        <h2 class="sec-title" id="evidence-title" data-sec-title>Case files, open for inspection.</h2>
-        <p class="sec-sub mono" id="evidence-sub"></p>
-      </header>
-      <div class="cards-grid" id="cards-grid"></div>
-    </div>
-  </section>
-
-  <!-- ============ 04 / METHOD ============ -->
-  <section class="sec sec-method" id="method" aria-labelledby="method-title">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="sec-tag mono"><span class="sec-no">04</span> <span class="slash">//</span> METHOD</p>
-        <h2 class="sec-title" id="method-title" data-sec-title>Five gates. Four rules. No shortcuts.</h2>
-        <p class="sec-sub mono">PHYSICS CHAIN &mdash; EVERY CANDIDATE SURVIVES THE FULL PIPELINE OR IS REPORTED AS EXCLUDED</p>
-      </header>
-
-      <ol class="chain mono" id="physics-chain" aria-label="Detection physics chain"></ol>
-      <p class="chain-note mono" id="chain-note"></p>
-
-      <div class="spine">
-        <div class="spine-group">
-          <p class="spine-group-label mono">INGESTION RULES</p>
-          <ol class="spine-list" id="spine-rules"></ol>
-        </div>
-        <div class="spine-group">
-          <p class="spine-group-label mono">DETECTION GATES</p>
-          <ol class="spine-list" id="spine-gates"></ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 05 / PROVENANCE ============ -->
-  <footer class="sec sec-provenance" id="provenance" aria-labelledby="provenance-title">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="sec-tag mono"><span class="sec-no">05</span> <span class="slash">//</span> PROVENANCE</p>
-        <h2 class="sec-title" id="provenance-title" data-sec-title>Where every number comes from.</h2>
-      </header>
-
-      <dl class="prov-grid mono" id="prov-grid"></dl>
-
-      <div class="callout callout-amber" id="callout-status">
-        <p class="callout-label mono">S-BAND GEO-GATE STATUS</p>
-        <p class="callout-body" id="status-note"></p>
-      </div>
-      <div class="callout callout-green">
-        <p class="callout-label mono">HONESTY PROTOCOL</p>
-        <p class="callout-body" id="honesty-note"></p>
-        <p class="callout-foot mono">ALL VALUES FROM REAL NISAR HDF5 PIXELS. NO SYNTHETIC INPUTS.</p>
-      </div>
-    </div>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track mono" id="marquee-track"></div>
-    </div>
-    <p class="marquee-alt mono" id="marquee-alt"></p>
-
-    <div class="bottombar mono">
-      <span>AEGIS-SAR // FOPEN EVIDENCE ARCHIVE</span>
-      <span class="bottombar-c">REAL PIXELS ONLY &mdash; NOTHING INVENTED</span>
-      <span id="bottombar-gen"></span>
-    </div>
+  <footer class="foot mono">
+    <span id="foot-provenance">—</span>
+    <span>NISAR L2 GCOV · ASF distribution · CMR C3622241360-ASF</span>
   </footer>
-
 </main>
 
-<!-- DOSSIER OVERLAY -->
-<div class="dossier" id="dossier" role="dialog" aria-modal="true" aria-labelledby="dossier-title" hidden>
-  <div class="dossier-backdrop" data-close></div>
-  <div class="dossier-panel">
-    <header class="dossier-bar">
-      <p class="dossier-bar-id mono" id="dossier-bar-id"></p>
-      <span class="chip mono" id="dossier-bar-chip"></span>
-      <button class="dossier-close mono" type="button" id="dossier-close" data-close>CLOSE [ESC]</button>
-    </header>
-    <div class="dossier-scroll" id="dossier-scroll"></div>
-  </div>
-</div>
-
-<!-- TOAST -->
-<div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script type="module" src="./js/app.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin=""></script>
+<script src="data/manifest.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
