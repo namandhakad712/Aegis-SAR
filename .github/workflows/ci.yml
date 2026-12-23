@@ -25,6 +25,11 @@ jobs:
       npm_config_legacy_peer_deps: true
     steps:
       - uses: actions/checkout@v5
+        with:
+          # SHA-256 repos: fetch by refname (github.ref), never by OID —
+          # GitHub's smart HTTP does not serve want-by-SHA for SHA-256 repos,
+          # which made every previous CI run die at checkout.
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-node@v4
         with:
@@ -59,6 +64,11 @@ jobs:
       npm_config_legacy_peer_deps: true
     steps:
       - uses: actions/checkout@v5
+        with:
+          # SHA-256 repos: fetch by refname (github.ref), never by OID —
+          # GitHub's smart HTTP does not serve want-by-SHA for SHA-256 repos,
+          # which made every previous CI run die at checkout.
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-node@v4
         with:
