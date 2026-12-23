@@ -1,0 +1,156 @@
+// AEGIS-SAR Platform — Prisma schema
+// SQLite for zero-config local development; swap datasource to
+// PostgreSQL/PostGIS for production (schema is portable).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Civilian dual-use benchmark scenario (seeded from src/lib/physics/scenarios.ts)
+model Scenario {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String
+  aoiName     String
+  track       String
+  frame       String
+  originLat   Float
+  originLon   Float
+  createdAt   DateTime @default(now())
+  runs        DetectionRun[]
+
+  @@map("scenarios")
+}
+
+/// A persisted detection run: one full engine evaluation of one cycle pair.
+model DetectionRun {
+  id            String   @id @default(cuid())
+  scenarioId    String
+  scenario      Scenario @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  cycle         Int
+  /// JSON GatesConfig {g1..g5}
+  gates         String
+  /// JSON ThresholdsConfig {zStruct, zDiv, minAreaM2}
+  thresholds    String
+  /// JSON StressConfig {monsoonRain, deadStripe}
+  stress        String
+  layer         String?
+  beta          Float
+  cueEfficiency Float
+  alertCount    Int
+  elapsedMs     Int
+  rejectedPx    Int
+  /// Full snapshot: tip_and_cue.geojson body
+  geojson       String
+  /// JSON array of alert summaries
+  alertsJson    String
+  notes         String?
+  createdAt     DateTime @default(now())
+  alerts        AlertRecord[]
+
+  @@index([scenarioId, createdAt])
+  @@map("detection_runs")
+}
+
+/// Individual Tip-and-Cue alert extracted from a run.
+model AlertRecord {
+  id          String       @id @default(cuid())
+  runId       String
+  run         DetectionRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  cueId       String
+  alertClass  String
+  phaseState  String
+  confidence  Int
+  areaM2      Float
+  centroidLat Float
+  centroidLon Float
+  meanZStruct Float
+  meanZDiv    Float
+  meanCoh     Float
+  deltaLhhDb  Float
+  deltaSvolDb Float
+
+  @@index([runId])
+  @@map("alert_records")
+}
+
+/// Saved named gate/threshold preset for collaborative tuning.
+model GatePreset {
+  id         String   @id @default(cuid())
+  name       String   @unique
+  notes      String?
+  /// JSON GatesConfig
+  gates      String
+  /// JSON ThresholdsConfig
+  thresholds String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("gate_presets")
+}
+
+/// A real NISAR granule discovered from a live catalog (ASF CMR today;
+/// Bhoonidhi once reachable). Every field is a catalog fact — discovery
+/// endpoints upsert rows from normalized live responses, never placeholders.
+model RealGranule {
+  id          String     @id @default(cuid())
+  granuleId   String     @unique
+  /// ASF collection concept id (e.g. C3622241360-ASF) or Bhoonidhi dataset id
+  collection  String
+  /// GCOV | GUNW
+  productType String
+  /// "L" — NISAR L-band (dual-band platform S-band awaits a live source)
+  band        String
+  cycle       String
+  frame       String
+  /// A (ascending) | D (descending)
+  passDir     String
+  segment     String
+  polMode     String
+  crid        String
+  startTime   DateTime
+  endTime     DateTime?
+  /// F (full frame) | P (partial)
+  coverage    String
+  sizeBytes   BigInt?
+  /// Earthdata-authenticated download URL (stored/returned only; fetch is
+  /// intentionally out of scope for discovery)
+  dataUrl     String
+  /// ASF_CMR | BHOONIDHI
+  source      String
+  createdAt   DateTime   @default(now())
+  pairsAsA    RealPair[] @relation("RealPairA")
+  pairsAsB    RealPair[] @relation("RealPairB")
+
+  @@index([frame, segment, passDir, polMode])
+  @@map("real_granules")
+}
+
+/// A candidate revisit pair built from consecutive in-rule epochs of one
+/// acquisition geometry (same frame/segment/passDir/polMode, same CRID).
+model RealPair {
+  id             String      @id @default(cuid())
+  aGranuleId     String
+  aGranule       RealGranule @relation("RealPairA", fields: [aGranuleId], references: [id], onDelete: Cascade)
+  bGranuleId     String
+  bGranule       RealGranule @relation("RealPairB", fields: [bGranuleId], references: [id], onDelete: Cascade)
+  frame          String
+  segment        String
+  passDir        String
+  polMode        String
+  separationDays Float
+  /// True when separation is inside the dual-period ingestion window
+  /// (24-36 d by default; computed by buildRevisitPairs, not assumed).
+  withinRule     Boolean
+  createdAt      DateTime    @default(now())
+
+  @@unique([aGranuleId, bGranuleId])
+  @@index([frame, segment, passDir, polMode])
+  @@map("real_pairs")
+}

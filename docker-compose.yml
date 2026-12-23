@@ -1,0 +1,24 @@
+# AEGIS-SAR — single-service production composition.
+#
+#   docker compose up --build
+#
+# The SQLite database persists in the named volume `aegis-db` (mounted at
+# /app/data); docker-entrypoint.sh creates it there on first boot.
+services:
+  aegis-sar:
+    build: .
+    image: aegis-sar:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - aegis-db:/app/data
+    environment:
+      NODE_ENV: production
+      # Leave unset to use the entrypoint default (file:/app/data/aegis.db).
+      # To run against Postgres instead, set DATABASE_URL here and switch
+      # the provider in prisma/schema.prisma to "postgresql".
+      # DATABASE_URL: postgresql://user:password@host:5432/aegis_sar
+    restart: unless-stopped
+
+volumes:
+  aegis-db:

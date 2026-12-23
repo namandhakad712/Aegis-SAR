@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   AEGIS-SAR // FOPEN TIP-AND-CUE v3.0 — Tactical Design System (dark-only)
+   Chassis: slate-950 canvas · slate-900/80 panels · slate-800 hairlines
+   Ink:     ink-1 headings/values · ink-2 body · ink-3 micro-labels (WCAG AA)
+            ink-4 decorative separators only — never for readable text
+   Accent:  cyan primary · emerald good · amber warn · rose critical
+   Type:    Geist Sans (UI) + Geist Mono (all telemetry, tabular figures),
+            wired to the next/font variables set in src/app/layout.tsx
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* runtime font variables from layout.tsx — do not hard-code family names */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "JetBrains Mono", monospace;
+}
+
+@theme {
+  --color-background: #020617; /* slate-950 */
+  --color-foreground: #f1f5f9; /* slate-100 */
+  --color-ink-1: #f8fafc;
+  --color-ink-2: #cbd5e1;
+  --color-ink-3: #94a3b8;
+  --color-ink-4: #64748b;
+  --color-panel: #0f172a; /* slate-900 */
+  --color-panel-hi: #1e293b; /* slate-800 */
+  --color-line: #1e293b;
+  --color-accent: #22d3ee; /* cyan-400 */
+  --color-good: #34d399; /* emerald-400 */
+  --color-warn: #fbbf24; /* amber-400 */
+  --color-crit: #fb7185; /* rose-400 */
+
+  --animate-radar: radar-sweep 6s linear infinite;
+  --animate-boot: boot-line 0.36s ease-out both;
+}
+
+/* ------------------------------- base ---------------------------------- */
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* v4 Preflight dropped pointer cursors on buttons — restore mission-control feel */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* selection — parity with prototype body classes */
+  ::selection {
+    background: rgb(34 211 238 / 0.3);
+    color: #a5f3fc;
+  }
+
+  /* single visible keyboard focus: cyan 2px ring everywhere */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* dark, slim scrollbars (Firefox + Chromium) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* range inputs — custom track/thumb; per-control color via --range-accent
+     (set in JSX: className="… [--range-accent:#f43f5e]") */
+  input[type='range'] {
+    --range-accent: var(--color-accent);
+    -webkit-appearance: none;
+    appearance: none;
+    height: 20px;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type='range']:focus-visible {
+    outline: 2px solid var(--range-accent);
+    outline-offset: 4px;
+  }
+  input[type='range']::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: var(--color-panel-hi);
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px; /* centers 14px thumb on 4px track */
+    border-radius: 9999px;
+    background: #e2e8f0;
+    border: 2px solid var(--range-accent);
+    box-shadow: 0 1px 4px rgb(2 6 23 / 0.8);
+    transition: transform 120ms ease;
+  }
+  input[type='range']:active::-webkit-slider-thumb {
+    transform: scale(1.15);
+  }
+  input[type='range']::-moz-range-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: var(--color-panel-hi);
+  }
+  input[type='range']::-moz-range-progress {
+    height: 4px;
+    border-radius: 9999px;
+    background: var(--range-accent);
+  }
+  input[type='range']::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: #e2e8f0;
+    border: 2px solid var(--range-accent);
+    box-shadow: 0 1px 4px rgb(2 6 23 / 0.8);
+  }
+
+  /* checkboxes keep native rendering (accent-* utilities in JSX override this default) */
+  input[type='checkbox'] {
+    accent-color: var(--color-accent);
+  }
+}
+
+/* ----------------------------- utilities -------------------------------- */
+
+/* recurring micro-label pattern: "text-[10px] font-mono uppercase tracking-wider" */
+@utility hud-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+/* mono readout values with tabular digits — column-aligned telemetry */
+@utility hud-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-2);
+}
+
+/* numeric alignment for any element (incl. sans contexts) */
+@utility data-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* live status dot: ping ring in the dot's own color.
+   Usage: <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 text-cyan-400 dot-live" /> */
+@utility dot-live {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    border: 1px solid currentColor;
+    animation: dot-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    pointer-events: none;
+  }
+}
+
+/* canvas viewport atmosphere — grain (static) + scan sweep (animated).
+   Apply to the relative canvas wrapper; purely decorative, no pointer events. */
+@utility viewport-grain {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgb(148 163 184 / 0.03) 0 1px,
+      transparent 1px 3px
+    );
+  }
+}
+@utility viewport-scan {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(34 211 238 / 0.28), transparent);
+    animation: scan-sweep 7s linear infinite;
+    pointer-events: none;
+  }
+}
+
+/* ----------------------------- keyframes -------------------------------- */
+
+@keyframes radar-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes dot-ping {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.8;
+  }
+  75%,
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@keyframes scan-sweep {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+@keyframes boot-line {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------- reduced motion ----------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
