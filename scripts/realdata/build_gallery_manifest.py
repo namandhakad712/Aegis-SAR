@@ -74,6 +74,10 @@ def case_from_stats(prefix, stats, maps_png, extra=None):
         "caseClass": stats.get("case_class"),
         "geoVerdict": stats.get("geo_verdict"),
         "evidenceMap": rel,
+        "evidencePanels": {name: os.path.relpath(
+            maps_png.replace("_maps.png", f"_{name}.png"), GALLERY)
+            for name in ("before", "after", "delta")
+            if maps_png and os.path.exists(maps_png.replace("_maps.png", f"_{name}.png"))},
         "rulesVerdicts": [
             {"rule": "R1 joint observation", "ok": bool(stats.get("jointObservation"))},
             {"rule": "R2 same CRID", "ok": stats.get("crid") == MISSION["crid"]},

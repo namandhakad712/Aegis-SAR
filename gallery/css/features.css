@@ -1,0 +1,61 @@
+/* AEGIS Evidence Archive — v3 feature layer
+   (map interactions, panels, findings, inventory, tooltips) */
+
+/* ---------- leaflet tag tooltips ---------- */
+.case-tag{
+  background:rgba(2,6,23,.92)!important;color:#F1F5F9!important;
+  border:1px solid #1E293B!important;border-radius:2px!important;
+  font-family:"JetBrains Mono",monospace;font-size:9px!important;
+  letter-spacing:.05em;box-shadow:none!important;padding:3px 7px!important;
+}
+.case-tag::before{display:none!important}
+.zone-tag{
+  background:rgba(2,6,23,.88)!important;color:#94A3B8!important;
+  border:1px dashed #334155!important;border-radius:2px!important;
+  font-family:"JetBrains Mono",monospace;font-size:9px!important;
+  letter-spacing:.08em;box-shadow:none!important;padding:3px 8px!important;
+  white-space:nowrap;
+}
+.zone-tag::before{display:none!important}
+
+/* ---------- legend layer toggle ---------- */
+.layer-toggle{display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  border:1px solid #334155;padding:2px 8px;color:#94A3B8}
+.layer-toggle input{accent-color:#F59E0B;margin:0}
+
+/* ---------- case flash on open ---------- */
+.case.flash{animation:caseflash 1.6s ease-out 1;border-color:#FACC15}
+@keyframes caseflash{
+  0%{box-shadow:inset 0 0 0 1px #FACC15}
+  100%{box-shadow:inset 0 0 0 0 rgba(250,204,21,0)}
+}
+
+/* ---------- before/after/delta panels ---------- */
+.panels-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.panel{margin:0}
+.panel img{width:100%;height:auto;border:1px solid var(--border);display:block}
+.panel figcaption{font-size:8px;letter-spacing:.08em;color:var(--muted);
+  padding:4px 0 0;text-align:center}
+
+/* ---------- findings blocks ---------- */
+.findings{margin-top:14px;border-top:1px solid var(--border);padding-top:12px;
+  display:flex;flex-direction:column;gap:10px}
+.f-block h4{font-size:9px;letter-spacing:.1em;color:var(--muted);
+  margin-bottom:4px}
+.f-block p{font-size:11.5px;line-height:1.55;color:#CBD5E1}
+.f-block p b{color:var(--text)}
+.f-who{font-size:10px!important;color:var(--muted)!important;line-height:1.6}
+.f-coords{font-size:11px}
+
+/* ---------- inventory table ---------- */
+.inventory .inv-link{color:#38BDF8;text-decoration:none;border:1px solid #1E293B;
+  padding:2px 8px;margin-left:8px;font-size:10px}
+.inventory .inv-link:hover{border-color:#38BDF8}
+.inv-zone td{background:rgba(15,23,42,.5);font-size:12px}
+.inv-sub td{color:#94A3B8;font-size:10px;padding:5px 12px}
+
+/* ---------- mobile ---------- */
+@media (max-width:640px){
+  .panels-row{gap:6px}
+  .zone-tag,.case-tag{font-size:8px!important}
+}

@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEGIS-SAR v3.0 — FOPEN Tip &amp; Cue Console (SIMULATED SCENE)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/inter-ui@3.19.3/inter.css" integrity="sha384-F6vP7lgwbfpGbNngnXEpLv6zZZ+2JIG4nPjtuFzGXn6y/iTTD8tHETWPSKDHVikc" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/index.css" integrity="sha384-8X0qYYsBdYZ9bk70hw4HTDsWIeMfYCwYmUcsezfamiqI024ZDkBKbaTx68Kwh6wx" crossorigin="anonymous">
+<style>
+/* =====================================================================
+   AEGIS-SAR v3.0 — STRICT DESIGN SYSTEM (spec section 3 — every token is law)
+   ===================================================================== */
+:root{
+  --bg-void:#020617;            /* canvas / deep recessed strips            */
+  --bg-surface:#0F172A;         /* panel containers, flat, hairline borders */
+  --border-hairline:#1E293B;    /* 1px structural dividers                  */
+  --text-primary:#F1F5F9;       /* numeric readouts, active labels          */
+  --text-muted:#94A3B8;         /* field names, timestamps, inactive meta   */
+  --sig-subcanopy:#F43F5E;      /* SUB_CANOPY_STRUCTURE / L-band HH double-bounce */
+  --sig-clearing:#F59E0B;      /* CANOPY_CLEARING_PAD / Gate warnings          */
+  --sig-corridor:#38BDF8;       /* LINEAR_CORRIDOR_CUT / active selection   */
+  --sig-rf-ellipse:#FACC15;     /* RF 95% ellipses + LoB vectors            */
+  --sig-rf-locked:#10B981;      /* RF_LOCKED_PAD + 20m coherence           */
+  --sig-sband:#A78BFA;          /* S-band compact-pol m-chi ONLY           */
+  --font-ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:var(--bg-void);
+  color:var(--text-primary);
+  font-family:var(--font-ui);
+  font-size:13px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+/* -- numeric discipline: every number in telemetry is tabular (spec 3.2) -- */
+.mono,.num,td.val,code{
+  font-family:var(--font-mono);
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1;
+}
+/* ---------------- layout skeleton ---------------- */
+.app{display:flex;flex-direction:column;height:100vh;min-height:640px}
+header.topbar{
+  flex:0 0 auto;
+  background:var(--bg-surface);
+  border-bottom:1px solid var(--border-hairline);
+  padding:8px 14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;flex-direction:column;gap:1px;min-width:0;
+}
+.brand h1{font-size:16px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand .sub{font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.simflag{
+  font-family:var(--font-mono);font-size:10px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--sig-rf-ellipse);
+  border:1px solid var(--sig-rf-ellipse);
+  padding:2px 7px;border-radius:2px;white-space:nowrap;
+}
+.simflag.amber{color:var(--sig-clearing);border-color:var(--sig-clearing)}
+.simflag.emerald{color:var(--sig-rf-locked);border-color:var(--sig-rf-locked)}
+.tempo-pill{
+  font-family:var(--font-mono);font-size:10px;
+  color:var(--text-muted);
+  border:1px solid var(--border-hairline);
+  padding:2px 8px;border-radius:2px;white-space:nowrap;
+}
+.spacer{flex:1 1 auto}
+.btn{
+  background:var(--bg-void);
+  color:var(--text-primary);
+  border:1px solid var(--border-hairline);
+  border-radius:2px;
+  font-size:12px;font-weight:500;
+  padding:5px 11px;
+  white-space:nowrap;
+}
+.btn:hover{border-color:var(--text-muted)}
+.btn:focus-visible{outline:1px solid var(--sig-corridor);outline-offset:1px}
+.btn.primary{border-color:var(--sig-corridor);color:var(--sig-corridor)}
+.btn.warn{border-color:var(--sig-clearing);color:var(--sig-clearing)}
+/* ---------------- KPI strip ---------------- */
+.kpistrip{
+  flex:0 0 auto;
+  display:grid;
+  grid-template-columns:repeat(8,1fr);
+  background:var(--bg-surface);
+  border-bottom:1px solid var(--border-hairline);
+}
+.kpi{
+  padding:7px 12px 8px;
+  border-right:1px solid var(--border-hairline);
+  min-width:0;
+}
+.kpi:last-child{border-right:none}
+.kpi .k{font-size:10px;color:var(--text-muted);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:15px;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .u{font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v.locked{color:var(--sig-rf-locked)}
+.kpi .v.rf{color:var(--sig-rf-ellipse)}
+.kpi .v.sub{color:var(--sig-subcanopy)}
+/* ---------------- main split ---------------- */
+.main{flex:1 1 auto;display:flex;min-height:0}
+.stage{flex:1 1 58%;min-width:0;display:flex;flex-direction:column;background:var(--bg-void)}
+.stage-head{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:6px 12px;background:var(--bg-surface);
+  border-bottom:1px solid var(--border-hairline);flex-wrap:wrap;
+}
+.overlay-toggle{
+  display:flex;align-items:center;gap:6px;
+  font-size:12px;color:var(--text-primary);
+  background:var(--bg-void);border:1px solid var(--border-hairline);
+  border-radius:2px;padding:4px 9px;
+}
+.overlay-toggle input{accent-color:var(--sig-rf-ellipse)}
+.stage-meta{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:10px;color:var(--text-muted)}
+.gdop-badge{
+  font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.04em;
+  color:var(--sig-clearing);border:1px solid var(--sig-clearing);
+  padding:2px 8px;border-radius:2px;
+}
+.gdop-badge[hidden]{display:none}
+.canvas-wrap{flex:1 1 auto;position:relative;min-height:320px}
+svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* ---------------- right rail ---------------- */
+.rail{
+  flex:0 0 42%;max-width:42%;min-width:0;
+  background:var(--bg-surface);
+  border-left:1px solid var(--border-hairline);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.rail-tabs{flex:0 0 auto;display:flex;border-bottom:1px solid var(--border-hairline)}
+.rail-tabs button{
+  flex:1 1 auto;background:none;border:none;border-right:1px solid var(--border-hairline);
+  color:var(--text-muted);font-size:12px;font-weight:500;padding:7px 4px;
+}
+.rail-tabs button:last-child{border-right:none}
+.rail-tabs button[aria-selected="true"]{color:var(--text-primary);box-shadow:inset 0 -2px 0 var(--sig-corridor)}
+.rail-body{flex:1 1 auto;overflow-y:auto;min-height:0}
+.panel{padding:10px 14px;border-bottom:1px solid var(--border-hairline)}
+.panel h2{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px}
+table.props{width:100%;border-collapse:collapse}
+table.props td{padding:3px 0;vertical-align:top;font-size:12px;border-bottom:1px solid rgba(30,41,59,.45)}
+table.props tr:last-child td{border-bottom:none}
+table.props td.f{color:var(--text-muted);width:46%;white-space:nowrap}
+table.props td.val{color:var(--text-primary);text-align:left;word-break:break-word}
+.swatch{display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:baseline}
+.chip{
+  display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:600;
+  padding:1px 6px;border:1px solid var(--border-hairline);border-radius:2px;color:var(--text-muted);
+}
+.chip.locked{color:var(--sig-rf-locked);border-color:var(--sig-rf-locked)}
+.chip.amber{color:var(--sig-clearing);border-color:var(--sig-clearing)}
+.chip.sky{color:var(--sig-corridor);border-color:var(--sig-corridor)}
+.cue-row{
+  display:flex;align-items:center;gap:8px;width:100%;
+  background:none;border:none;border-bottom:1px solid rgba(30,41,59,.45);
+  padding:7px 2px;text-align:left;color:var(--text-primary);font-size:12px;
+}
+.cue-row:hover{background:rgba(30,41,59,.35)}
+.cue-row[aria-current="true"]{box-shadow:inset 2px 0 0 var(--sig-corridor)}
+.cue-id{font-family:var(--font-mono);font-weight:600;width:64px;flex:0 0 auto}
+.cue-class{flex:1 1 auto;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cue-p{font-family:var(--font-mono);font-variant-numeric:tabular-nums;width:88px;text-align:right;flex:0 0 auto}
+.hint{color:var(--text-muted);font-size:11px;padding:10px 14px}
+/* ---------------- footer status bar ---------------- */
+.statusbar{
+  flex:0 0 auto;display:flex;gap:16px;align-items:center;
+  background:var(--bg-void);border-top:1px solid var(--border-hairline);
+  padding:5px 14px;font-family:var(--font-mono);font-variant-numeric:tabular-nums;
+  font-size:10px;color:var(--text-muted);overflow-x:auto;white-space:nowrap;
+}
+.statusbar .ok{color:var(--sig-rf-locked)}
+/* ---------------- responsive ---------------- */
+@media (max-width:1080px){
+  .main{flex-direction:column;overflow-y:auto}
+  .stage{flex:0 0 auto}
+  .canvas-wrap{min-height:340px}
+  .rail{max-width:100%;border-left:none;border-top:1px solid var(--border-hairline)}
+  .rail-body{overflow:visible}
+}
+@media (max-width:820px){
+  .kpistrip{grid-template-columns:repeat(4,1fr)}
+  .kpi:nth-child(4){border-right:none}
+  .kpi:nth-child(-n+4){border-bottom:1px solid var(--border-hairline)}
+}
+@media (max-width:560px){
+  .kpistrip{grid-template-columns:repeat(2,1fr)}
+  .kpi{border-bottom:1px solid var(--border-hairline)}
+  .kpi:nth-child(2n){border-right:none}
+  header.topbar{gap:8px}
+  .brand h1{font-size:14px}
+}
+@media (max-width:375px){
+  body{font-size:12px}
+  .canvas-wrap{min-height:300px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>AEGIS-SAR v3.0 — FOPEN Tip &amp; Cue</h1>
+      <div class="sub">Channel 1 RF/ELINT → Channel 2 FOPEN → Channel 3 RF-to-20m-Pad · AOI 24.3000 N, 94.2800 E (civil border-sector proxy, Mizoram)</div>
+    </div>
+    <span class="simflag amber">Simulated scene — data-contract demonstration</span>
+    <span class="tempo-pill">Data Tempo: 36–72h EOB · STRATEGIC PATTERN-OF-LIFE / EOB</span>
+    <div class="spacer"></div>
+    <button id="btnGdop" class="btn warn" type="button" aria-pressed="false">Inject Single-Orbit RFI (8° GDOP)</button>
+    <button id="btnExport" class="btn" type="button">Export GeoJSON (RFC 7946)</button>
+  </header>
+
+  <section class="kpistrip" id="kpistrip" aria-label="Key performance indicators">
+    <div class="kpi"><div class="k">Cue Efficiency</div><div class="v" id="kpiCueEff">—</div><div class="u" id="kpiCueEffU">FOPEN px resolved per alert</div></div>
+    <div class="kpi"><div class="k">Beta (moisture slope)</div><div class="v" id="kpiBeta">—</div><div class="u">fitted, clamped 0.45–1.25</div></div>
+    <div class="kpi"><div class="k">CEP50</div><div class="v rf" id="kpiCep">—</div><div class="u" id="kpiCepU">RF fix 50% circular error</div></div>
+    <div class="kpi"><div class="k">95% Ellipse Axes</div><div class="v rf" id="kpiAxes">—</div><div class="u" id="kpiAxesU">a95 × b95</div></div>
+    <div class="kpi"><div class="k">Crossing Angle</div><div class="v" id="kpiTheta">—</div><div class="u">max pairwise LoB</div></div>
+    <div class="kpi"><div class="k">P_joint (CUE-01)</div><div class="v locked" id="kpiPjoint">—</div><div class="u">RF×FOPEN posterior</div></div>
+    <div class="kpi"><div class="k">RF→Pad Compression</div><div class="v locked" id="kpiCompression">—</div><div class="u">Ellipse → 20m pad</div></div>
+    <div class="kpi"><div class="k">GDOP Status</div><div class="v" id="kpiGdop">—</div><div class="u" id="kpiGdopU">bearing geometry</div></div>
+  </section>
+
+  <div class="main">
+    <section class="stage" aria-label="Tactical canvas">
+      <div class="stage-head">
+        <label class="overlay-toggle"><input type="checkbox" id="tglRf" checked> RF Ellipses &amp; LoB</label>
+        <span class="gdop-badge" id="gdopBadge" hidden>POOR_GEOMETRY_GDOP</span>
+        <div class="spacer"></div>
+        <span class="stage-meta" id="stageMeta">WGS84 / UTM46N · 6.35 km across</span>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <svg class="scene" id="scene" role="img" aria-label="Simulated AEGIS-SAR v3.0 tactical scene: RF error ellipse, LoB bearing lines, FOPEN clusters and coupled 20m pad"></svg>
+      </div>
+    </section>
+
+    <aside class="rail" aria-label="Target inspector">
+      <div class="rail-tabs" role="tablist">
+        <button id="tabCues" role="tab" aria-selected="true" aria-controls="paneCues">Cues (4)</button>
+        <button id="tabInspect" role="tab" aria-selected="false" aria-controls="paneInspect">Target Inspector</button>
+        <button id="tabScene" role="tab" aria-selected="false" aria-controls="paneScene">Scene Provenance</button>
+      </div>
+      <div class="rail-body">
+        <div id="paneCues" role="tabpanel" aria-labelledby="tabCues"></div>
+        <div id="paneInspect" role="tabpanel" aria-labelledby="tabInspect" hidden></div>
+        <div id="paneScene" role="tabpanel" aria-labelledby="tabScene" hidden></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="statusbar">
+    <span>ENGINE <span class="ok">v3.0.0</span></span>
+    <span>GIT SHA <span class="ok" id="stSha">dev</span></span>
+    <span>CRID L <span id="stCridL">P05036</span> · S <span id="stCridS">P00500</span></span>
+    <span id="stLatency">PIPELINE LATENCY —</span>
+    <span id="stScene">SCENE fixture_20261219 · deterministic</span>
+    <span>NISAR L1/L2 LATENCY 36–72h · 12-day repeat</span>
+    <span>CYGNSS PRIOR ±38° LAT ONLY</span>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   AEGIS-SAR v3.0 — Sprint 5 tactical console (SIMULATED SCENE — data-contract
+   demonstration). Every KPI below is COMPUTED at runtime from the embedded
+   deterministic fixture geometry by the spec section 2 formulas. No hardcoded
+   display values; every number is computed at runtime.
+   ===================================================================== */
+"use strict";
+
+/* ---------------------------------------------------------------
+   Embedded fixture scene (deterministic, hand-verifiable).
+   Local tangent frame ENU at AOI 24.3000 N, 94.2800 E (Mizoram civil
+   border-sector hill-road construction proxy — CIVILIAN infrastructure
+   monitoring; no military coordinates).
+   All offsets in METERS: [east, north] from the AOI origin.
+   --------------------------------------------------------------- */
+var FIXTURE = {
+  scene_id: "fixture_20261219",
+  label: "SIMULATED SCENE — data-contract demonstration",
+  aoi: { lat: 24.3000, lon: 94.2800, name: "Mizoram civil border-sector proxy (hill-road construction)" },
+  emitter_truth_m: [2900.0, 4100.0],          // ground truth, for fixture audit only
+  emitter_band: "GPS_L2_JAMMER_CANDIDATE",     // L-band 1219-1296 MHz narrowband
+  // Lines of Bearing. azimuth_deg_from_east = direction of LoB vector in the
+  // local ENU frame (math convention, CCW from East); u=(cos a, sin a),
+  // spec normal n=(-sin a, cos a). lever_km = anchor distance from emitter
+  // truth along the LoB (zero-Doppler look-plane ground intercept).
+  bearings: {
+    "RSLC-A118": { pass: "ASCENDING",  orbit_dir: "A", azimuth_deg_from_east: 66.0,  sigma_deg: 2.25, lever_km: 6.0, granule: "NISAR_L1_PR_RSLC_001_005_A118_F410_D20260906T0024", slow_time_s: 412.8, streak_block: 37 },
+    "RSLC-A131": { pass: "ASCENDING",  orbit_dir: "A", azimuth_deg_from_east: 74.0,  sigma_deg: 2.25, lever_km: 7.0, granule: "NISAR_L1_PR_RSLC_001_005_A131_F410_D20261012T0019", slow_time_s: 388.2, streak_block: 41 },
+    "RSLC-D047": { pass: "DESCENDING", orbit_dir: "D", azimuth_deg_from_east: 134.0, sigma_deg: 2.25, lever_km: 6.5, granule: "NISAR_L1_PR_RSLC_001_005_D047_F410_D20261018T1147", slow_time_s: 295.4, streak_block: 22 }
+  },
+  // FOPEN clusters (Channel 2) — v2.6 gates already passed; classification
+  // vocabulary mirrors the engine contract.
+  clusters: [
+    { id: "CUE-01", classification: "SUB_CANOPY_STRUCTURE",  phaseState: "HARDENED_RELOCK",  east_m: 3020.0, north_m: 4170.0, pad_area_m2: 1600.0, z_struct: 6.8, z_div: 3.1, coh_20m: 0.82, d_lhh_db: 6.2, s_dvol: 0.12, band_attribution: "GPS_L2_JAMMER_CANDIDATE", mchi_s_vol: null, cygnss_prior: "MATCH", cycle_count: 3, track: 118, frame: 410, orbit_direction: "ASCENDING", granule_ids: ["NISAR_L2_GCOV_001_003_A118_F410_D20260906", "NISAR_L2_GUNW_001_003_A118_F410_D20260906"], latency_h: 52.0 },
+    { id: "CUE-02", classification: "CANOPY_CLEARING_PAD",   phaseState: "PERSISTENT_ANOMALY", east_m: -1250.0, north_m: 2650.0, pad_area_m2: 35600.0, z_struct: 4.9, z_div: 2.6, coh_20m: 0.61, d_lhh_db: 4.1, s_dvol: 0.09, band_attribution: null, mchi_s_vol: 0.28, cygnss_prior: "UNOBSERVED", cycle_count: 2, track: 118, frame: 410, orbit_direction: "ASCENDING", granule_ids: ["NISAR_L2_GCOV_001_003_A118_F410_D20260906", "NISAR_BIH_S02_GCOV_001_002_A118_F410_D20260906"], latency_h: 49.0 },
+    { id: "CUE-03", classification: "LINEAR_CORRIDOR_CUT",   phaseState: "ACTIVE_EARTHWORK",  east_m: -3450.0, north_m: -1150.0, pad_area_m2: 39200.0, z_struct: 5.6, z_div: 2.9, coh_20m: 0.44, d_lhh_db: 5.4, s_dvol: 0.07, band_attribution: null, mchi_s_vol: 0.19, cygnss_prior: "UNOBSERVED", cycle_count: 1, track: 131, frame: 410, orbit_direction: "ASCENDING", granule_ids: ["NISAR_L2_GCOV_001_003_A131_F410_D20261012"], latency_h: 61.0 },
+    { id: "CUE-04", classification: "SUB_CANOPY_STRUCTURE",  phaseState: "PERSISTENT_ANOMALY", east_m: 5480.0, north_m: -2180.0, pad_area_m2: 16800.0, z_struct: 6.1, z_div: 2.8, coh_20m: 0.77, d_lhh_db: 5.9, s_dvol: 0.11, band_attribution: null, mchi_s_vol: 0.14, cygnss_prior: "SEPARATE_HYPOTHESIS", cycle_count: 2, track: 47, frame: 410, orbit_direction: "DESCENDING", granule_ids: ["NISAR_L2_GCOV_001_003_D047_F410_D20261018"], latency_h: 58.0 }
+  ],
+  // CYGNSS L1 historical prior center (meters ENU) — demonstrates the
+  // consistency gate: SEPARATE_HYPOTHESIS for CUE-04 offset, MATCH near fix.
+  cygnss_prior: { east_m: 3140.0, north_m: 4230.0, sigma_m: [900.0, 720.0], source: "PO.DAAC CYGNSS L1 SDR v3.2 (public latency ~24h-6d, ±38° lat)" },
+  provenance: {
+    crid_l: "P05036", crid_s: "P00500",
+    engine_git_sha: "dev",
+    pipeline_latency_hours: 58.0,
+    beta_source: "OLS fit over 4 cycle pairs (see computeBeta)"
+  },
+  // Beta OLS inputs: cycle mean sigma-0 moisture index (x) vs dB response (y)
+  beta_ols: { x: [0.11, 0.19, 0.26, 0.34, 0.41, 0.48], y: [0.14, 0.19, 0.28, 0.34, 0.40, 0.46] },
+  cue_efficiency_counts: { alert_px: 817, n_pix: 76240 }   // (1 - alertPx/N_PIX) * 100
+};
+
+var CHI2_95_2DOF = 5.991;          // chi^2_2(0.95)
+var CEP50_COEFF = 0.5887;          // Bridges normal-fit coefficient
+var LOW_CROSS_DEG = 15.0;          // below: LOW_GDOP_SINGLE_ORBIT
+var HIGH_CROSS_MIN_DEG = 45.0;     // [45,90]: HIGH_GDOP_CROSS_ORBIT
+var POOR_GEOM_WARN_DEG = 20.0;     // spec §0.2 badge threshold
+var METERS_PER_DEG_LAT = 111320.0;
+
+/* ---------------------------------------------------------------
+   Vector / matrix helpers (2x2, plain arrays — zero dependencies)
+   --------------------------------------------------------------- */
+function deg2rad(d){ return d * Math.PI / 180.0; }
+function eig2x2(m){
+  // m = [[a,b],[c,d]] symmetric (b==c). Returns {lam1>=lam2, v1:[x,y] unit}
+  var a=m[0][0], b=m[0][1], c=m[1][0], d=m[1][1];
+  var tr=a+d, det=a*d-b*c;
+  var disc=Math.sqrt(Math.max(0.0,tr*tr/4.0-det));
+  var lam1=tr/2.0+disc, lam2=tr/2.0-disc;
+  var v1;
+  if (Math.abs(lam1-a)>=Math.abs(lam1-d)) v1=[b, lam1-a]; else v1=[lam1-d, c];
+  var n=Math.hypot(v1[0],v1[1])||1.0;
+  v1=[v1[0]/n, v1[1]/n];
+  if (lam2>lam1){ var t=lam1; lam1=lam2; lam2=t; }
+  return { lam1:Math.max(lam1,0), lam2:Math.max(lam2,0), v1:v1 };
+}
+function solve2x2(m, rhs){
+  var det=m[0][0]*m[1][1]-m[0][1]*m[1][0];
+  return [ ( m[1][1]*rhs[0]-m[0][1]*rhs[1])/det,
+           (-m[1][0]*rhs[0]+m[0][0]*rhs[1])/det ];
+}
+function inv2x2(m){
+  var det=m[0][0]*m[1][1]-m[0][1]*m[1][0];
+  return [[ m[1][1]/det, -m[0][1]/det], [-m[1][0]/det, m[0][0]/det]];
+}
+
+/* ---------------------------------------------------------------
+   Channel 1B — WLS bearing solver + honest 95% GDOP ellipse (spec §2.2)
+   --------------------------------------------------------------- */
+function anchorFor(bearing){
+  // anchor p_k on the true LoB at lever_km from emitter truth (meters ENU)
+  var a=deg2rad(bearing.azimuth_deg_from_east);
+  var L=bearing.lever_km*1000.0;
+  var u=[Math.cos(a), Math.sin(a)];
+  return [FIXTURE.emitter_truth_m[0]-u[0]*L, FIXTURE.emitter_truth_m[1]-u[1]*L];
+}
+function solveRF(bearingList){
+  // WLS over M bearings: A = sum w n n^T ; x = A^-1 (sum w n n^T p)
+  // w_k = 1/(lever_m * sigma_rad)^2 — cross-track 1-sigma in meters at the
+  // anchor. Sigma_RF = A^-1 (s^2 = 1: M=2 no redundancy; M=3 clamped >= 1
+  // per engine contract bearing_triangulator.solve()).
+  var A=[[0,0],[0,0]], rhs=[0,0], wsum=0, res2=0, n=len(bearingList);
+  for (var i=0;i<n;i++){
+    var b=bearingList[i], p=b._anchor;
+    var a=deg2rad(b.azimuth_deg_from_east);
+    var nv=[-Math.sin(a), Math.cos(a)];            // spec normal n_k
+    var sr=deg2rad(b.sigma_deg);
+    var w=1.0/Math.pow(b.lever_km*1000.0*sr,2.0);
+    var nn=[[w*nv[0]*nv[0], w*nv[0]*nv[1]],[w*nv[0]*nv[1], w*nv[1]*nv[1]]];
+    A[0][0]+=nn[0][0]; A[0][1]+=nn[0][1]; A[1][0]+=nn[1][0]; A[1][1]+=nn[1][1];
+    rhs[0]+=nn[0][0]*p[0]+nn[0][1]*p[1];
+    rhs[1]+=nn[1][0]*p[0]+nn[1][1]*p[1];
+    wsum+=w;
+  }
+  var x=solve2x2(A,rhs);
+  // weighted residual scale (>= 1 clamp, engine contract)
+  var s2=1.0;
+  if (n>2){
+    for (var j=0;j<n;j++){
+      var bb=bearingList[j], pp=bb._anchor;
+      var aj=deg2rad(bb.azimuth_deg_from_east);
+      var nj=[-Math.sin(aj), Math.cos(aj)];
+      var off=nj[0]*(x[0]-pp[0])+nj[1]*(x[1]-pp[1]);
+      var lever=Math.max(Math.hypot(x[0]-pp[0],x[1]-pp[1]),1.0);
+      var wj=1.0/Math.pow(deg2rad(bb.sigma_deg),2.0);
+      res2+=wj*Math.pow(off/lever,2.0);
+    }
+    s2=Math.max(res2/(n-2),1.0);
+  }
+  var S=inv2x2(A);
+  S=[[S[0][0]*s2,S[0][1]*s2],[S[1][0]*s2,S[1][1]*s2]];
+  var eg=eig2x2(S);
+  var a95=Math.sqrt(CHI2_95_2DOF*eg.lam1);
+  var b95=Math.sqrt(CHI2_95_2DOF*eg.lam2);
+  var cep50=CEP50_COEFF*(Math.sqrt(eg.lam1)+Math.sqrt(eg.lam2));
+  var orient=Math.atan2(eg.v1[1],eg.v1[0]);        // major-axis angle, rad from East
+  // max pairwise crossing angle of LoB directions (mod 180)
+  var th=0.0;
+  for (var r=0;r<n;r++) for (var s=r+1;s<n;s++){
+    var d=Math.abs(bearingList[r].azimuth_deg_from_east-bearingList[s].azimuth_deg_from_east)%180.0;
+    d=Math.min(d,180.0-d);
+    if (d>th) th=d;
+  }
+  var status, warn=false;
+  if (th<LOW_CROSS_DEG) status="LOW_GDOP_SINGLE_ORBIT";
+  else if (th>=HIGH_CROSS_MIN_DEG && th<=90.0) status="HIGH_GDOP_CROSS_ORBIT";
+  else status="AMBIGUOUS_GEOMETRY";
+  if (th<POOR_GEOM_WARN_DEG) warn=true;             // POOR_GEOMETRY_GDOP badge (§0.2)
+  return { x_hat:x, Sigma:S, lam1:eg.lam1, lam2:eg.lam2, a95:a95, b95:b95,
+           cep50:cep50, orient_rad:orient, theta_cross_deg:th,
+           gdop_status:status, poor_geometry:warn, s_hat2:s2 };
+}
+function len(a){ return a.length; }
+
+/* ---------------------------------------------------------------
+   Channel 3 — Bayesian RF-to-20m-Pad coupler (spec §2.4)
+   --------------------------------------------------------------- */
+function dMahalanobis(pt, fix){
+  var dx=pt[0]-fix.x_hat[0], dy=pt[1]-fix.x_hat[1];
+  var S=fix.Sigma;
+  var det=S[0][0]*S[1][1]-S[0][1]*S[1][0];
+  // Sigma^-1 = [[S11,-S01],[-S10,S00]]/det
+  var q=( S[1][1]*dx*dx - (S[0][1]+S[1][0])*dx*dy + S[0][0]*dy*dy )/det;
+  if (q<0) q=0;
+  return Math.sqrt(q);
+}
+function phiRelock(phaseState){
+  if (phaseState==="HARDENED_RELOCK") return 2.0;
+  if (phaseState==="ACTIVE_EARTHWORK") return 1.2;
+  return 0.8;                                       // PERSISTENT_ANOMALY
+}
+function sFopen(c){
+  var raw=(0.45*c.z_struct + 0.35*c.z_div + 0.20*phiRelock(c.phaseState))/5.0;
+  return Math.min(1.0, Math.max(0.0, raw));
+}
+function wRf(dM){
+  var d2=dM*dM;
+  return (d2<=CHI2_95_2DOF) ? Math.exp(-0.5*d2) : 0.0;
+}
+function qGdop(fix){
+  return fix.gdop_status==="HIGH_GDOP_CROSS_ORBIT" ? 1.0 : 0.65;
+}
+function pJoint(S, W, Q){
+  return 1.0-(1.0-0.85*S)*(1.0-0.75*W*Q);
+}
+function compressionRatio(fix, padAreaM2){
+  return Math.PI*fix.a95*fix.b95/padAreaM2;         // meters^2 both
+}
+function coupleCluster(c, fix){
+  var pt=[c.east_m,c.north_m];
+  var dM=dMahalanobis(pt,fix);
+  var W=wRf(dM);
+  var S=sFopen(c);
+  var Q=qGdop(fix);
+  var P=W>0 ? pJoint(S,W,Q) : 0.0;
+  var locked=(dM*dM)<=CHI2_95_2DOF;
+  return { dM:dM, dM2:dM*dM, W:W, S:S, Q:Q, P:P,
+           locked:locked,
+           compression:compressionRatio(fix,c.pad_area_m2),
+           cygnss_status:c.cygnss_prior };
+}
+
+/* ---------------------------------------------------------------
+   Beta OLS fit (moisture slope, clamped 0.45–1.25 — engine contract)
+   cue_efficiency = (1 - alertPx/N_PIX) * 100
+   --------------------------------------------------------------- */
+function computeBeta(x, y){
+  var n=len(x), sx=0, sy=0, sxy=0, sxx=0;
+  for (var i=0;i<n;i++){ sx+=x[i]; sy+=y[i]; sxy+=x[i]*y[i]; sxx+=x[i]*x[i]; }
+  var mx=sx/n, my=sy/n;
+  var slope=(sxy-n*mx*my)/Math.max(sxx-n*mx*mx,1e-12);
+  var clamped=Math.min(1.25, Math.max(0.45, slope));
+  return { slope:slope, clamped:clamped };
+}
+function computeCueEfficiency(alertPx, nPix){
+  return (1.0-alertPx/nPix)*100.0;
+}
+
+/* ---------------------------------------------------------------
+   CYGNSS consistency gate (spec §2.3) — d^2_consist vs 5.991
+   --------------------------------------------------------------- */
+function cygnssGate(fix){
+  var dx=fix.x_hat[0]-FIXTURE.cygnss_prior.east_m;
+  var dy=fix.x_hat[1]-FIXTURE.cygnss_prior.north_m;
+  var Sc=[[FIXTURE.cygnss_prior.sigma_m[0]*FIXTURE.cygnss_prior.sigma_m[0],0],
+          [0,FIXTURE.cygnss_prior.sigma_m[1]*FIXTURE.cygnss_prior.sigma_m[1]]];
+  var T=[[fix.Sigma[0][0]+Sc[0][0], fix.Sigma[0][1]+Sc[0][1]],
+         [fix.Sigma[1][0]+Sc[1][0], fix.Sigma[1][1]+Sc[1][1]]];
+  var det=T[0][0]*T[1][1]-T[0][1]*T[1][0];
+  var d2=(T[1][1]*dx*dx-(T[0][1]+T[1][0])*dx*dy+T[0][0]*dy*dy)/det;
+  return { d2_consist:d2, passed:d2<CHI2_95_2DOF };
+}
+
+/* ---------------------------------------------------------------
+   Scene state + scenario assembly
+   --------------------------------------------------------------- */
+var state = {
+  scenario: "cross",          // "cross" = 3 LoB lock (68 deg) | "single" = 2 LoB RFI (8 deg)
+  showRf: true,
+  selected: "CUE-01"
+};
+function bearingList(){
+  var ids = state.scenario==="single"
+    ? ["RSLC-A118","RSLC-A131"]
+    : ["RSLC-A118","RSLC-A131","RSLC-D047"];
+  var out=[];
+  for (var i=0;i<ids.length;i++){
+    var b=Object.assign({id:ids[i]},FIXTURE.bearings[ids[i]]);
+    b._anchor=anchorFor(b);
+    out.push(b);
+  }
+  return out;
+}
+function computeScene(){
+  var bearings=bearingList();
+  var fix=solveRF(bearings);
+  var coupled=[];
+  for (var i=0;i<FIXTURE.clusters.length;i++){
+    var c=FIXTURE.clusters[i];
+    coupled.push(Object.assign({},c,coupleCluster(c,fix)));
+  }
+  var beta=computeBeta(FIXTURE.beta_ols.x, FIXTURE.beta_ols.y);
+  var cueEff=computeCueEfficiency(FIXTURE.cue_efficiency_counts.alert_px, FIXTURE.cue_efficiency_counts.n_pix);
+  var gate=cygnssGate(fix);
+  return { bearings:bearings, fix:fix, coupled:coupled, beta:beta, cueEff:cueEff, gate:gate };
+}
+
+/* ---------------------------------------------------------------
+   Formatting helpers (spec §3.2 precision contract)
+   --------------------------------------------------------------- */
+function f4(v){ return v.toFixed(4); }
+function f6(v){ return v.toFixed(6); }
+function f1(v){ return v.toFixed(1); }
+function f2(v){ return v.toFixed(2); }
+function fmtKm(m){ return m>=1000 ? f2(m/1000.0)+" km" : Math.round(m)+" m"; }
+function fmtLat(lat){ return f4(Math.abs(lat))+(lat>=0?" N":" S"); }
+function fmtLon(lon){ return f4(Math.abs(lon))+(lon>=0?" E":" W"); }
+function enuToLonLat(e,n){
+  var lat=FIXTURE.aoi.lat + n/METERS_PER_DEG_LAT;
+  var lon=FIXTURE.aoi.lon + e/(METERS_PER_DEG_LAT*Math.cos(deg2rad(FIXTURE.aoi.lat)));
+  return [lon,lat];
+}
+
+/* ---------------------------------------------------------------
+   SVG tactical canvas (no WebGL, no shaders — spec §3.3)
+   --------------------------------------------------------------- */
+var NS="http://www.w3.org/2000/svg";
+function el(name, attrs, parent){
+  var e=document.createElementNS(NS,name);
+  for (var k in attrs) e.setAttribute(k,attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+var sceneSvg, W=1000, H=700, VIEW={ e0:-5600, e1:8400, n0:-4800, n1:7200 }; // meters ENU
+function proj(e,n){
+  var x=(e-VIEW.e0)/(VIEW.e1-VIEW.e0)*W;
+  var y=(VIEW.n1-n)/(VIEW.n1-VIEW.n0)*H;
+  return [x,y];
+}
+function fmtKmAcross(){ // diagonal across the view, for the scale readout
+  var d=Math.hypot(VIEW.e1-VIEW.e0, VIEW.n1-VIEW.n0)/1000.0;
+  return f2(d);
+}
+function renderScene(s){
+  sceneSvg=document.getElementById("scene");
+  while (sceneSvg.firstChild) sceneSvg.removeChild(sceneSvg.firstChild);
+  sceneSvg.setAttribute("viewBox","0 0 "+W+" "+H);
+  sceneSvg.setAttribute("preserveAspectRatio","xMidYMid slice");
+
+  // -- terrain-toned backdrop: flat slate tones, subtle hillshade ridges --
+  el("rect",{x:0,y:0,width:W,height:H,fill:"#0B1222"},sceneSvg);
+  // deterministic hillshade ridge contours (pseudo-terrain, flat styling)
+  for (var r=0;r<9;r++){
+    var dAttr="M 0 "+(60+r*72).toString();
+    var seg=42+r*6;
+    for (var x=seg;x<=W+seg;x+=seg){
+      var yy=60+r*72+26*Math.sin((x*0.9+r*137)/50.0)+14*Math.sin((x+r*61)/23.0);
+      dAttr+=" L "+x.toString()+" "+yy.toFixed(1).toString();
+    }
+    el("path",{d:dAttr,fill:"none",stroke:"#111C33","stroke-width":(r%2===0?2:1),opacity:(r%2===0?0.5:0.35)},sceneSvg);
+  }
+  // -- graticule hairlines (2 km grid) --
+  var g2=2000.0;
+  for (var e=Math.ceil(VIEW.e0/g2)*g2; e<=VIEW.e1; e+=g2){
+    var p0=proj(e,VIEW.n0), p1=proj(e,VIEW.n1);
+    el("line",{x1:p0[0],y1:p0[1],x2:p1[0],y2:p1[1],stroke:"#1E293B","stroke-width":1,opacity:0.55},sceneSvg);
+  }
+  for (var nn=Math.ceil(VIEW.n0/g2)*g2; nn<=VIEW.n1; nn+=g2){
+    var q0=proj(VIEW.e0,nn), q1=proj(VIEW.e1,nn);
+    el("line",{x1:q0[0],y1:q0[1],x2:q1[0],y2:q1[1],stroke:"#1E293B","stroke-width":1,opacity:0.55},sceneSvg);
+  }
+  // scale bar (1 km)
+  var sb0=proj(1000,VIEW.n0), sb1=proj(2000,VIEW.n0);
+  el("line",{x1:sb0[0],y1:H-16,x2:sb1[0],y2:H-16,stroke:"#94A3B8","stroke-width":2},sceneSvg);
+  var t=el("text",{x:sb0[0],y:H-24,fill:"#94A3B8","font-size":11,"font-family":"JetBrains Mono, monospace"},sceneSvg);
+  t.textContent="1 km";
+
+  var fix=s.fix;
+
+  // -- LoB bearing lines from orbit-track anchors (dashed, --sig-rf-ellipse) --
+  if (state.showRf){
+    for (var i=0;i<s.bearings.length;i++){
+      var b=s.bearings[i], p=b._anchor;
+      var a=deg2rad(b.azimuth_deg_from_east);
+      var u=[Math.cos(a),Math.sin(a)];
+      var L1=1.0*1000, L2=13.0*1000;   // draw the bearing ray through the AOI
+      var q0=proj(p[0]+u[0]*-L1, p[1]+u[1]*-L1);
+      var q1=proj(p[0]+u[0]*L2,  p[1]+u[1]*L2);
+      el("line",{x1:q0[0],y1:q0[1],x2:q1[0],y2:q1[1],stroke:"#FACC15","stroke-width":1,"stroke-dasharray":"7 5",opacity:0.9},sceneSvg);
+      var qa=proj(p[0],p[1]);
+      el("rect",{x:qa[0]-3,y:qa[1]-3,width:6,height:6,fill:"#020617",stroke:"#FACC15","stroke-width":1},sceneSvg);
+      var lb=el("text",{x:qa[0]+6,y:qa[1]+4,fill:"#FACC15","font-size":10,"font-family":"JetBrains Mono, monospace"},sceneSvg);
+      lb.textContent=b.id;
+    }
+  }
+
+  // -- RF 95% error ellipse (crisp DASHED #FACC15) + center crosshair --
+  if (state.showRf){
+    var ce=proj(fix.x_hat[0],fix.x_hat[1]);
+    var path="";
+    for (var t2=0;t2<=64;t2++){
+      var tt=2.0*Math.PI*t2/64.0;
+      var ex=fix.a95*Math.cos(tt), ey=fix.b95*Math.sin(tt);
+      var co=Math.cos(fix.orient_rad), si=Math.sin(fix.orient_rad);
+      var ee=ex*co-ey*si, en2=ex*si+ey*co;
+      var pp=proj(fix.x_hat[0]+ee, fix.x_hat[1]+en2);
+      path+=(t2===0?"M":"L")+pp[0].toFixed(1)+" "+pp[1].toFixed(1);
+    }
+    path+="Z";
+    el("path",{d:path,fill:"rgba(250,204,21,0.05)",stroke:"#FACC15","stroke-width":1.5,"stroke-dasharray":"6 4",fillRule:"evenodd"},sceneSvg);
+    // center crosshair
+    el("line",{x1:ce[0]-10,y1:ce[1],x2:ce[0]+10,y2:ce[1],stroke:"#FACC15","stroke-width":1.5},sceneSvg);
+    el("line",{x1:ce[0],y1:ce[1]-10,x2:ce[0],y2:ce[1]+10,stroke:"#FACC15","stroke-width":1.5},sceneSvg);
+    var fixLbl=el("text",{x:ce[0]+12,y:ce[1]-10,fill:"#FACC15","font-size":11,"font-family":"JetBrains Mono, monospace"},sceneSvg);
+    fixLbl.textContent="RF FIX 95% · "+fmtKm(fix.a95)+" × "+fmtKm(fix.b95);
+  }
+
+  // -- FOPEN clusters: reticle diamonds colored by classification --
+  for (var k=0;k<s.coupled.length;k++){
+    var c=s.coupled[k];
+    var cp=proj(c.east_m,c.north_m);
+    var col = c.classification==="SUB_CANOPY_STRUCTURE" ? "#F43F5E"
+            : c.classification==="CANOPY_CLEARING_PAD"  ? "#F59E0B"
+            : "#38BDF8";
+    var g=el("g",{transform:"translate("+cp[0]+","+cp[1]+")",cursor:"pointer"},sceneSvg);
+    var R=7;
+    el("path",{d:"M 0 "+(-R)+" L "+R+" 0 L 0 "+R+" L "+(-R)+" 0 Z",fill:"none",stroke:col,"stroke-width":1.6},g);
+    if (c.locked && state.showRf){
+      // solid #10B981 lock ring (crisp 2px, flat)
+      el("circle",{cx:0,cy:0,r:12,fill:"none",stroke:"#10B981","stroke-width":2},g);
+    }
+    if (state.selected===c.id){
+      el("rect",{x:-16,y:-16,width:32,height:32,fill:"none",stroke:"#38BDF8","stroke-width":1,"stroke-dasharray":"4 3"},g);
+    }
+    var tl=el("text",{x:14,y:4,fill:col,"font-size":11,"font-family":"JetBrains Mono, monospace"},g);
+    tl.textContent=c.id+(c.locked?" ·RF_LOCKED_PAD":"");
+    (function(cc){ g.addEventListener("click",function(){ selectCue(cc.id); }); })(c);
+  }
+
+  // -- 20m pad candidate marker inside the ellipse (CUE-01) --
+  for (var m=0;m<s.coupled.length;m++){
+    var cu=s.coupled[m];
+    if (cu.id!=="CUE-01") continue;
+    var mp=proj(cu.east_m,cu.north_m);
+    // 40m pad at ~1:14 scale would be sub-pixel: draw 20m pad footprint at
+    // fixed minimum visual size 6px, labeled honestly.
+    el("rect",{x:mp[0]-3,y:mp[1]-3,width:6,height:6,fill:cu.locked?"#10B981":"#F1F5F9",opacity:0.9},sceneSvg);
+  }
+}
+
+/* ---------------------------------------------------------------
+   KPI strip — every value computed from fixture geometry (no hardcoded strings)
+   --------------------------------------------------------------- */
+function byId(id){ return document.getElementById(id); }
+function fmtIntThousands(v){
+  var r=Math.round(v);
+  var t=Math.abs(r).toString(), out="";
+  while (t.length>3){ out=","+t.slice(-3)+out; t=t.slice(0,-3); }
+  return (r<0?"-":"")+t+out;
+}
+function updateKpis(s){
+  var fix=s.fix, cue=s.coupled[0];   // CUE-01 is the coupled 20m pad
+  byId("kpiCueEff").textContent=f2(s.cueEff)+" %";
+  byId("kpiBeta").textContent=f2(s.beta.clamped);
+  byId("kpiCep").textContent=fmtKm(fix.cep50);
+  byId("kpiAxes").textContent=fmtKm(fix.a95)+" × "+fmtKm(fix.b95);
+  byId("kpiTheta").textContent=f1(fix.theta_cross_deg)+"°";
+  byId("kpiPjoint").textContent=f2(cue.P);
+  byId("kpiCompression").textContent=fmtIntThousands(cue.compression)+"x · Ellipse→20m Pad";
+  var gd=byId("kpiGdop");
+  gd.textContent=fix.gdop_status==="LOW_GDOP_SINGLE_ORBIT"?"LOW_GDOP_SINGLE_ORBIT":"HIGH_GDOP_CROSS_ORBIT";
+  gd.style.color=fix.gdop_status==="LOW_GDOP_SINGLE_ORBIT"?"var(--sig-clearing)":"var(--sig-rf-locked)";
+  byId("kpiGdopU").textContent="θ<15° low · 45–90° high";
+  // badge + meta
+  byId("gdopBadge").hidden=!fix.poor_geometry;
+  byId("stageMeta").textContent="WGS84 · ENU @ 24.3000N 94.2800E · "+fmtKmAcross()+" km across · CEP50 "+fmtKm(fix.cep50);
+  byId("stLatency").textContent="PIPELINE LATENCY "+f1(FIXTURE.provenance.pipeline_latency_hours)+"h · SCENE "+FIXTURE.scene_id;
+}
+
+/* ---------------------------------------------------------------
+   Right rail: cue list, inspector dossier, scene provenance
+   --------------------------------------------------------------- */
+function classColor(cls){
+  return cls==="SUB_CANOPY_STRUCTURE"?"#F43F5E":cls==="CANOPY_CLEARING_PAD"?"#F59E0B":"#38BDF8";
+}
+function renderCueList(s){
+  var pane=byId("paneCues");
+  var html='<div class="panel"><h2>FOPEN Clusters — Gates 1–5 passed</h2>';
+  for (var i=0;i<s.coupled.length;i++){
+    var c=s.coupled[i];
+    html+='<button class="cue-row" type="button" data-cue="'+c.id+'" aria-current="'+(state.selected===c.id)+'">'
+        +'<span class="cue-id">'+c.id+'</span>'
+        +'<span class="cue-class"><span class="swatch" style="background:'+classColor(c.classification)+'"></span>'+c.classification+'</span>'
+        +'<span class="cue-p">'+(c.locked?"P "+f2(c.P):"UNCOUPLED")+'</span>'
+        +'</button>';
+  }
+  html+='</div><div class="hint">Click a cluster on the canvas or in this list to open its dossier. '
+        +'Clusters outside the 95% RF ellipse remain UNCOUPLED_FOPEN_ONLY (W_RF = 0).</div>';
+  pane.innerHTML=html;
+  var rows=pane.querySelectorAll(".cue-row");
+  for (var r=0;r<rows.length;r++){
+    rows[r].addEventListener("click",(function(id){ return function(){ selectCue(id); }; })(rows[r].getAttribute("data-cue")));
+  }
+}
+function propRow(f,v){ return '<tr><td class="f">'+f+'</td><td class="val">'+v+'</td></tr>'; }
+function renderInspector(s){
+  var pane=byId("paneInspect");
+  var c=null;
+  for (var i=0;i<s.coupled.length;i++) if (s.coupled[i].id===state.selected) c=s.coupled[i];
+  if (!c){ pane.innerHTML='<div class="hint">No cluster selected.</div>'; return; }
+  var fix=s.fix;
+  var lonlat=enuToLonLat(c.east_m,c.north_m);
+  var cyg=c.cygnss_status;
+  var html='';
+  html+='<div class="panel"><h2>Dossier — '+c.id+'</h2><table class="props">'
+    +propRow("Classification",'<span class="swatch" style="background:'+classColor(c.classification)+'"></span>'+c.classification)
+    +propRow("Phase state",c.phaseState+' <span class="chip">cycle '+c.cycle_count+'</span>')
+    +propRow("Position (WGS84)",fmtLat(lonlat[1])+", "+fmtLon(lonlat[0]))
+    +propRow("Pad area",fmtIntThousands(c.pad_area_m2)+" m²")
+    +'</table></div>';
+  html+='<div class="panel"><h2>Channel 2 — FOPEN physics</h2><table class="props">'
+    +propRow("ΔL_HH (double-bounce)",(c.d_lhh_db>=0?"+":"")+f1(c.d_lhh_db)+" dB")
+    +propRow("20m coherence ρ",f2(c.coh_20m))
+    +propRow("Z_struct / Z_div",f2(c.z_struct)+" / "+f2(c.z_div))
+    +propRow("S-band m-χ S_vol",c.mchi_s_vol===null?"N/A (L-band HH)":f2(c.mchi_s_vol))
+    +propRow("S_FOPEN",f2(c.S))
+    +'</table></div>';
+  html+='<div class="panel"><h2>Channel 3 — RF coupling</h2><table class="props">'
+    +propRow("Coupling status",c.locked?'<span class="chip locked">RF_LOCKED_PAD</span>':'<span class="chip">UNCOUPLED_FOPEN_ONLY</span>')
+    +propRow("Emitter band",c.band_attribution||"none attributed (FOPEN-only cluster)")
+    +propRow("Crossing angle",f1(fix.theta_cross_deg)+"° · "+fix.gdop_status)
+    +propRow("CEP50 / 95% axes",fmtKm(fix.cep50)+" / "+fmtKm(fix.a95)+" × "+fmtKm(fix.b95))
+    +propRow("Mahalanobis d_M",f2(c.dM)+" <span class='chip'>d_M² "+f2(c.dM2)+" vs 5.991</span>")
+    +propRow("W_RF (spatial prior)",f2(c.W)+" · Q_GDOP "+f2(c.Q))
+    +propRow("Joint posterior P_joint",f2(c.P))
+    +propRow("Compression ratio",fmtIntThousands(c.compression)+"x · ellipse→pad")
+    +propRow("CYGNSS L1 prior",'<span class="chip '+(cyg==="MATCH"?"locked":"amber")+'">'+cyg+'</span>'+(cyg==="SEPARATE_HYPOTHESIS"?" · d²_consist "+f2(s.gate.d2_consist):""))
+    +'</table></div>';
+  html+='<div class="panel"><h2>Provenance (immutable ledger)</h2><table class="props">'
+    +propRow("granule_ids (L2)",c.granule_ids.join("<br>"))
+    +propRow("CRIDs","L "+FIXTURE.provenance.crid_l+" · S "+FIXTURE.provenance.crid_s)
+    +propRow("engine_git_sha",FIXTURE.provenance.engine_git_sha)
+    +propRow("pipeline_latency_hours",f1(c.latency_h)+" h")
+    +propRow("track / frame / orbit",c.track+" / "+c.frame+" / "+c.orbit_direction)
+    +'</table></div>';
+  pane.innerHTML=html;
+}
+function renderScenePanel(s){
+  var pane=byId("paneScene");
+  var fix=s.fix;
+  var fl=enuToLonLat(fix.x_hat[0],fix.x_hat[1]);
+  var html='<div class="panel"><h2>Scene — '+FIXTURE.scene_id+'</h2><table class="props">'
+    +propRow("Label",'<span class="chip amber">'+FIXTURE.label+'</span>')
+    +propRow("AOI",fmtLat(FIXTURE.aoi.lat)+", "+fmtLon(FIXTURE.aoi.lon))
+    +propRow("Target proxy",FIXTURE.aoi.name)
+    +propRow("Scenario",state.scenario==="single"?"Single-orbit RFI (2 LoB, 8° GDOP)":"Cross-orbit lock (3 LoB, 68° GDOP)")
+    +propRow("Bearings in fix",s.bearings.length+" of 3 in rolling bank")
+    +propRow("RF fix (WLS)",fmtLat(fl[1])+", "+fmtLon(fl[0]))
+    +propRow("Covariance λ1 / λ2",f2(fix.lam1)+" / "+f2(fix.lam2)+" m²")
+    +propRow("s_hat²",f2(fix.s_hat2))
+    +'</table></div>';
+  html+='<div class="panel"><h2>Channel 1 — bearing bank</h2><table class="props">';
+  for (var i=0;i<3;i++){
+    var id=["RSLC-A118","RSLC-A131","RSLC-D047"][i];
+    var b=FIXTURE.bearings[id];
+    var active=s.bearings.some(function(bb){return bb.id===id;});
+    html+=propRow(id,active
+      ? b.pass+" · az "+f1(b.azimuth_deg_from_east)+"°E · σ "+f2(b.sigma_deg)+"° · lever "+f1(b.lever_km)+" km"
+      : b.pass+" · held out (single-orbit scenario)");
+  }
+  html+='</table></div>';
+  html+='<div class="panel"><h2>Global provenance</h2><table class="props">'
+    +propRow("beta_fitted (OLS)",f2(s.beta.clamped)+" <span class='chip'>raw slope "+f2(s.beta.slope)+"</span>")
+    +propRow("cue_efficiency",f2(s.cueEff)+" % <span class='chip'>(1 − 817/76 240)·100</span>")
+    +propRow("CYGNSS gate",s.gate.passed?"d²_consist "+f2(s.gate.d2_consist)+" < 5.991 — MATCH":"d²_consist "+f2(s.gate.d2_consist)+" ≥ 5.991 — SEPARATE_HYPOTHESIS")
+    +propRow("Data tempo","36–72 h EOB · 12-day exact repeat (~6 day Asc+Desc)")
+    +propRow("Sensors","NISAR L1_RSLC/L2_GCOV/L2_GUNW (ASF) · ISRO Bhoonidhi S-SAR · PO.DAAC CYGNSS L1 (prior only)")
+    +'</table></div>';
+  pane.innerHTML=html;
+}
+
+/* ---------------------------------------------------------------
+   GeoJSON export (RFC 7946) — Blob download, coords 6 decimals
+   --------------------------------------------------------------- */
+function ellipseRingLonLat(fix){
+  // 64 vertices + closing point, lon/lat, 6 decimals (spec §3.2)
+  var c=fix.x_hat, ring=[];
+  var co=Math.cos(fix.orient_rad), si=Math.sin(fix.orient_rad);
+  for (var i=0;i<=64;i++){
+    var t=2.0*Math.PI*i/64.0;
+    var ex=fix.a95*Math.cos(t), ey=fix.b95*Math.sin(t);
+    var ee=ex*co-ey*si, en2=ex*si+ey*co;
+    var ll=enuToLonLat(c[0]+ee, c[1]+en2);
+    ring.push([+ll[0].toFixed(6), +ll[1].toFixed(6)]);
+  }
+  if (ring[0][0]!==ring[ring.length-1][0]||ring[0][1]!==ring[ring.length-1][1]) ring.push(ring[0]);
+  return ring;
+}
+function buildGeoJSON(s){
+  var fix=s.fix, fl=enuToLonLat(fix.x_hat[0],fix.x_hat[1]);
+  var feats=[];
+  // Feature 1: RF 95% ellipse polygon
+  var badges=[];
+  if (fix.theta_cross_deg<POOR_GEOM_WARN_DEG) badges.push("POOR_GEOMETRY_GDOP");
+  var ellProps={
+    feature_type:"RF_ELLIPSE_95", ellipse_id:"RF-E1",
+    gdop_status:fix.gdop_status, theta_cross_deg:+fix.theta_cross_deg.toFixed(2),
+    a95_m:+fix.a95.toFixed(2), b95_m:+fix.b95.toFixed(2),
+    cep50_m:+fix.cep50.toFixed(2), orientation_deg:+(fix.orient_rad*180/Math.PI).toFixed(2),
+    emitter_band:FIXTURE.emitter_band, warning_badges:badges,
+    bearing_ids:s.bearings.map(function(b){return b.id;}),
+    granule_ids:s.bearings.map(function(b){return b.granule;}),
+    crid_l:FIXTURE.provenance.crid_l, crid_s:FIXTURE.provenance.crid_s,
+    beta_fitted:+s.beta.clamped.toFixed(2),
+    engine_git_sha:FIXTURE.provenance.engine_git_sha,
+    pipeline_latency_hours:+FIXTURE.provenance.pipeline_latency_hours.toFixed(1),
+    latency_note:"standard L1/L2 latency 36-72 h",
+    tempo_label:"STRATEGIC PATTERN-OF-LIFE / EOB",
+    scene_id:FIXTURE.scene_id, simulated:true
+  };
+  feats.push({ type:"Feature", id:"RF-E1",
+    geometry:{type:"Polygon",coordinates:[ellipseRingLonLat(fix)]},
+    properties:ellProps });
+  // Features: coupled / uncoupled cues
+  for (var i=0;i<s.coupled.length;i++){
+    var c=s.coupled[i];
+    var ll=enuToLonLat(c.east_m,c.north_m);
+    var hold=null;
+    if (fix.gdop_status==="LOW_GDOP_SINGLE_ORBIT") hold="LOW_GDOP_SINGLE_ORBIT";
+    else if (c.cycle_count<=1 && c.phaseState==="ACTIVE_EARTHWORK") hold="FIRST_CYCLE_ACTIVE_EARTHWORK";
+    var cueProps={
+      feature_type:c.locked?"COUPLED_CUE":"FOPEN_CUE",
+      cue_id:c.id, classification:c.classification, phase_state:c.phaseState,
+      coupling_status:c.locked?"RF_LOCKED_PAD":"UNCOUPLED_FOPEN_ONLY",
+      alert_status:hold?"PENDING_CONFIRMATION":"CONFIRMED", hold_reason:hold,
+      cycle_count:c.cycle_count, pad_area_m2:c.pad_area_m2,
+      z_struct:c.z_struct, z_div:c.z_div, coh_20m:+c.coh_20m.toFixed(2),
+      p_joint:+c.P.toFixed(4), w_rf:+c.W.toFixed(4),
+      d_mahalanobis:+c.dM.toFixed(4), d_m2_vs_chi2:+c.dM2.toFixed(4),
+      compression_ratio:c.locked?+c.compression.toFixed(0):null,
+      s_fopen:+c.S.toFixed(4), cygnss_l1_prior_status:c.cygnss_prior,
+      emitter_band:c.band_attribution||null,
+      track:c.track, frame:c.frame, orbit_direction:c.orbit_direction,
+      gdop_status:fix.gdop_status,
+      warning_badges:(c.locked && fix.theta_cross_deg<POOR_GEOM_WARN_DEG)?["POOR_GEOMETRY_GDOP"]:[],
+      granule_ids:c.granule_ids,
+      crid_l:FIXTURE.provenance.crid_l, crid_s:FIXTURE.provenance.crid_s,
+      beta_fitted:+s.beta.clamped.toFixed(2),
+      crossing_angle_deg:+fix.theta_cross_deg.toFixed(2),
+      engine_git_sha:FIXTURE.provenance.engine_git_sha,
+      pipeline_latency_hours:+c.latency_h.toFixed(1),
+      latency_note:"standard L1/L2 latency 36-72 h",
+      tempo_label:"STRATEGIC PATTERN-OF-LIFE / EOB",
+      scene_id:FIXTURE.scene_id, simulated:true
+    };
+    feats.push({ type:"Feature", id:c.id,
+      geometry:{type:"Point",coordinates:[+ll[0].toFixed(6), +ll[1].toFixed(6)]},
+      properties:cueProps });
+  }
+  return {
+    type:"FeatureCollection",
+    features:feats,
+    properties:{ scene_id:FIXTURE.scene_id, label:FIXTURE.label,
+      aoi:{lat:FIXTURE.aoi.lat,lon:FIXTURE.aoi.lon},
+      engine:"AEGIS-SAR v3.0", engine_git_sha:FIXTURE.provenance.engine_git_sha,
+      crid_l:FIXTURE.provenance.crid_l, crid_s:FIXTURE.provenance.crid_s,
+      beta_fitted:+s.beta.clamped.toFixed(2),
+      cue_efficiency_pct:+s.cueEff.toFixed(2),
+      crossing_angle_deg:+fix.theta_cross_deg.toFixed(2),
+      cep50_m:+fix.cep50.toFixed(2),
+      cygnss_consistency_d2:+s.gate.d2_consist.toFixed(4),
+      tempo_label:"STRATEGIC PATTERN-OF-LIFE / EOB", simulated:true }
+  };
+}
+function exportGeoJSON(){
+  var s=computeScene();
+  var gj=buildGeoJSON(s);
+  var blob=new Blob([JSON.stringify(gj,null,2)],{type:"application/geo+json"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;
+  a.download="aegis_v3_"+FIXTURE.scene_id+"_"+(state.scenario==="single"?"single_orbit_8deg":"cross_orbit_68deg")+".geojson";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  window.__lastExport=JSON.stringify(gj);
+}
+
+/* ---------------------------------------------------------------
+   Controls + init
+   --------------------------------------------------------------- */
+function refresh(){
+  var s=computeScene();
+  updateKpis(s);
+  renderScene(s);
+  renderCueList(s);
+  renderInspector(s);
+  renderScenePanel(s);
+}
+function selectCue(id){
+  state.selected=id;
+  var s=computeScene();
+  renderScene(s); renderCueList(s); renderInspector(s);
+  switchTab("inspect");
+}
+function switchTab(which){
+  var tabs={"cues":"tabCues","inspect":"tabInspect","scene":"tabScene"};
+  var panes={"cues":"paneCues","inspect":"paneInspect","scene":"paneScene"};
+  for (var k in tabs){
+    byId(tabs[k]).setAttribute("aria-selected", k===which?"true":"false");
+    byId(panes[k]).hidden = k!==which;
+  }
+}
+function init(){
+  byId("btnGdop").addEventListener("click",function(){
+    state.scenario = state.scenario==="cross" ? "single" : "cross";
+    var btn=byId("btnGdop");
+    if (state.scenario==="single"){
+      btn.textContent="Cross-Orbit Lock (68°)";
+      btn.setAttribute("aria-pressed","true");
+    } else {
+      btn.textContent="Inject Single-Orbit RFI (8° GDOP)";
+      btn.setAttribute("aria-pressed","false");
+    }
+    refresh();
+  });
+  byId("btnExport").addEventListener("click",exportGeoJSON);
+  byId("tglRf").addEventListener("change",function(){ state.showRf=this.checked; refresh(); });
+  byId("tabCues").addEventListener("click",function(){ switchTab("cues"); });
+  byId("tabInspect").addEventListener("click",function(){ switchTab("inspect"); });
+  byId("tabScene").addEventListener("click",function(){ switchTab("scene"); });
+  window.addEventListener("resize",function(){ /* SVG is responsive via viewBox */ });
+  refresh();
+  switchTab("cues");
+}
+if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
+else init();
+</script>
+</body>
+</html>

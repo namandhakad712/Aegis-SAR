@@ -4695,6 +4695,11 @@ window.AEGIS_MANIFEST = {
     "border_relevance": "NONE \u2014 AOI is ~800 km from the India-Myanmar border and outside India entirely; the 454 flagged clusters are river-corridor change processes (channel migration, sandbar / vegetation dynamics) and are retained deliberately as a confounder library for gate calibration."
    },
    "evidenceMap": "assets/cases/seg009_033035_maps.png",
+   "evidencePanels": {
+    "before": "assets/cases/seg009_033035_before.png",
+    "after": "assets/cases/seg009_033035_after.png",
+    "delta": "assets/cases/seg009_033035_delta.png"
+   },
    "rulesVerdicts": [
     {
      "rule": "R1 joint observation",
@@ -5121,7 +5126,7 @@ window.AEGIS_MANIFEST = {
    }
   }
  },
- "generatedUtc": "2026-12-23T15:46:53.038907+00:00",
+ "generatedUtc": "2026-12-23T16:41:50.053671+00:00",
  "engineGitSha": "dev",
  "honesty": {
   "items": [
