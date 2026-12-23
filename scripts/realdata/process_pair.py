@@ -209,9 +209,12 @@ def main() -> None:
         rows_i, cols_i = np.where(sel)
         cr, cc = float(rows_i.mean()), float(cols_i.mean())
         lon, lat = tr.transform(float(xc[c0 + int(cc * f)]), float(yc[r0w + int(cr * f)]))
+        xk = (float(xc[c0 + int(cc * f)]) - float(xc[c0])) / 1000.0
+        yk = (float(yc[r0w + int(cr * f)]) - float(yc[r0w])) / 1000.0
         entry = {
             "id": ci, "area_m2": round(area, 1), "pixels_100m": n,
             "lat": round(lat, 5), "lon": round(lon, 5),
+            "x_km": round(xk, 3), "y_km": round(yk, 3),
             "mean_dHH_dB": round(float(np.nanmean(dz_hh[sel])), 3),
             "mean_dCPR_dB": round(float(np.nanmean(dz_cp[sel])), 3),
             "mean_Zstruct_std": round(float(np.nanmean(z_struct_s[sel])), 2),
@@ -263,8 +266,9 @@ def main() -> None:
             "lowSnrFlagCount": lowsnr_count,
             "lowSnrFlagArea_m2": round(lowsnr_area, 1),
             "snrFloorDb": SNR_FLOOR_DB, "discreteMax_m2": DISCRETE_MAX_M2,
-            "interpretation": "broad multi-km CPR patches = regional surface-state shift; "
-                             "discrete small-area candidates are tip-and-cue targets",
+            "interpretation": "broad regional CPR patches = surface-state shift "
+                             "between epochs; discrete small-area candidates are "
+                             "tip-and-cue targets",
         },
     }
     sj = os.path.join(a.outdir, f"{a.prefix}_stats.json")
@@ -288,6 +292,13 @@ def main() -> None:
     discrete_mask = np.isin(lab, [c["id"] for c in clusters]) if clusters else np.zeros_like(flag)
     axes[2].contour(gx, gy, np.where(np.isfinite(z_struct_s) & discrete_mask, 1.0, np.nan),
                     levels=[0.5], colors="lime", linewidths=0.9)
+    # visible marker overlay: 100 m clusters are sub-pixel at full-strip scale,
+    # so thin contours alone are invisible (audit P0). Draw lime square
+    # markers at every discrete candidate centroid so they read at any scale.
+    if clusters:
+        axes[2].scatter([c["x_km"] for c in clusters], [c["y_km"] for c in clusters],
+                        s=14, facecolors="none", edgecolors="lime",
+                        linewidths=1.0, zorder=5)
     axes[2].set_title("REAL $\\Delta Z_{struct}$ — discrete candidates (lime)\n"
                       f"SNR zone, {MIN_CLUSTER_AREA_M2:.0f}–{DISCRETE_MAX_M2:.0f} m², Z>{Z_FLAG}", fontsize=9)
     for ax, im in zip(axes, (im0, im1, im2)):

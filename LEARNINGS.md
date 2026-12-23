@@ -84,7 +84,53 @@
       future integration requires actions/checkout compatibility.
 - [ ] Re-check URS app_type=401 GET behavior once stable; document whether the
       Bearer flow works again after token reissue.
-- [ ] CI green-run check after 6d82230 — first real full-gate execution ever.
+- [x] CI green-run check after 6d82230 — **DONE: `a7736fa` is the first green
+      CI run in the repository's history** (typecheck + 113 vitest + smoke +
+      next build on GitHub runners). Full saga: d7557e9 (build script),
+      01ccd6e (checkout@v5 — insufficient), add4a1b (refname fetch —
+      insufficient), 6d82230 (git clone — checkout OK, P1012 DATABASE_URL),
+      a7736fa (job-level DATABASE_URL — GREEN).
+
+## Session 2026-12-23 (cont.) — Swarm audit of the live Evidence Archive
+
+### Audit verdict (3-role auditor over the LIVE Pages site)
+
+29. **All 40+ displayed values byte-exact vs manifest** (counts, areas, all 8
+    robust stats, granule IDs, 30/30 table rows, HUD bounds, tooltip
+    contents). Honesty mechanisms verified rendered ("—" fallbacks, Bhoonidhi
+    geo-gate note, pending-not-promoted). Zero console errors. This is the
+    standard every future case file must keep.
+30. **P0 caught: "lime contours" caption.** The map PNG contains ZERO
+    green-dominant pixels — 100 m clusters are sub-pixel at full-strip map
+    scale (36 km wide → 583 px panel), so 0.9pt contour lines do not survive
+    rendering. Independent pixel scans (auditor + orchestrator) both
+    confirmed. Fixes shipped: honest caption (table = candidate authority) +
+    `process_pair.py` now draws lime centroid square markers on future maps +
+    entries carry `x_km`/`y_km` plot coordinates.
+    **Rule: never caption what the pixels cannot show; verify raster claims
+    with a pixel scan before shipping evidence.**
+31. **Analysis prose overstated scale (P2):** "broad multi-km CPR patches" was
+    our own comment text, but the real numbers (51 patches / 9,360,000 m²)
+    give **0.18 km² avg per patch**. Corrected in the source stats artifact,
+    the app bundle copy, the future-case processor, and the gallery static
+    text. Measurements untouched — only prose aligned to them.
+    **Rule: recompute every adjective from the artifact's own numbers.**
+32. A11y/color-semantics fixes: `--mut-2` 3.65:1 → 5.2:1 (WCAG AA),
+    LOW-SNR cells red instead of amber (was confusable with regime),
+    inspect-state cyan instead of amber, mobile keeps all 5 nav anchors,
+    skip-link, SVG favicon, `fmtVal` replaceAll, negatives no longer dimmed.
+33. **Perf: three.js was 79% of initial payload (1.27 MB)** fetched eagerly
+    for a below-the-fold section — now deferred behind IntersectionObserver
+    (600px margin, verified loading on scroll); manifest.js now `defer`.
+    Initial page weight drops ~76%.
+
+### Status of the flagship persistence case (honest position)
+
+34. The seg-009 4-cycle Gate-3 re-lock (pairs 033→035 + 034→036) is fully
+    built and queued: granule IDs verified in the live CMR snapshot, fetcher
+    hardened, processor parametrized, joiner written, gallery dossier layout
+    shipped and tested in-memory. **The only blocker is the operator JWT
+    (URS `invalid_token`, entry 26).** No synthetic substitute will be used.
 
 ---
 

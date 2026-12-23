@@ -4593,6 +4593,6 @@
   "lowSnrFlagArea_m2": 610000.0,
   "snrFloorDb": -12.0,
   "discreteMax_m2": 50000.0,
-  "interpretation": "broad multi-km CPR patches = regional surface-state shift between epochs (post-monsoon drying regime); discrete small-area candidates are the tip-and-cue targets pending persistence re-lock (dual-period rule needs a 3rd epoch)"
+  "interpretation": "broad regional CPR patches (51 patches, 9,360,000 m2 total = ~0.18 km2 avg per patch) = surface-state shift between epochs (post-monsoon drying regime); discrete small-area candidates are the tip-and-cue targets pending persistence re-lock (dual-period rule needs a 3rd epoch)"
  }
 }
