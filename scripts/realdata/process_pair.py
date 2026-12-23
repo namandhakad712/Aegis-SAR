@@ -11,7 +11,7 @@ Every number comes from real HDF5 pixels. No synthetic values.
 
 Usage:
   python3 process_pair.py --t0 a.h5 --t1 b.h5 --prefix seg009_034036 \
-      --outdir data/real/cases --band L --region "Indo-Myanmar border" [--keep-h5]
+      --outdir data/real/cases --band L --region "<verified region>" [--keep-h5]
 """
 from __future__ import annotations
 
@@ -109,7 +109,8 @@ def main() -> None:
     ap.add_argument("--prefix", required=True)
     ap.add_argument("--outdir", default="data/real/cases")
     ap.add_argument("--band", default="L")
-    ap.add_argument("--region", default="Indo-Myanmar border")
+    ap.add_argument("--region", default=None,
+                   help="factual region name; REQUIRED — verify with geo_proof.py first")
     ap.add_argument("--keep-h5", action="store_true")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
@@ -232,7 +233,7 @@ def main() -> None:
 
     stats = {
         "source": "REAL NASA-ISRO NISAR L2 GCOV (ASF distribution, CMR C3622241360-ASF)",
-        "region": a.region, "band": a.band,
+        "region": a.region or "UNVERIFIED — run geo_proof.py", "band": a.band,
         "t0": {"granuleId": i0["granuleId"], "utc": i0["zeroDopplerStartTime"]},
         "t1": {"granuleId": i1["granuleId"], "utc": i1["zeroDopplerStartTime"]},
         "crid": i0["compositeReleaseId"],
@@ -305,7 +306,7 @@ def main() -> None:
         ax.set_xlabel("E-W [km]"); ax.set_ylabel("N-S [km]")
         fig.colorbar(im, ax=ax, shrink=0.85)
     fig.suptitle(
-        f"AEGIS-SAR on REAL NISAR L-band GCOV — {a.region} · pair {a.prefix} · "
+        f"AEGIS-SAR on REAL NISAR L-band GCOV — {a.region or "UNVERIFIED"} · pair {a.prefix} · "
         f"CRID {i0['compositeReleaseId']} · joint-observation strip", fontsize=10)
     p_png = os.path.join(a.outdir, f"{a.prefix}_maps.png")
     fig.savefig(p_png, dpi=110)

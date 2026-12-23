@@ -57,7 +57,7 @@ def case_from_stats(prefix, stats, maps_png, extra=None):
     case = {
         "id": prefix,
         "caseType": "REVISIT_PAIR",
-        "region": stats.get("region", "Indo-Myanmar border"),
+        "region": stats.get("region", "UNVERIFIED"),
         "t0": stats["t0"], "t1": stats["t1"],
         "crid": stats.get("crid"),
         "revisitDays": stats.get("revisitDays"),
@@ -71,6 +71,8 @@ def case_from_stats(prefix, stats, maps_png, extra=None):
         "flaggedCount": stats.get("flaggedCount"),
         "flaggedAreaTotalM2": stats.get("flaggedAreaTotal_m2", stats.get("flaggedAreaTotal_m2")),
         "regime": stats.get("regimeSeparation"),
+        "caseClass": stats.get("case_class"),
+        "geoVerdict": stats.get("geo_verdict"),
         "evidenceMap": rel,
         "rulesVerdicts": [
             {"rule": "R1 joint observation", "ok": bool(stats.get("jointObservation"))},
@@ -89,7 +91,9 @@ def case_from_persistence(prefix, p, stats_a, stats_b, maps_png_a, maps_png_b):
     case = {
         "id": prefix,
         "caseType": "DUAL_PERIOD_PERSISTENCE_RELOCK",
-        "region": stats_a.get("region", "Indo-Myanmar border"),
+        "region": stats_a.get("region", "UNVERIFIED"),
+        "caseClass": stats_a.get("case_class"),
+        "geoVerdict": stats_a.get("geo_verdict"),
         "headline": "Candidates re-locked across TWO independent 24-day pairs (no shared epoch)",
         "pairA": {"t0": stats_a["t0"], "t1": stats_a["t1"], "candidates": p["pairA"]["candidateCount"]},
         "pairB": {"t0": stats_b["t0"], "t1": stats_b["t1"], "candidates": p["pairB"]["candidateCount"]},
@@ -123,7 +127,14 @@ def main() -> None:
         s = load_json(demo_stats)
         dest_png = os.path.join(ASSETS, "seg009_033035_maps.png")
         shutil.copy2(demo_png, dest_png)
-        s["region"] = "Indo-Myanmar border highlands (frame 141 A, segment 009)"
+        geo = json.load(open(os.path.join(ROOT, "data", "real", "out", "seg009_geo_verdict.json")))
+        s["region"] = geo["region_honest"] + " (frame 141 A, segment 009)"
+        s["case_class"] = geo["case_class"]
+        s["geo_verdict"] = {
+            "in_country": geo["in_country"],
+            "nearest_indian_mainland_border_km": geo["nearest_indian_mainland_border_km"],
+            "border_relevance": geo["border_relevance"],
+        }
         cases.append(case_from_stats("seg009_033035", s, dest_png))
 
     # persistence flagship if present
@@ -190,13 +201,30 @@ def main() -> None:
         except Exception:
             inventory["gunwIndiaGranulesP1"] = None
 
+    # live border tasking queue (real CMR counts; written by cmr_border_hunt.py)
+    tasking_path = os.path.join(ROOT, "data", "real", "tasking_queue_border.json")
+    tasking = None
+    if os.path.exists(tasking_path):
+        try:
+            q = load_json(tasking_path)
+            tasking = {"status": q.get("status"), "zones": q.get("zones")}
+        except Exception:
+            tasking = None
+
     manifest = {
         "mission": MISSION, "rules": RULES, "gates": GATES,
         "inventory": inventory, "cases": uniq,
-        "generatedUtc": __import__("datetime").datetime.utcnow().isoformat() + "Z",
-        "honesty": "Every number comes from real NISAR HDF5 pixels or the live "
-                   "CMR catalog. Bhoonidhi S-band is geo-gated and reported as "
-                   "unreachable — never faked. Pending lists are never promoted.",
+        "taskingQueue": tasking,
+        "generatedUtc": __import__("datetime").datetime.now(
+            __import__("datetime").timezone.utc).isoformat(),
+        "engineGitSha": os.environ.get("AEGIS_GIT_SHA", "dev"),
+        "honesty": {"items": [
+            "Every number comes from real NISAR HDF5 pixels or the live CMR catalog — zero synthetic values.",
+            "Bhoonidhi S-band is DNS-geo-gated from non-India egress and reported as unreachable — never faked.",
+            "Pending single-pair candidates are never promoted; Gate-3 dual-period persistence is required.",
+            "Out-of-country confounder cases are labeled RIVERINE_CONFOUNDER_LIBRARY and never presented as border findings.",
+            "NISAR L1/L2 latency is 36-72h on a 12-day repeat — this is STRATEGIC PATTERN-OF-LIFE / EOB, not live tracking.",
+        ]},
     }
     out = os.path.join(DATA, "manifest.js")
     with open(out, "w") as fh:
