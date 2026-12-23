@@ -49,6 +49,12 @@ STORM_SIGMA_THRESHOLD = 2.5      # sigma multiplier for the storm gate
 QUARANTINE_FRAME = "QUARANTINE_FRAME"
 AUDIT_PASS = "AUDIT_PASS"
 
+# Gaussian consistency constant for estimator 2 in storm_stats: the MAD of
+# the below-median half of a unit Gaussian is ~0.3993 sigma, so scaling a
+# half-conditional MAD by 1/0.3993 yields a sigma-consistent background
+# scale (analogous to the 1.4826 constant for full-field MAD).
+HALF_BACKGROUND_MAD_CONSISTENCY = 2.5044
+
 
 @dataclass(frozen=True)
 class InstrumentGap:
@@ -242,8 +248,8 @@ class DriftWatchdog:
                     check="INSTRUMENT_GAP_DATE",
                     passed=False,
                     detail=(
-                        f"acquisition {cand.acquisition_time.isoformat()} falls in "
-                        f"declared {gap.instrument} gap "
+                        f"acquisition {cand.acquisition_time.isoformat()} falls "
+                        f"inside declared {gap.instrument} instrument gap "
                         f"[{gap.start_utc.isoformat()} .. {gap.end_utc.isoformat()}]: {gap.reason}"
                     ),
                 )
@@ -371,6 +377,25 @@ def storm_stats(residual_field: Any) -> dict[str, float]:
     residual exceeds `STORM_SIGMA_THRESHOLD` robust sigmas. Works with any
     2-D array-like (numpy arrays, nested lists); pure-stdlib fallback via
     float() conversion so the watchdog has no hard numpy dependency.
+
+    Dual-estimator design (both thresholds identical, most-conservative
+    fraction wins):
+
+      1. Full-field median + MAD (1.4826 consistency constant) — exact for
+         clean frames and contamination < ~50%. Its known failure mode: a
+         one-sided burst approaching 50% of the frame drags the median to
+         the burst boundary and inflates MAD, so the storm defines its own
+         "background" and escapes the gate.
+      2. Below-median half as the background (the noise floor for one-sided
+         weather/ISM bursts): scale = MAD(lower half) * 2.5044, the Gaussian
+         consistency constant for the half-conditional (MAD of the below-
+         median half of a unit Gaussian is ~0.3993 sigma). Unaffected by a
+         burst occupying the upper part of the frame distribution.
+
+    storm_fraction is max(fraction_full, fraction_lower) — strictly
+    conservative: the gate can only get STRONGER, never weaker, and the
+    reported background_median/background_sigma always belong to the
+    estimator that produced the reported fraction.
     """
     try:
         import numpy as np
@@ -398,7 +423,23 @@ def storm_stats(residual_field: Any) -> dict[str, float]:
         sigma = 1.4826 * mad if mad > 0 else float(np.std(flat))
         if sigma <= 0:
             sigma = 1e-12
-        exceed = int(np.sum(np.abs(flat - med) > STORM_SIGMA_THRESHOLD * sigma))
+        exceed_full = int(np.sum(np.abs(flat - med) > STORM_SIGMA_THRESHOLD * sigma))
+        # Estimator 2: below-median half as the background noise floor.
+        low = flat[flat <= med]
+        if low.size:
+            med_low = float(np.median(low))
+            mad_low = float(np.median(np.abs(low - med_low)))
+            sigma_low = HALF_BACKGROUND_MAD_CONSISTENCY * mad_low if mad_low > 0 else 0.0
+        else:
+            med_low, sigma_low = med, 0.0
+        if sigma_low <= 0:
+            sigma_low = 1e-12
+        exceed_low = int(np.sum(np.abs(flat - med_low) > STORM_SIGMA_THRESHOLD * sigma_low))
+        # Most-conservative fraction governs; report ITS background stats.
+        if exceed_low > exceed_full:
+            exceed, med, sigma = exceed_low, med_low, sigma_low
+        else:
+            exceed = exceed_full
     else:
         s = sorted(float(v) for v in flat)
         med = s[n // 2] if n % 2 else 0.5 * (s[n // 2 - 1] + s[n // 2])
@@ -409,7 +450,24 @@ def storm_stats(residual_field: Any) -> dict[str, float]:
         sigma = 1.4826 * mad if mad > 0 else math.sqrt(var)
         if sigma <= 0:
             sigma = 1e-12
-        exceed = sum(1 for v in flat if abs(float(v) - med) > STORM_SIGMA_THRESHOLD * sigma)
+        exceed_full = sum(1 for v in flat if abs(float(v) - med) > STORM_SIGMA_THRESHOLD * sigma)
+        low = sorted(v for v in flat if v <= med)
+        if low:
+            med_low = low[len(low) // 2] if len(low) % 2 else 0.5 * (low[len(low) // 2 - 1] + low[len(low) // 2])
+            low_dev = sorted(abs(v - med_low) for v in low)
+            mad_low = low_dev[len(low_dev) // 2] if len(low_dev) % 2 else 0.5 * (
+                low_dev[len(low_dev) // 2 - 1] + low_dev[len(low_dev) // 2]
+            )
+            sigma_low = HALF_BACKGROUND_MAD_CONSISTENCY * mad_low if mad_low > 0 else 0.0
+        else:
+            med_low, sigma_low = med, 0.0
+        if sigma_low <= 0:
+            sigma_low = 1e-12
+        exceed_low = sum(1 for v in flat if abs(float(v) - med_low) > STORM_SIGMA_THRESHOLD * sigma_low)
+        if exceed_low > exceed_full:
+            exceed, med, sigma = exceed_low, med_low, sigma_low
+        else:
+            exceed = exceed_full
 
     return {
         "n_pixels": float(n),

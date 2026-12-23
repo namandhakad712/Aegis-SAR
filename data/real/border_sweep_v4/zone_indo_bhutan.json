@@ -1,0 +1,198 @@
+{
+ "id": "indo_bhutan",
+ "name": "Indo-Bhutan",
+ "desc": "Assam duars foothill belt along the Indo-Bhutan border.",
+ "bbox": [
+  88.6,
+  26.4,
+  92.4,
+  28.4
+ ],
+ "queried_utc": "2026-12-23T17:39:31Z",
+ "collections": {
+  "GCOV": {
+   "collection_concept_id": "C3622241360-ASF",
+   "cmr_hits": 74,
+   "parsed": 74,
+   "kept": 74,
+   "truncated": false
+  },
+  "GUNW": {
+   "collection_concept_id": "C3622247503-ASF",
+   "cmr_hits": 72,
+   "parsed": 72,
+   "kept": 72,
+   "truncated": false
+  }
+ },
+ "gcov_count": 74,
+ "gunw_count": 72,
+ "gcov_parsed": 74,
+ "gunw_parsed": 72,
+ "ready_revisit_pair_combos": 20,
+ "ready_revisit_pairs_total": 93,
+ "watching_combos": 0,
+ "ready_combos_detail": [
+  {
+   "track": 120,
+   "frame": 74,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    35,
+    37
+   ],
+   "cycle_dates": {
+    "35": "2026-11-13",
+    "37": "2026-12-07"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 120,
+   "frame": 74,
+   "pol": "QPDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    36,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-11-01",
+    "36": "2026-11-25",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 120,
+   "frame": 75,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37
+   ],
+   "cycle_dates": {
+    "34": "2026-11-01",
+    "35": "2026-11-13",
+    "36": "2026-11-25",
+    "37": "2026-12-07"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 120,
+   "frame": 75,
+   "pol": "QPDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    36,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-11-01",
+    "36": "2026-11-25",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 141,
+   "frame": 15,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "33": "2026-10-21",
+    "34": "2026-11-02",
+    "35": "2026-11-14",
+    "36": "2026-11-26",
+    "37": "2026-12-08",
+    "38": "2026-12-20"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 141,
+   "frame": 16,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "33": "2026-10-21",
+    "34": "2026-11-02",
+    "35": "2026-11-14",
+    "36": "2026-11-26",
+    "37": "2026-12-08",
+    "38": "2026-12-20"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  }
+ ],
+ "gunw_pair_intervals": {
+  "count": 72,
+  "examples": [
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_120_D_075_038_2000_SH_20261207T125028_20261207T125103_20261219T125028_20261219T125103_P05036_N_F_J_001",
+    "start": "2026-12-07",
+    "end": "2026-12-19",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_120_D_074_038_2000_SH_20261207T124954_20261207T125029_20261219T124955_20261219T125029_P05036_N_F_J_001",
+    "start": "2026-12-07",
+    "end": "2026-12-19",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_091_D_075_038_2000_SH_20261205T123349_20261205T123424_20261217T123350_20261217T123424_P05036_N_F_J_001",
+    "start": "2026-12-05",
+    "end": "2026-12-17",
+    "days": 12
+   }
+  ]
+ },
+ "examples": {
+  "gcov": [
+   "NISAR_L2_PR_GCOV_038_141_A_016_4005_DHDH_A_20261220T231422_20261220T231457_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_141_A_015_4005_DHDH_A_20261220T231348_20261220T231423_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_120_D_075_2005_QPDH_A_20261219T125028_20261219T125103_P05036_N_F_J_001"
+  ],
+  "gunw": [
+   "NISAR_L2_PR_GUNW_037_120_D_075_038_2000_SH_20261207T125028_20261207T125103_20261219T125028_20261219T125103_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_120_D_074_038_2000_SH_20261207T124954_20261207T125029_20261219T124955_20261219T125029_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_091_D_075_038_2000_SH_20261205T123349_20261205T123424_20261217T123350_20261217T123424_P05036_N_F_J_001"
+  ]
+ }
+}

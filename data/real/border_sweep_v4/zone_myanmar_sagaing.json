@@ -1,0 +1,210 @@
+{
+ "id": "myanmar_sagaing",
+ "name": "Indo-Myanmar east (Sagaing sector)",
+ "desc": "Nagaland/Manipur civil belt facing Myanmar's Sagaing region (eastern sector).",
+ "bbox": [
+  94.0,
+  23.6,
+  95.9,
+  27.2
+ ],
+ "queried_utc": "2026-12-23T17:39:45Z",
+ "collections": {
+  "GCOV": {
+   "collection_concept_id": "C3622241360-ASF",
+   "cmr_hits": 72,
+   "parsed": 72,
+   "kept": 72,
+   "truncated": false
+  },
+  "GUNW": {
+   "collection_concept_id": "C3622247503-ASF",
+   "cmr_hits": 71,
+   "parsed": 71,
+   "kept": 71,
+   "truncated": false
+  }
+ },
+ "gcov_count": 72,
+ "gunw_count": 71,
+ "gcov_parsed": 72,
+ "gunw_parsed": 71,
+ "ready_revisit_pair_combos": 20,
+ "ready_revisit_pairs_total": 96,
+ "watching_combos": 0,
+ "ready_combos_detail": [
+  {
+   "track": 112,
+   "frame": 14,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-31",
+    "35": "2026-11-12",
+    "36": "2026-11-24",
+    "37": "2026-12-06",
+    "38": "2026-12-18"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 112,
+   "frame": 15,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-31",
+    "35": "2026-11-12",
+    "36": "2026-11-24",
+    "37": "2026-12-06",
+    "38": "2026-12-18"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 134,
+   "frame": 77,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-11-02",
+    "35": "2026-11-14",
+    "36": "2026-11-26",
+    "37": "2026-12-08",
+    "38": "2026-12-20"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 141,
+   "frame": 13,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "33": "2026-10-21",
+    "34": "2026-11-02",
+    "35": "2026-11-14",
+    "36": "2026-11-26",
+    "37": "2026-12-08",
+    "38": "2026-12-20"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 141,
+   "frame": 14,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "33": "2026-10-21",
+    "34": "2026-11-02",
+    "35": "2026-11-14",
+    "36": "2026-11-26",
+    "37": "2026-12-08",
+    "38": "2026-12-20"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 163,
+   "frame": 75,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    33,
+    35,
+    37
+   ],
+   "cycle_dates": {
+    "33": "2026-10-23",
+    "35": "2026-11-16",
+    "37": "2026-12-10"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  }
+ ],
+ "gunw_pair_intervals": {
+  "count": 71,
+  "examples": [
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_062_D_077_038_2000_SH_20261203T121817_20261203T121852_20261215T121818_20261215T121852_P05036_N_F_J_001",
+    "start": "2026-12-03",
+    "end": "2026-12-15",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_062_D_076_038_2000_SH_20261203T121744_20261203T121818_20261215T121744_20261215T121819_P05036_N_F_J_001",
+    "start": "2026-12-03",
+    "end": "2026-12-15",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_062_D_075_038_2000_SH_20261203T121710_20261203T121745_20261215T121711_20261215T121745_P05036_N_F_J_001",
+    "start": "2026-12-03",
+    "end": "2026-12-15",
+    "days": 12
+   }
+  ]
+ },
+ "examples": {
+  "gcov": [
+   "NISAR_L2_PR_GCOV_038_141_A_014_4005_DHDH_A_20261220T231315_20261220T231349_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_141_A_013_4005_DHDH_A_20261220T231241_20261220T231316_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_134_D_077_2005_DHDH_A_20261220T120958_20261220T121033_P05036_N_F_J_001"
+  ],
+  "gunw": [
+   "NISAR_L2_PR_GUNW_037_062_D_077_038_2000_SH_20261203T121817_20261203T121852_20261215T121818_20261215T121852_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_062_D_076_038_2000_SH_20261203T121744_20261203T121818_20261215T121744_20261215T121819_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_062_D_075_038_2000_SH_20261203T121710_20261203T121745_20261215T121711_20261215T121745_P05036_N_F_J_001"
+  ]
+ }
+}

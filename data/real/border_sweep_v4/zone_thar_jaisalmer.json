@@ -1,0 +1,194 @@
+{
+ "id": "thar_jaisalmer",
+ "name": "Thar (Jaisalmer sector)",
+ "desc": "Thar desert civil belt, Rajasthan western Jaisalmer sector.",
+ "bbox": [
+  68.2,
+  24.2,
+  71.8,
+  29.5
+ ],
+ "queried_utc": "2026-12-23T17:39:08Z",
+ "collections": {
+  "GCOV": {
+   "collection_concept_id": "C3622241360-ASF",
+   "cmr_hits": 126,
+   "parsed": 126,
+   "kept": 126,
+   "truncated": false
+  },
+  "GUNW": {
+   "collection_concept_id": "C3622247503-ASF",
+   "cmr_hits": 117,
+   "parsed": 117,
+   "kept": 117,
+   "truncated": false
+  }
+ },
+ "gcov_count": 126,
+ "gunw_count": 117,
+ "gcov_parsed": 126,
+ "gunw_parsed": 117,
+ "ready_revisit_pair_combos": 34,
+ "ready_revisit_pairs_total": 145,
+ "watching_combos": 2,
+ "ready_combos_detail": [
+  {
+   "track": 113,
+   "frame": 14,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    35,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "35": "2026-11-13",
+    "37": "2026-12-07",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 113,
+   "frame": 15,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    35,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "35": "2026-11-13",
+    "37": "2026-12-07",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 113,
+   "frame": 16,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    35,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "35": "2026-11-13",
+    "37": "2026-12-07",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 113,
+   "frame": 17,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    35,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "35": "2026-11-13",
+    "37": "2026-12-07",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 12,
+   "frame": 15,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-25",
+    "35": "2026-11-06",
+    "36": "2026-11-18",
+    "37": "2026-11-30",
+    "38": "2026-12-12"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 12,
+   "frame": 16,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-25",
+    "35": "2026-11-06",
+    "36": "2026-11-18",
+    "37": "2026-11-30",
+    "38": "2026-12-12"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  }
+ ],
+ "gunw_pair_intervals": {
+  "count": 117,
+  "examples": [
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_092_D_075_038_2000_SH_20261205T141342_20261205T141417_20261217T141343_20261217T141417_P05036_N_F_J_001",
+    "start": "2026-12-05",
+    "end": "2026-12-17",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_092_D_074_038_2000_SH_20261205T141309_20261205T141343_20261217T141309_20261217T141344_P05036_N_F_J_001",
+    "start": "2026-12-05",
+    "end": "2026-12-17",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_092_D_073_038_2000_SH_20261205T141235_20261205T141310_20261217T141235_20261217T141310_P05036_N_F_J_001",
+    "start": "2026-12-05",
+    "end": "2026-12-17",
+    "days": 12
+   }
+  ]
+ },
+ "examples": {
+  "gcov": [
+   "NISAR_L2_PR_GCOV_038_142_A_015_4005_DHDH_A_20261221T005342_20261221T005416_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_142_A_014_4005_DHDH_A_20261221T005308_20261221T005343_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_135_D_076_2005_QPDH_A_20261220T134918_20261220T134954_P05036_N_F_J_001"
+  ],
+  "gunw": [
+   "NISAR_L2_PR_GUNW_037_092_D_075_038_2000_SH_20261205T141342_20261205T141417_20261217T141343_20261217T141417_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_092_D_074_038_2000_SH_20261205T141309_20261205T141343_20261217T141309_20261217T141344_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_092_D_073_038_2000_SH_20261205T141235_20261205T141310_20261217T141235_20261217T141310_P05036_N_F_J_001"
+  ]
+ }
+}

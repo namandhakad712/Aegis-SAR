@@ -1,7 +1,8 @@
 # MEMORY.md — AEGIS-SAR Platform
 
 > Persistent project memory for the autonomous agent swarm. Read this first on
-> every session resume. Last updated: 2026-12-22 (engine v3.0.0).
+> every session resume. Last updated: 2026-12-24 (orchestrator v4, pytest
+> 93/93, 12-zone sweep v4 live).
 
 ## 1. Mission
 
@@ -252,3 +253,19 @@ The platform's data contract was validated against the REAL operational feed
   `persistence_relock.py` (Gate-3 dual-period join across two independent
   pairs), `build_gallery_manifest.py` (real-artifacts-only gallery data),
   `urs_retry_loop.sh`. Full details in LEARNINGS.md entries 18–28.
+- **Session 2026-12-24 (orchestrator v4)**: COMMIT-FIRST recovery drill
+  proven (bundle → clone → askpass push `0b0b8e1..401e2a2`, verified by
+  ls-remote). AGENTS.md upgraded to the v4 orchestrator-boss contract (9
+  swarm role cards, sequential S0–S9 gated pipeline, crash-recovery
+  runbook). Swarm results: border sweep v4 across 12 zones — 1,868 granules
+  (972 GCOV + 896 GUNW), 252 ready revisit-pair combos, 1,173 ready pairs,
+  3 real NISAR browse PNGs (magic + sha256 provenance). Gate-6 geofence
+  audit live: geoBoundaries IND ADM0 (sha256-recorded), seg009 CONFIRMED
+  OUT_OF_COUNTRY ~724 km, zero label mismatches in the current manifest;
+  INDIA_MYANMAR_EAST zone center 25.8 km inside Myanmar → annotate as
+  cross-border tasking extent. pytest 93/93 RESOLVED via 4 production fixes
+  (BLOCKER_REPORT.md ends RESOLVED). Credential precision: the
+  EARTHDATA_JWT is accepted by CMR authenticated search (Bearer, HTTP 200)
+  but `urs.earthdata.nasa.gov/api/users/me` returns 401 — gate on CMR
+  directly; data-plane downloads remain unverified (GB-scale products).
+  CI green on the last 3 commits.

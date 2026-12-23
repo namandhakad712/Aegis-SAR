@@ -44,3 +44,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Heavy real-data downloads stay local; provenance JSONs are committed.
+data/real/audit/*.geojson

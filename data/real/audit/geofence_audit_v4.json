@@ -1,0 +1,190 @@
+{
+ "gate": "G6_GEOFENCE_AUDIT",
+ "generated_utc": "2026-12-23T17:34:44+00:00",
+ "boundary": {
+  "source_url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/IND/ADM0/geoBoundaries-IND-ADM0.geojson",
+  "api_endpoint": "https://www.geoboundaries.org/api/current/gbOpen/IND/ADM0/",
+  "sha256": "802dcea24bf703dc90366a73bd90b53628b2e63f92bbe40b3308fc54abb7561c",
+  "downloaded_at": "2026-12-23T17:31:15+00:00",
+  "features_geometry_type": "MultiPolygon",
+  "vertex_count": 317231,
+  "boundaryID": "IND-ADM0-84047592",
+  "license": "Creative Commons Attribution 2.5 India (CC BY 2.5 IN)",
+  "boundarySource": "DataMeet India community, Election Commission of India",
+  "reused_existing_download": true,
+  "fallback_reason": null
+ },
+ "method": "shapely_point_in_polygon(covers) against geoBoundaries IND/ADM0 MultiPolygon; distance_km = haversine to shapely-nearest point on boundary polyline; independent vertex-sampled haversine crosscheck included",
+ "boundary_selftest": [
+  {
+   "point": "New Delhi (IN)",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "inside": true,
+   "expected_inside": true,
+   "ok": true
+  },
+  {
+   "point": "Mumbai (IN)",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "inside": true,
+   "expected_inside": true,
+   "ok": true
+  },
+  {
+   "point": "Port Blair, Andaman (IN)",
+   "lat": 11.6234,
+   "lon": 92.7265,
+   "inside": true,
+   "expected_inside": true,
+   "ok": true
+  },
+  {
+   "point": "Moreh, Manipur border town (IN)",
+   "lat": 24.3011,
+   "lon": 94.2849,
+   "inside": true,
+   "expected_inside": true,
+   "ok": true
+  },
+  {
+   "point": "Yangon (MM)",
+   "lat": 16.8661,
+   "lon": 96.1951,
+   "inside": false,
+   "expected_inside": false,
+   "ok": true
+  },
+  {
+   "point": "Mandalay (MM)",
+   "lat": 21.9588,
+   "lon": 96.0891,
+   "inside": false,
+   "expected_inside": false,
+   "ok": true
+  },
+  {
+   "point": "Lahore (PK)",
+   "lat": 31.5497,
+   "lon": 74.3436,
+   "inside": false,
+   "expected_inside": false,
+   "ok": true
+  },
+  {
+   "point": "Beijing (CN)",
+   "lat": 39.9042,
+   "lon": 116.4074,
+   "inside": false,
+   "expected_inside": false,
+   "ok": true
+  }
+ ],
+ "cases": [
+  {
+   "case_id": "seg009_033035",
+   "centroid": {
+    "lat": 15.93414,
+    "lon": 95.55685
+   },
+   "centroid_source": "mean of 454 real flaggedClusters (manifest)",
+   "bbox": [
+    95.47116,
+    15.86712,
+    95.69618,
+    16.02376
+   ],
+   "verdict": "OUT_OF_COUNTRY",
+   "distance_km": 368.91,
+   "distance_km_to_boundary": 368.91,
+   "distance_km_to_mainland_boundary": 723.79,
+   "distance_km_vertex_sample_crosscheck": 368.91,
+   "label_in_manifest": "Ayeyarwady (Irrawaddy) river basin lowlands, Myanmar (between Mandalay and Yangon, ~100 km NNW of Yangon) (frame 141 A, segment 009)",
+   "manifest_geo_claim": "MYANMAR",
+   "caseClass": "RIVERINE_CONFOUNDER_LIBRARY",
+   "VERDICT_MATCHES_LABEL": true,
+   "mismatch": false,
+   "mismatch_reasons": [],
+   "known_confounder": true
+  }
+ ],
+ "zones": [
+  {
+   "zone_id": "INDIA_MYANMAR_EAST",
+   "desc": "Mizoram/Manipur/Nagaland border sector",
+   "bbox": "92.6,21.9,94.9,25.5",
+   "bbox_center": {
+    "lat": 23.7,
+    "lon": 93.75
+   },
+   "verdict": "OUT_OF_COUNTRY",
+   "distance_km_to_boundary": 25.83,
+   "distance_km_to_mainland_boundary": 25.83,
+   "informational": true
+  },
+  {
+   "zone_id": "ARUNACHAL_EAST",
+   "desc": "Arunachal Pradesh eastern sector",
+   "bbox": "94.2,26.9,97.0,29.2",
+   "bbox_center": {
+    "lat": 28.05,
+    "lon": 95.6
+   },
+   "verdict": "IN_INDIA",
+   "distance_km_to_boundary": 76.16,
+   "distance_km_to_mainland_boundary": 76.16,
+   "informational": true
+  },
+  {
+   "zone_id": "LADAKH_NORTH",
+   "desc": "Ladakh high-altitude sector",
+   "bbox": "75.8,32.6,80.3,35.4",
+   "bbox_center": {
+    "lat": 34.0,
+    "lon": 78.05
+   },
+   "verdict": "IN_INDIA",
+   "distance_km_to_boundary": 78.77,
+   "distance_km_to_mainland_boundary": 78.77,
+   "informational": true
+  },
+  {
+   "zone_id": "THAR_WEST",
+   "desc": "Thar desert / Rajasthan western sector",
+   "bbox": "68.2,24.2,71.8,29.5",
+   "bbox_center": {
+    "lat": 26.85,
+    "lon": 70.0
+   },
+   "verdict": "IN_INDIA",
+   "distance_km_to_boundary": 28.31,
+   "distance_km_to_mainland_boundary": 28.31,
+   "informational": true
+  },
+  {
+   "zone_id": "RANN_WEST",
+   "desc": "Rann of Kachchh western sector",
+   "bbox": "68.4,22.9,71.2,24.6",
+   "bbox_center": {
+    "lat": 23.75,
+    "lon": 69.8
+   },
+   "verdict": "IN_INDIA",
+   "distance_km_to_boundary": 46.79,
+   "distance_km_to_mainland_boundary": 46.79,
+   "informational": true
+  }
+ ],
+ "summary": {
+  "total": 1,
+  "total_cases": 1,
+  "in_india": 0,
+  "out_of_country": 1,
+  "mismatches": 0,
+  "mismatch_case_ids": [],
+  "zones_total": 5,
+  "zones_in_india": 4,
+  "zones_outside": 1
+ }
+}

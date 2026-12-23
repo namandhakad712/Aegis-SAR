@@ -1,0 +1,190 @@
+{
+ "id": "punjab_plains",
+ "name": "Punjab plains",
+ "desc": "Agricultural Punjab plains along the northwestern international border.",
+ "bbox": [
+  73.8,
+  29.8,
+  76.9,
+  32.3
+ ],
+ "queried_utc": "2026-12-23T17:39:01Z",
+ "collections": {
+  "GCOV": {
+   "collection_concept_id": "C3622241360-ASF",
+   "cmr_hits": 101,
+   "parsed": 101,
+   "kept": 101,
+   "truncated": false
+  },
+  "GUNW": {
+   "collection_concept_id": "C3622247503-ASF",
+   "cmr_hits": 92,
+   "parsed": 92,
+   "kept": 92,
+   "truncated": false
+  }
+ },
+ "gcov_count": 101,
+ "gunw_count": 92,
+ "gcov_parsed": 101,
+ "gunw_parsed": 92,
+ "ready_revisit_pair_combos": 25,
+ "ready_revisit_pairs_total": 125,
+ "watching_combos": 2,
+ "ready_combos_detail": [
+  {
+   "track": 106,
+   "frame": 73,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    36,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-31",
+    "36": "2026-11-24",
+    "38": "2026-12-18"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 106,
+   "frame": 74,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-31",
+    "35": "2026-11-12",
+    "36": "2026-11-24",
+    "37": "2026-12-06",
+    "38": "2026-12-18"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 106,
+   "frame": 74,
+   "pol": "QPDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    35,
+    37
+   ],
+   "cycle_dates": {
+    "35": "2026-11-12",
+    "37": "2026-12-06"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 135,
+   "frame": 72,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37
+   ],
+   "cycle_dates": {
+    "34": "2026-11-02",
+    "35": "2026-11-14",
+    "36": "2026-11-26",
+    "37": "2026-12-08"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 135,
+   "frame": 72,
+   "pol": "QPDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    36,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-11-02",
+    "36": "2026-11-26",
+    "38": "2026-12-20"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 135,
+   "frame": 73,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36
+   ],
+   "cycle_dates": {
+    "34": "2026-11-02",
+    "35": "2026-11-14",
+    "36": "2026-11-26"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  }
+ ],
+ "gunw_pair_intervals": {
+  "count": 92,
+  "examples": [
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_084_A_018_038_4000_SH_20261205T002204_20261205T002239_20261217T002205_20261217T002239_P05036_N_F_J_001",
+    "start": "2026-12-05",
+    "end": "2026-12-17",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_084_A_017_038_4000_SH_20261205T002131_20261205T002205_20261217T002131_20261217T002206_P05036_N_F_J_001",
+    "start": "2026-12-05",
+    "end": "2026-12-17",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_084_A_016_038_4000_SH_20261205T002057_20261205T002132_20261217T002057_20261217T002132_P05036_N_F_J_001",
+    "start": "2026-12-05",
+    "end": "2026-12-17",
+    "days": 12
+   }
+  ]
+ },
+ "examples": {
+  "gcov": [
+   "NISAR_L2_PR_GCOV_038_135_D_074_2005_QPDH_A_20261220T134811_20261220T134845_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_135_D_073_2005_QPDH_A_20261220T134737_20261220T134812_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_135_D_072_2005_QPDH_A_20261220T134703_20261220T134734_P05036_N_F_J_001"
+  ],
+  "gunw": [
+   "NISAR_L2_PR_GUNW_037_084_A_018_038_4000_SH_20261205T002204_20261205T002239_20261217T002205_20261217T002239_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_084_A_017_038_4000_SH_20261205T002131_20261205T002205_20261217T002131_20261217T002206_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_084_A_016_038_4000_SH_20261205T002057_20261205T002132_20261217T002057_20261217T002132_P05036_N_F_J_001"
+  ]
+ }
+}

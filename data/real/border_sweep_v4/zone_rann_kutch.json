@@ -1,0 +1,182 @@
+{
+ "id": "rann_kutch",
+ "name": "Rann of Kutch",
+ "desc": "Salt-flat Rann of Kachchh coastal wetland belt, western Gujarat.",
+ "bbox": [
+  68.4,
+  22.9,
+  71.2,
+  24.6
+ ],
+ "queried_utc": "2026-12-23T17:39:17Z",
+ "collections": {
+  "GCOV": {
+   "collection_concept_id": "C3622241360-ASF",
+   "cmr_hits": 67,
+   "parsed": 67,
+   "kept": 67,
+   "truncated": false
+  },
+  "GUNW": {
+   "collection_concept_id": "C3622247503-ASF",
+   "cmr_hits": 62,
+   "parsed": 62,
+   "kept": 62,
+   "truncated": false
+  }
+ },
+ "gcov_count": 67,
+ "gunw_count": 62,
+ "gcov_parsed": 67,
+ "gunw_parsed": 62,
+ "ready_revisit_pair_combos": 19,
+ "ready_revisit_pairs_total": 77,
+ "watching_combos": 0,
+ "ready_combos_detail": [
+  {
+   "track": 113,
+   "frame": 13,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    35,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "35": "2026-11-13",
+    "37": "2026-12-07",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 113,
+   "frame": 14,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    35,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "35": "2026-11-13",
+    "37": "2026-12-07",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 135,
+   "frame": 76,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36
+   ],
+   "cycle_dates": {
+    "34": "2026-11-02",
+    "35": "2026-11-14",
+    "36": "2026-11-26"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 135,
+   "frame": 76,
+   "pol": "QPDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "37": "2026-12-08",
+    "38": "2026-12-20"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 135,
+   "frame": 77,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    35,
+    37
+   ],
+   "cycle_dates": {
+    "35": "2026-11-14",
+    "37": "2026-12-08"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 135,
+   "frame": 77,
+   "pol": "QPDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    36,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-11-02",
+    "36": "2026-11-26",
+    "38": "2026-12-20"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  }
+ ],
+ "gunw_pair_intervals": {
+  "count": 62,
+  "examples": [
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_063_D_077_038_2000_SH_20261203T135810_20261203T135845_20261215T135811_20261215T135846_P05036_N_F_J_001",
+    "start": "2026-12-03",
+    "end": "2026-12-15",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_063_D_076_038_2000_SH_20261203T135737_20261203T135811_20261215T135737_20261215T135812_P05036_N_F_J_001",
+    "start": "2026-12-03",
+    "end": "2026-12-15",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_041_A_014_038_4000_SH_20261202T004448_20261202T004523_20261214T004449_20261214T004523_P05036_N_F_J_001",
+    "start": "2026-12-02",
+    "end": "2026-12-14",
+    "days": 12
+   }
+  ]
+ },
+ "examples": {
+  "gcov": [
+   "NISAR_L2_PR_GCOV_038_142_A_014_4005_DHDH_A_20261221T005308_20261221T005343_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_142_A_013_4005_DHDH_A_20261221T005233_20261221T005309_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_135_D_077_2005_QPDH_A_20261220T134957_20261220T135026_P05036_N_F_J_001"
+  ],
+  "gunw": [
+   "NISAR_L2_PR_GUNW_037_063_D_077_038_2000_SH_20261203T135810_20261203T135845_20261215T135811_20261215T135846_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_063_D_076_038_2000_SH_20261203T135737_20261203T135811_20261215T135737_20261215T135812_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_041_A_014_038_4000_SH_20261202T004448_20261202T004523_20261214T004449_20261214T004523_P05036_N_F_J_001"
+  ]
+ }
+}

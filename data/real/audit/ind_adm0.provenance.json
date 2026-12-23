@@ -1,0 +1,11 @@
+{
+ "source_url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/IND/ADM0/geoBoundaries-IND-ADM0.geojson",
+ "sha256": "802dcea24bf703dc90366a73bd90b53628b2e63f92bbe40b3308fc54abb7561c",
+ "bytes": 13858691,
+ "geom_type": "MultiPolygon",
+ "vertex_count": 317231,
+ "downloaded_at": "2026-12-23T17:31:15+00:00",
+ "boundaryID": "IND-ADM0-84047592",
+ "license": "Creative Commons Attribution 2.5 India (CC BY 2.5 IN)",
+ "boundarySource": "DataMeet India community, Election Commission of India"
+}

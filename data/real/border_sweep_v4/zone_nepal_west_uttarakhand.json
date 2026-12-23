@@ -1,0 +1,194 @@
+{
+ "id": "nepal_west_uttarakhand",
+ "name": "Indo-Nepal west (Uttarakhand)",
+ "desc": "Himalayan Uttarakhand civil belt along the western Indo-Nepal border.",
+ "bbox": [
+  79.5,
+  28.6,
+  81.1,
+  30.6
+ ],
+ "queried_utc": "2026-12-23T17:39:22Z",
+ "collections": {
+  "GCOV": {
+   "collection_concept_id": "C3622241360-ASF",
+   "cmr_hits": 54,
+   "parsed": 54,
+   "kept": 54,
+   "truncated": false
+  },
+  "GUNW": {
+   "collection_concept_id": "C3622247503-ASF",
+   "cmr_hits": 48,
+   "parsed": 48,
+   "kept": 48,
+   "truncated": false
+  }
+ },
+ "gcov_count": 54,
+ "gunw_count": 48,
+ "gcov_parsed": 54,
+ "gunw_parsed": 48,
+ "ready_revisit_pair_combos": 15,
+ "ready_revisit_pairs_total": 70,
+ "watching_combos": 0,
+ "ready_combos_detail": [
+  {
+   "track": 106,
+   "frame": 73,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    36,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-31",
+    "36": "2026-11-24",
+    "38": "2026-12-18"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 106,
+   "frame": 73,
+   "pol": "QPDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    35,
+    37
+   ],
+   "cycle_dates": {
+    "35": "2026-11-12",
+    "37": "2026-12-06"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 106,
+   "frame": 74,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-31",
+    "35": "2026-11-12",
+    "36": "2026-11-24",
+    "37": "2026-12-06",
+    "38": "2026-12-18"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 106,
+   "frame": 74,
+   "pol": "QPDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    35,
+    37
+   ],
+   "cycle_dates": {
+    "35": "2026-11-12",
+    "37": "2026-12-06"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 127,
+   "frame": 16,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-11-01",
+    "35": "2026-11-13",
+    "36": "2026-11-25",
+    "37": "2026-12-07",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 127,
+   "frame": 17,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-11-01",
+    "35": "2026-11-13",
+    "36": "2026-11-25",
+    "37": "2026-12-07",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  }
+ ],
+ "gunw_pair_intervals": {
+  "count": 48,
+  "examples": [
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_077_D_074_038_2000_SH_20261204T131453_20261204T131527_20261216T131453_20261216T131528_P05036_N_F_J_001",
+    "start": "2026-12-04",
+    "end": "2026-12-16",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_055_A_017_038_4000_SH_20261203T000452_20261203T000526_20261215T000452_20261215T000527_P05036_N_F_J_001",
+    "start": "2026-12-03",
+    "end": "2026-12-15",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_055_A_016_038_4000_SH_20261203T000418_20261203T000453_20261215T000419_20261215T000453_P05036_N_F_J_001",
+    "start": "2026-12-03",
+    "end": "2026-12-15",
+    "days": 12
+   }
+  ]
+ },
+ "examples": {
+  "gcov": [
+   "NISAR_L2_PR_GCOV_038_127_A_017_4005_DHDH_A_20261219T235633_20261219T235707_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_127_A_016_4005_DHDH_A_20261219T235559_20261219T235634_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_106_D_074_4005_DHDH_A_20261218T133132_20261218T133146_P05036_N_P_J_001"
+  ],
+  "gunw": [
+   "NISAR_L2_PR_GUNW_037_077_D_074_038_2000_SH_20261204T131453_20261204T131527_20261216T131453_20261216T131528_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_055_A_017_038_4000_SH_20261203T000452_20261203T000526_20261215T000452_20261215T000527_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_055_A_016_038_4000_SH_20261203T000418_20261203T000453_20261215T000419_20261215T000453_P05036_N_F_J_001"
+  ]
+ }
+}

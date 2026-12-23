@@ -438,3 +438,37 @@
     authoritative tree. Ours proved zero unique files, so nothing was lost.
     Rule: **never `rm` an old clone until a diff proves nothing unique;
     authoritative state = remote main + bundle, not any single working copy.**
+
+50. **Border sweep v4 (12 zones, live CMR, self-checked)**: 1,868 granules
+    (972 GCOV + 896 GUNW), 252 ready revisit-pair combos, 1,173 ready pairs —
+    a 5-zone → 12-zone expansion of the v1 inventory (871 granules / 82
+    combos). Ready-pair definition held: same (track, frame, polMode,
+    orbit-direction, CRID), cycles ≤ 36 d apart. Also: NISAR GCOV/GUNW records
+    DO carry `GET RELATED VISUALIZATION` browse URLs (11,138 seen / 8,315
+    unique) — 3 real browse PNGs downloaded with magic+sha256 provenance into
+    `data/real/nisar_browse/`. Self-check (re-query 2 zones, cache-busted)
+    reproduced all counts. Artifacts: `data/real/border_sweep_v4/`.
+51. **Credential-gate precision — test the endpoint that matters**: the SAME
+    EARTHDATA_JWT returns 401 from `urs.earthdata.nasa.gov/api/users/me` and
+    HTTP 200 from a CMR authenticated granule search with
+    `Authorization: Bearer`. So "URS profile says 401" does NOT mean "CMR
+    auth is dead" — the profile endpoint rejects this token type while CMR
+    accepts it. Gate S0 must probe CMR directly. Data-plane downloads remain
+    UNVERIFIED (products are GB-scale) — catalog auth must never be reported
+    as download capability.
+52. **pytest 93/93 RESOLVED — and the 4 contract gaps were real bugs, not
+    test flake**: (a) `_watchdog_health` summed dict KEY-string lengths
+    instead of quarantine record counts (fake telemetry class, §0.1);
+    (b) one-sided burst at ~49% of pixels dragged the full-field median to
+    the burst boundary → storm_fraction 0.0 → a half-corrupted frame passed
+    audit (fixed with a dual estimator, most-conservative fraction wins,
+    constant 2.5044 derived + documented); (c)+(d) two structured-message
+    contract fixes (named blocked family; literal "instrument gap"). CI was
+    already green; the suite is now honestly green — BLOCKER_REPORT.md ends
+    RESOLVED. Same session: Gate-6 geofence audit operational
+    (`scripts/realdata/geofence_audit.py`, geoBoundaries IND ADM0,
+    sha256-recorded, 8/8 selftest) — seg009 confirmed OUT_OF_COUNTRY at
+    723.8 km, zero label mismatches in the current manifest; caveat caught:
+    the INDIA_MYANMAR_EAST tasking-extent center is 25.8 km inside Myanmar —
+    tasking boxes that straddle the border must be labeled as such, never
+    read as Indian territory.

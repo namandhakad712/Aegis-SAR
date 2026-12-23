@@ -230,7 +230,13 @@ def assert_all_finite(obj: Any, path: str = "$") -> None:
     """
     if isinstance(obj, float):
         if not math.isfinite(obj):
-            raise NonFiniteJSONError(f"non-finite float at {path}: {obj!r}")
+            # Name the blocked family (json cannot encode nan/inf) in
+            # lowercase: the structured-500 body must itself stay free of
+            # the literal "NaN"/"Infinity" tokens (spec §0.1 guardrail).
+            raise NonFiniteJSONError(
+                f"non-finite float blocked before JSON serialization "
+                f"(json cannot encode nan/inf) at {path}: {obj!r}"
+            )
     elif isinstance(obj, dict):
         for k, v in obj.items():
             assert_all_finite(v, f"{path}.{k}")
@@ -718,7 +724,10 @@ def _watchdog_health(engine: AegisEngine) -> LoopHealthComponent:
         return LoopHealthComponent(
             state="failed", detail="watchdog not configured for this runtime"
         )
-    n_quarantine = sum(len(v) for v in wd.quarantine_log_all())
+    # Sum over the quarantine LISTS (.values()) — iterating the dict itself
+    # would sum the LENGTHS of the 'track:frame:direction' KEY strings and
+    # inflate quarantined_frames (honest count is a §0.1 requirement).
+    n_quarantine = sum(len(v) for v in wd.quarantine_log_all().values())
     # Degraded = frames currently quarantined (audit working, pipeline
     # has frames it refuses to fuse — reported honestly, not hidden).
     state = "degraded" if n_quarantine > 0 else "healthy"

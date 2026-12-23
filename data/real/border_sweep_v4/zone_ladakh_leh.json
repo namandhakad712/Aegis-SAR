@@ -1,0 +1,190 @@
+{
+ "id": "ladakh_leh",
+ "name": "Ladakh (Leh corridor)",
+ "desc": "High-altitude Ladakh / Indus valley civil corridor band, Leh sector.",
+ "bbox": [
+  75.8,
+  32.6,
+  80.3,
+  35.4
+ ],
+ "queried_utc": "2026-12-23T17:38:56Z",
+ "collections": {
+  "GCOV": {
+   "collection_concept_id": "C3622241360-ASF",
+   "cmr_hits": 124,
+   "parsed": 124,
+   "kept": 124,
+   "truncated": false
+  },
+  "GUNW": {
+   "collection_concept_id": "C3622247503-ASF",
+   "cmr_hits": 105,
+   "parsed": 105,
+   "kept": 105,
+   "truncated": false
+  }
+ },
+ "gcov_count": 124,
+ "gunw_count": 105,
+ "gcov_parsed": 124,
+ "gunw_parsed": 105,
+ "ready_revisit_pair_combos": 29,
+ "ready_revisit_pairs_total": 134,
+ "watching_combos": 0,
+ "ready_combos_detail": [
+  {
+   "track": 106,
+   "frame": 71,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    36,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-31",
+    "36": "2026-11-24",
+    "38": "2026-12-18"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 106,
+   "frame": 71,
+   "pol": "QPDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    35,
+    37
+   ],
+   "cycle_dates": {
+    "35": "2026-11-12",
+    "37": "2026-12-06"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 106,
+   "frame": 72,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    36,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-31",
+    "36": "2026-11-24",
+    "38": "2026-12-18"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 106,
+   "frame": 72,
+   "pol": "QPDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    35,
+    37
+   ],
+   "cycle_dates": {
+    "35": "2026-11-12",
+    "37": "2026-12-06"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 127,
+   "frame": 18,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-11-01",
+    "35": "2026-11-13",
+    "36": "2026-11-25",
+    "37": "2026-12-07",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 127,
+   "frame": 19,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-11-01",
+    "35": "2026-11-13",
+    "36": "2026-11-25",
+    "37": "2026-12-07",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  }
+ ],
+ "gunw_pair_intervals": {
+  "count": 105,
+  "examples": [
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_055_A_019_038_4000_SH_20261203T000559_20261203T000634_20261215T000600_20261215T000634_P05036_N_F_J_001",
+    "start": "2026-12-03",
+    "end": "2026-12-15",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_055_A_018_038_4000_SH_20261203T000525_20261203T000600_20261215T000526_20261215T000601_P05036_N_F_J_001",
+    "start": "2026-12-03",
+    "end": "2026-12-15",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_034_D_072_038_2000_SH_20261201T133843_20261201T133918_20261213T133844_20261213T133919_P05036_N_F_J_001",
+    "start": "2026-12-01",
+    "end": "2026-12-13",
+    "days": 12
+   }
+  ]
+ },
+ "examples": {
+  "gcov": [
+   "NISAR_L2_PR_GCOV_038_135_D_072_2005_QPDH_A_20261220T134703_20261220T134734_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_135_D_071_2005_QPDH_A_20261220T134630_20261220T134704_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_135_D_070_2005_QPDH_A_20261220T134615_20261220T134631_P05036_N_P_J_001"
+  ],
+  "gunw": [
+   "NISAR_L2_PR_GUNW_037_055_A_019_038_4000_SH_20261203T000559_20261203T000634_20261215T000600_20261215T000634_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_055_A_018_038_4000_SH_20261203T000525_20261203T000600_20261215T000526_20261215T000601_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_034_D_072_038_2000_SH_20261201T133843_20261201T133918_20261213T133844_20261213T133919_P05036_N_F_J_001"
+  ]
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "id": "arunachal_brahmaputra",
+ "name": "Arunachal (Upper Brahmaputra)",
+ "desc": "Upper Brahmaputra valley and Arunachal foothill civil belt.",
+ "bbox": [
+  93.5,
+  27.0,
+  97.4,
+  29.5
+ ],
+ "queried_utc": "2026-12-23T17:39:36Z",
+ "collections": {
+  "GCOV": {
+   "collection_concept_id": "C3622241360-ASF",
+   "cmr_hits": 100,
+   "parsed": 100,
+   "kept": 100,
+   "truncated": false
+  },
+  "GUNW": {
+   "collection_concept_id": "C3622247503-ASF",
+   "cmr_hits": 92,
+   "parsed": 92,
+   "kept": 92,
+   "truncated": false
+  }
+ },
+ "gcov_count": 100,
+ "gunw_count": 92,
+ "gcov_parsed": 100,
+ "gunw_parsed": 92,
+ "ready_revisit_pair_combos": 26,
+ "ready_revisit_pairs_total": 122,
+ "watching_combos": 0,
+ "ready_combos_detail": [
+  {
+   "track": 11,
+   "frame": 15,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-24",
+    "35": "2026-11-05",
+    "36": "2026-11-17",
+    "37": "2026-11-29",
+    "38": "2026-12-11"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 11,
+   "frame": 16,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-24",
+    "35": "2026-11-05",
+    "36": "2026-11-17",
+    "37": "2026-11-29",
+    "38": "2026-12-11"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 11,
+   "frame": 17,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-24",
+    "35": "2026-11-05",
+    "36": "2026-11-17",
+    "37": "2026-11-29",
+    "38": "2026-12-11"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 112,
+   "frame": 15,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-31",
+    "35": "2026-11-12",
+    "36": "2026-11-24",
+    "37": "2026-12-06",
+    "38": "2026-12-18"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 112,
+   "frame": 16,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-31",
+    "35": "2026-11-12",
+    "36": "2026-11-24",
+    "37": "2026-12-06",
+    "38": "2026-12-18"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 112,
+   "frame": 17,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-10-31",
+    "35": "2026-11-12",
+    "36": "2026-11-24",
+    "37": "2026-12-06",
+    "38": "2026-12-18"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  }
+ ],
+ "gunw_pair_intervals": {
+  "count": 92,
+  "examples": [
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_091_D_074_038_2000_SH_20261205T123315_20261205T123350_20261217T123316_20261217T123351_P05036_N_F_J_001",
+    "start": "2026-12-05",
+    "end": "2026-12-17",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_091_D_073_038_2000_SH_20261205T123242_20261205T123316_20261217T123243_20261217T123317_P05036_N_F_J_001",
+    "start": "2026-12-05",
+    "end": "2026-12-17",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_062_D_075_038_2000_SH_20261203T121710_20261203T121745_20261215T121711_20261215T121745_P05036_N_F_J_001",
+    "start": "2026-12-03",
+    "end": "2026-12-15",
+    "days": 12
+   }
+  ]
+ },
+ "examples": {
+  "gcov": [
+   "NISAR_L2_PR_GCOV_038_134_D_075_2005_QPDH_A_20261220T120851_20261220T120914_P05036_N_P_J_001",
+   "NISAR_L2_PR_GCOV_038_134_D_075_2005_DHDH_M_20261220T120851_20261220T120926_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_134_D_074_2005_QPDH_A_20261220T120827_20261220T120852_P05036_N_P_J_001"
+  ],
+  "gunw": [
+   "NISAR_L2_PR_GUNW_037_091_D_074_038_2000_SH_20261205T123315_20261205T123350_20261217T123316_20261217T123351_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_091_D_073_038_2000_SH_20261205T123242_20261205T123316_20261217T123243_20261217T123317_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_062_D_075_038_2000_SH_20261203T121710_20261203T121745_20261215T121711_20261215T121745_P05036_N_F_J_001"
+  ]
+ }
+}

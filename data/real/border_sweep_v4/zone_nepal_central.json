@@ -1,0 +1,200 @@
+{
+ "id": "nepal_central",
+ "name": "Indo-Nepal central",
+ "desc": "Gangetic plain civil belt along the central Indo-Nepal border (UP/Bihar).",
+ "bbox": [
+  81.0,
+  26.3,
+  84.3,
+  28.7
+ ],
+ "queried_utc": "2026-12-23T17:39:26Z",
+ "collections": {
+  "GCOV": {
+   "collection_concept_id": "C3622241360-ASF",
+   "cmr_hits": 85,
+   "parsed": 85,
+   "kept": 85,
+   "truncated": false
+  },
+  "GUNW": {
+   "collection_concept_id": "C3622247503-ASF",
+   "cmr_hits": 76,
+   "parsed": 76,
+   "kept": 76,
+   "truncated": false
+  }
+ },
+ "gcov_count": 85,
+ "gunw_count": 76,
+ "gcov_parsed": 85,
+ "gunw_parsed": 76,
+ "ready_revisit_pair_combos": 18,
+ "ready_revisit_pairs_total": 108,
+ "watching_combos": 1,
+ "ready_combos_detail": [
+  {
+   "track": 127,
+   "frame": 15,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-11-01",
+    "35": "2026-11-13",
+    "36": "2026-11-25",
+    "37": "2026-12-07",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 127,
+   "frame": 16,
+   "pol": "DHDH",
+   "dir": "A",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-11-01",
+    "35": "2026-11-13",
+    "36": "2026-11-25",
+    "37": "2026-12-07",
+    "38": "2026-12-19"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 149,
+   "frame": 74,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    33,
+    35,
+    37
+   ],
+   "cycle_dates": {
+    "33": "2026-10-22",
+    "35": "2026-11-15",
+    "37": "2026-12-09"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 149,
+   "frame": 74,
+   "pol": "QPDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    36,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-11-03",
+    "36": "2026-11-27",
+    "38": "2026-12-21"
+   },
+   "ready": true,
+   "min_delta_days": 24
+  },
+  {
+   "track": 149,
+   "frame": 75,
+   "pol": "DHDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    33,
+    34,
+    35,
+    36,
+    37
+   ],
+   "cycle_dates": {
+    "33": "2026-10-22",
+    "34": "2026-11-03",
+    "35": "2026-11-15",
+    "36": "2026-11-27",
+    "37": "2026-12-09"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  },
+  {
+   "track": 149,
+   "frame": 75,
+   "pol": "QPDH",
+   "dir": "D",
+   "crid": "P05036",
+   "cycles": [
+    34,
+    36,
+    37,
+    38
+   ],
+   "cycle_dates": {
+    "34": "2026-11-03",
+    "36": "2026-11-27",
+    "37": "2026-12-09",
+    "38": "2026-12-21"
+   },
+   "ready": true,
+   "min_delta_days": 12
+  }
+ ],
+ "gunw_pair_intervals": {
+  "count": 76,
+  "examples": [
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_077_D_075_038_2000_SH_20261204T131526_20261204T131600_20261216T131527_20261216T131601_P05036_N_F_J_001",
+    "start": "2026-12-04",
+    "end": "2026-12-16",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_077_D_074_038_2000_SH_20261204T131453_20261204T131527_20261216T131453_20261216T131528_P05036_N_F_J_001",
+    "start": "2026-12-04",
+    "end": "2026-12-16",
+    "days": 12
+   },
+   {
+    "granule_id": "NISAR_L2_PR_GUNW_037_048_D_075_038_2000_SH_20261202T125847_20261202T125922_20261214T125848_20261214T125922_P05036_N_F_J_001",
+    "start": "2026-12-02",
+    "end": "2026-12-14",
+    "days": 12
+   }
+  ]
+ },
+ "examples": {
+  "gcov": [
+   "NISAR_L2_PR_GCOV_038_149_D_075_2005_QPDH_A_20261221T130707_20261221T130742_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_149_D_074_2005_QPDH_A_20261221T130634_20261221T130708_P05036_N_F_J_001",
+   "NISAR_L2_PR_GCOV_038_127_A_016_4005_DHDH_A_20261219T235559_20261219T235634_P05036_N_F_J_001"
+  ],
+  "gunw": [
+   "NISAR_L2_PR_GUNW_037_077_D_075_038_2000_SH_20261204T131526_20261204T131600_20261216T131527_20261216T131601_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_077_D_074_038_2000_SH_20261204T131453_20261204T131527_20261216T131453_20261216T131528_P05036_N_F_J_001",
+   "NISAR_L2_PR_GUNW_037_048_D_075_038_2000_SH_20261202T125847_20261202T125922_20261214T125848_20261214T125922_P05036_N_F_J_001"
+  ]
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "task": "SW-1 finder border sweep v4",
+ "generated_utc": "2026-12-23T17:40:27Z",
+ "source": "LIVE NASA CMR granules.umm_json search (anonymous, no auth)",
+ "cmr_endpoint": "https://cmr.earthdata.nasa.gov/search/granules.umm_json",
+ "collections": {
+  "GCOV": "C3622241360-ASF",
+  "GUNW": "C3622247503-ASF"
+ },
+ "page_num_used": true,
+ "page_index_used": false,
+ "page_size": 200,
+ "max_pages": 60,
+ "tool_git_sha": "58b511dc684035bdd2dae31388109505bb1972ed9498333387fb1f1478b9b32b",
+ "zones_count": 12,
+ "totals": {
+  "gcov_granules": 972,
+  "gunw_granules": 896,
+  "ready_revisit_pair_combos": 252,
+  "ready_revisit_pairs_total": 1173,
+  "gunw_pair_intervals": 896
+ },
+ "credential_gates": {
+  "urs_jwt": {
+   "probe": "urs_earthdata_users_me",
+   "http_code": 401,
+   "result": "FAIL: HTTP 401 Unauthorized"
+  },
+  "bhoonidhi": {
+   "probe": "bhoonidhi_nrsc_gov_in",
+   "http_code": null,
+   "reachable": false,
+   "dns_resolved": false,
+   "result": "FAIL: unreachable (DNS no answer: gaierror)"
+  }
+ },
+ "browse": {
+  "browse_available": true,
+  "https_browse_urls_seen": 11138,
+  "unique_urls": 8315,
+  "downloaded": 3,
+  "failures": []
+ },
+ "browse_provenance": [
+  {
+   "file": "01_ladakh_leh_gcov_browse.png",
+   "granule_id": "NISAR_L2_PR_GCOV_038_135_D_072_2005_QPDH_A_20261220T134703_20261220T134734_P05036_N_F_J_001",
+   "zone": "ladakh_leh",
+   "collection": "GCOV",
+   "url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_038_135_D_072_2005_QPDH_A_20261220T134703_20261220T134734_P05036_N_F_J_001/NISAR_L2_PR_GCOV_038_135_D_072_2005_QPDH_A_20261220T134703_20261220T134734_P05036_N_F_J_001_LATLON_thumbnail.png",
+   "bytes": 12406,
+   "sha256": "bb4759102e914701a068f09d3cf29620fb9b37fd16d5e55013e3dc0994bab160",
+   "png_magic": true
+  },
+  {
+   "file": "02_ladakh_leh_gunw_browse.png",
+   "granule_id": "NISAR_L2_PR_GUNW_037_055_A_019_038_4000_SH_20261203T000559_20261203T000634_20261215T000600_20261215T000634_P05036_N_F_J_001",
+   "zone": "ladakh_leh",
+   "collection": "GUNW",
+   "url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/L2_L_GUNW/NISAR_L2_PR_GUNW_037_055_A_019_038_4000_SH_20261203T000559_20261203T000634_20261215T000600_20261215T000634_P05036_N_F_J_001/NISAR_L2_PR_GUNW_037_055_A_019_038_4000_SH_20261203T000559_20261203T000634_20261215T000600_20261215T000634_P05036_N_F_J_001_LATLON_thumbnail.png",
+   "bytes": 15159,
+   "sha256": "5fe6093a62a3f5115b68486316c15fcfab874d2391e5af1009530297269dc1d3",
+   "png_magic": true
+  },
+  {
+   "file": "03_punjab_plains_gcov_browse.png",
+   "granule_id": "NISAR_L2_PR_GCOV_038_135_D_074_2005_QPDH_A_20261220T134811_20261220T134845_P05036_N_F_J_001",
+   "zone": "punjab_plains",
+   "collection": "GCOV",
+   "url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_038_135_D_074_2005_QPDH_A_20261220T134811_20261220T134845_P05036_N_F_J_001/NISAR_L2_PR_GCOV_038_135_D_074_2005_QPDH_A_20261220T134811_20261220T134845_P05036_N_F_J_001_LATLON_thumbnail.png",
+   "bytes": 12971,
+   "sha256": "eec36cd81ce9b432d08ea86359e9efe0ddd1dbfe70698d56d591f9cdcc234aa2",
+   "png_magic": true
+  }
+ ],
+ "self_check": {
+  "zones": [
+   {
+    "zone": "ladakh_leh",
+    "first": {
+     "gcov": 124,
+     "gunw": 105
+    },
+    "second": {
+     "gcov": 124,
+     "gunw": 105
+    },
+    "match": true
+   },
+   {
+    "zone": "bangladesh_east_tripura",
+    "first": {
+     "gcov": 53,
+     "gunw": 48
+    },
+    "second": {
+     "gcov": 53,
+     "gunw": 48
+    },
+    "match": true
+   }
+  ],
+  "passed": true,
+  "method": "re-query with cache-bust page_size=177, compare cmr-hits + parsed"
+ },
+ "footprint_policy": "NISAR zone queries use defined tasking bboxes only; granule footprint geometry is never drawn."
+}
