@@ -24,7 +24,7 @@ export function fmtInt(v){
 export function fmtVal(v){
   if (v === null || v === undefined || v === '') return '\u2014';
   if (typeof v === 'number' && !Number.isFinite(v)) return '\u2014';
-  return String(v).replace('-', '\u2212');
+  return String(v).replaceAll('-', '\u2212');
 }
 
 /** Any value -> display text. Objects/booleans are stringified honestly. */

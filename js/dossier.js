@@ -156,9 +156,9 @@ function evidenceMap(c){
   return block('EVIDENCE MAP \u2014 PROCESSED NISAR GCOV',
     '<figure class="evmap">' +
       '<img src="' + src + '" alt="Three-panel evidence map for case ' + esc(c.id) +
-        ': T0 gamma HH decibels, T1 gamma HH decibels, and the delta-Z structural change map with lime candidate contours." loading="lazy">' +
+        ': T0 gamma HH decibels, T1 gamma HH decibels, and the delta-Z structural change field on a diverging colormap." loading="lazy">' +
       '<figcaption class="mono">LEFT: T0 gammaHH dB &middot; CENTER: T1 gammaHH dB &middot; RIGHT: ' +
-        'delta-Zstruct map \u2014 lime contours mark candidate clusters' +
+        'delta-Zstruct field \u2014 candidates are enumerated in the case table below (map overlays mark them where resolvable above pixel scale)' +
         '<a class="evmap-open mono" href="' + src + '" target="_blank" rel="noopener">OPEN FULL PNG</a>' +
       '</figcaption>' +
     '</figure>');
@@ -178,7 +178,7 @@ function robustStatsGrid(rs){
     ['T1 CPR MAD', rs.t1_cpr_mad_dB, 'dB'],
   ];
   const cells = rows.map(([label, v, u]) =>
-    metricCell(label, cellVal(v, u), (v < 0 ? 'is-dim' : ''))
+    metricCell(label, cellVal(v, u), '')
   ).join('');
   return block('ROBUST STATS \u2014 MEDIAN / MAD OF DETRENDED RESIDUALS',
     '<dl class="metrics-grid">' + cells + '</dl>');
@@ -215,7 +215,7 @@ function coverageGrid(c){
     metricCell('FLAGGED AREA TOTAL', (c.flaggedAreaTotalM2 != null ? fmtInt(c.flaggedAreaTotalM2) + ' m\u00B2' : ND), ''),
     metricCell('REGIME PATCHES (B)', (r.broadPatchCount != null ? fmtInt(r.broadPatchCount) : ND), 'is-hot'),
     metricCell('REGIME PATCH AREA', (r.broadPatchAreaTotal_m2 != null ? fmtInt(r.broadPatchAreaTotal_m2) + ' m\u00B2' : ND), ''),
-    metricCell('LOW-SNR EXCLUDED (C)', (r.lowSnrFlagCount != null ? fmtInt(r.lowSnrFlagCount) : ND), 'is-hot'),
+    metricCell('LOW-SNR EXCLUDED (C)', (r.lowSnrFlagCount != null ? fmtInt(r.lowSnrFlagCount) : ND), 'is-low'),
     metricCell('LOW-SNR AREA', (r.lowSnrFlagArea_m2 != null ? fmtInt(r.lowSnrFlagArea_m2) + ' m\u00B2' : ND), ''),
     metricCell('SNR FLOOR', cellVal(r.snrFloorDb, 'dB'), ''),
     metricCell('DISCRETE MAX AREA', (r.discreteMax_m2 != null ? fmtInt(r.discreteMax_m2) + ' m\u00B2' : ND), ''),
@@ -417,7 +417,7 @@ function wireTable(scroll, c){
     const insp = scroll.querySelector('.table-inspector');
 
     tr.addEventListener('mouseenter', () => {
-      tr.classList.add('is-hot');
+      tr.classList.add('is-insp');
       if (terrain){
         const n = Number(id);
         terrain.highlight(Number.isFinite(n) ? n : id);
@@ -434,7 +434,7 @@ function wireTable(scroll, c){
       }
     });
     tr.addEventListener('mouseleave', () => {
-      tr.classList.remove('is-hot');
+      tr.classList.remove('is-insp');
       if (terrain) terrain.clearHighlight();
     });
   });

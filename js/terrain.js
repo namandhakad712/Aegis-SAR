@@ -189,7 +189,7 @@ export function initTerrain(stageEl, canvasEl, cases, REDUCED){
   /* hover / highlight ring */
   const hoverRing = new THREE.Mesh(
     new THREE.TorusGeometry(0.62, 0.035, 8, 40),
-    new THREE.MeshBasicMaterial({ color: 0xffb454, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false })
+    new THREE.MeshBasicMaterial({ color: 0x9be7ff, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false })
   );
   hoverRing.rotation.x = Math.PI / 2;
   hoverRing.visible = false;

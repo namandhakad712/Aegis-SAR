@@ -4686,7 +4686,7 @@ window.AEGIS_MANIFEST = {
     "lowSnrFlagArea_m2": 610000.0,
     "snrFloorDb": -12.0,
     "discreteMax_m2": 50000.0,
-    "interpretation": "broad multi-km CPR patches = regional surface-state shift between epochs (post-monsoon drying regime); discrete small-area candidates are the tip-and-cue targets pending persistence re-lock (dual-period rule needs a 3rd epoch)"
+    "interpretation": "broad regional CPR patches (51 patches, 9,360,000 m2 total = ~0.18 km2 avg per patch) = surface-state shift between epochs (post-monsoon drying regime); discrete small-area candidates are the tip-and-cue targets pending persistence re-lock (dual-period rule needs a 3rd epoch)"
    },
    "evidenceMap": "assets/cases/seg009_033035_maps.png",
    "rulesVerdicts": [
@@ -4710,6 +4710,6 @@ window.AEGIS_MANIFEST = {
    ]
   }
  ],
- "generatedUtc": "2026-12-23T13:55:04.638980Z",
+ "generatedUtc": "2026-12-23T14:48:26.216625Z",
  "honesty": "Every number comes from real NISAR HDF5 pixels or the live CMR catalog. Bhoonidhi S-band is geo-gated and reported as unreachable \u2014 never faked. Pending lists are never promoted."
 };

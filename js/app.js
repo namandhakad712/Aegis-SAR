@@ -34,7 +34,7 @@ async function main(){
 
   renderHero();
   renderOperations();
-  await renderTerrain();
+  initTerrainWhenVisible();   // deferred: three.js loads when #stage nears viewport
   renderEvidence();
   renderMethod();
   renderProvenance();
@@ -208,6 +208,29 @@ function countTo(id, target, format){
   });
 }
 
+async function initTerrainWhenVisible(){
+  /* three.js is 79% of initial payload — load it only when the terrain
+     section nears the viewport (IntersectionObserver, reduced-motion safe). */
+  const stage = document.getElementById('stage');
+  if (!stage){
+    await renderTerrain();
+    return;
+  }
+  if (!('IntersectionObserver' in window)){
+    await renderTerrain();
+    return;
+  }
+  await new Promise(resolve => {
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)){
+        io.disconnect();
+        resolve(renderTerrain());
+      }
+    }, { rootMargin: '600px 0px' });
+    io.observe(stage);
+  });
+}
+
 /* ------------------------------------------------------------------ */
 /* TERRAIN                                                             */
 /* ------------------------------------------------------------------ */
@@ -250,7 +273,7 @@ async function renderTerrain(){
   const sub = document.getElementById('terrain-sub');
   if (sub){
     sub.textContent = clustersTotal + ' REAL CLUSTERS PLOTTED AT MEASURED LAT/LON \u00B7 '
-      + 'LOCAL FLAT PROJECTION AROUND CASE CENTROID \u00B7 COLUMN HEIGHT = mean_Zstruct_std';
+      + 'LOCAL FLAT PROJECTION AROUND CASE CENTROID \u00B7 COLUMN HEIGHT SCALES WITH mean_Zstruct_std (3 \u2192 max)';
   }
   const tl = document.getElementById('hud-tl');
   if (tl){
