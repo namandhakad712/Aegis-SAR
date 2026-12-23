@@ -6,6 +6,88 @@
 
 ---
 
+## Session 2026-12-23 (cont.) — Deploy hardening: Vercel, CI, GitHub Pages, URS outage
+
+### Vercel build failure (operator-reported log: TS2339/TS2694 on RealGranule/RealPair)
+
+18. **Root cause: Vercel's install cache served a stale generated Prisma client.**
+    The discovery routes and the schema with `RealGranule`/`RealPair` were pushed
+    as separate commits with an **unchanged package-lock.json**; Vercel restored a
+    cached `node_modules` whose `.prisma/client` had been generated from the
+    pre-model schema, and `"build": "next build"` never regenerates it — so
+    typecheck saw routes the generated client had never heard of. Fix (d7557e9):
+    `"build": "prisma generate && next build"` + a `postinstall` fallback.
+    **Rule: generate the Prisma client INSIDE the build command. A green local
+    build is not evidence a cached deploy will build green.**
+
+### CI had never executed on this repository — checkout dies on SHA-256 repos
+
+19. **Every CI run since the repo existed failed at `actions/checkout`** —
+    nobody was watching CI, so a permanently red pipeline looked like nothing.
+    "Document everything to commits" is not enough: **watch the pipeline after
+    every push, at least until it has gone green once per repo.**
+20. `checkout@v4`: `couldn't find remote ref <64-hex-oid>` — GitHub's smart
+    HTTP does not serve want-by-SHA for **SHA-256** repositories.
+21. `checkout@v5` + `ref: ${{ github.ref }}` (fetch by refname): **still exit
+    128** — checkout inits the workspace as SHA-1, and any fetch from a SHA-256
+    remote dies on algorithm mismatch. **Neither v4 nor v5 can operate on this
+    repository as it exists today.**
+22. Final fix (6d82230): replace the action with a plain
+    `git clone --depth 1` step — clone auto-detects the remote's object-format
+    (proven from this very sandbox against this very repo). pull_request events
+    fetch `refs/pull/N/merge` explicitly.
+    **Rule for the future: create org repos as SHA-1 unless SHA-256 is required;
+    if SHA-256, expect actions/checkout to break and clone manually.**
+
+### URS outage + operator JWT invalidated server-side (all verified live)
+
+23. **Outage window ~13:15–14:20 UTC 2026-12-23**: `urs.earthdata.nasa.gov`
+    connection timeouts; ASF GET redirect chains stall in `oauth/authorize`.
+24. During the outage the ASF edge still answered **HEAD** with Bearer: 303 →
+    pre-signed CloudFront URL whose path embeds a **`head-<hash>/` prefix** —
+    method-scoped signing. GET on that URL → 403 (both with and without the
+    Bearer; the signature is method-bound, the prefix cannot be rewritten).
+    The real origin was revealed: S3 bucket
+    `sds-n-cumulus-prod-nisar-products` (us-west-2) behind CloudFront.
+25. After URS recovered: GET flow → URS `oauth/authorize` → **401 Basic
+    challenge, 27-byte "HTTP Basic: Access denied."** — the Bearer is no longer
+    accepted on that path.
+26. **Token validation: `GET https://urs.earthdata.nasa.gov/api/users/me`
+    → `401 {"error":"invalid_token"}`** for the operator JWT that worked earlier
+    the same day. Claims self-validate (exp 2027-02), so this is server-side —
+    key rotation during outage recovery is the leading hypothesis (unverifiable
+    without URS-side logs). **Operator must reissue the JWT.**
+27. The 27-byte denial was caught by the size==content-length + HDF5-magic
+    verification (rule #3 from session 1) — no fake file ever entered the
+    pipeline. A `urs_retry_loop.sh` probe now re-validates the token every
+    10 min and will fetch seg-009 cycles 034+036 automatically once a valid
+    token is in `.env` — the 4-cycle Gate-3 persistence re-lock case ships
+    the moment auth works again.
+    **Rule: when a credential dies mid-mission, surface it loudly, never
+    substitute synthetic data, and automate the recovery path.**
+
+### Evidence Archive live on GitHub Pages
+
+28. `gh-pages` branch (orphan, SHA-256) serves the tactical gallery at
+    **https://namandhakad712.github.io/Aegis-SAR/** — content is 100%
+    generated from real artifacts (`scripts/build_gallery_manifest.py`);
+    every displayed number comes from real NISAR HDF5 pixels or the live CMR
+    catalog; missing fields render as "—". New case files appear by
+    re-running the manifest builder and re-pushing the branch.
+
+### 📌 Open items for next sessions
+
+- [ ] Operator reissues Earthdata JWT → run `scripts/urs_retry_loop.sh`
+      outcome: fetch c034+c036 → `process_pair.py` → `persistence_relock.py`
+      → rebuild manifest → re-push gh-pages (flagship persistence case).
+- [ ] Consider migrating the repository to SHA-1 (new repo + redirect) if any
+      future integration requires actions/checkout compatibility.
+- [ ] Re-check URS app_type=401 GET behavior once stable; document whether the
+      Bearer flow works again after token reissue.
+- [ ] CI green-run check after 6d82230 — first real full-gate execution ever.
+
+---
+
 ## Session 2026-12-23 — First contact with REAL NISAR data (CMR/ASF + Bhoonidhi)
 
 ### ✅ Verified REAL facts (never assume these change without re-testing)

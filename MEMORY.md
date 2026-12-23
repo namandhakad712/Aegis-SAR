@@ -221,3 +221,34 @@ The platform's data contract was validated against the REAL operational feed
   annulus detrend → MAD Z → ΔZ_struct = dZ_CPR + 0.5·dZ_HH → ≥600 m² clusters)
   on the REAL seg-009 pair; outputs PNG maps + honest stats JSON.
 - Credentials live ONLY in gitignored files (`/secrets/`, `.env`). Never commit.
+
+## 12. Session 2026-12-23 afternoon — deploy hardening state
+
+- **Vercel**: deploy 17:04 failed (TS2339/TS2694 RealGranule/RealPair) — Vercel
+  restore-cached `node_modules` carried a Prisma client generated from the
+  pre-model schema; fixed by `"build": "prisma generate && next build"` +
+  postinstall (d7557e9). Local gate on identical tree: tsc OK, 113/113,
+  smoke deterministic, build green.
+- **CI never ran before this session**: every historical run died at
+  `actions/checkout` on this SHA-256 repository (want-by-SHA unsupported,
+  v5 fetch-by-refname still mismatches algorithms). Fixed by replacing the
+  action with plain `git clone --depth 1` (6d82230) — clone auto-detects
+  object-format. First full CI execution is the one after that commit.
+- **Evidence Archive live**: https://namandhakad712.github.io/Aegis-SAR/
+  (gh-pages orphan branch, tactical gallery: WebGL GLSL fringe hero, three.js
+  terrain with all 454 real candidates at true lat/lon, case-file dossiers
+  with evidence maps + rule verdicts; manifest-driven, zero fake data;
+  QA: zero console errors desktop+mobile).
+- **URS outage ~13:15–14:20 UTC then JWT server-side invalidation**: the
+  operator Earthdata JWT now returns `401 invalid_token` from
+  `urs.earthdata.nasa.gov/api/users/me` (worked earlier same day; key rotation
+  during outage recovery suspected). Downloads of seg-009 cycles 034/036 are
+  queued behind `scripts/realdata/urs_retry_loop.sh` (10-min token probe +
+  auto-fetch). The 27-byte "HTTP Basic: Access denied." denial was caught by
+  size+magic verification — nothing fake entered the pipeline.
+- **Real-data pipeline scripts committed** under `scripts/realdata/`:
+  `fetch_granule.py` (HEAD+size+HDF5-magic verified download), `process_pair.py`
+  (parametrized pair processor, identical physics to the verified demo),
+  `persistence_relock.py` (Gate-3 dual-period join across two independent
+  pairs), `build_gallery_manifest.py` (real-artifacts-only gallery data),
+  `urs_retry_loop.sh`. Full details in LEARNINGS.md entries 18–28.

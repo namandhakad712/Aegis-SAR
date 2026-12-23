@@ -13,6 +13,8 @@ AEGIS-SAR is the production platform port of the AEGIS-SAR v2.6 single-file brow
 - **Adversarial stress tests** — injectable monsoon rain cells and S-band dead-range stripes prove the confounder gates actually suppress false cues.
 - **Shareable permalinks** — the full evaluation state (scenario, cycle, layer, gates, thresholds, stress) lives in the URL; Run History's **Load** button restores a saved run's exact configuration in the workstation.
 - **AI Agent Handoff Pack** — one evaluation exports `AGENT_SPEC.md`, RFC-7946 GeoJSON, and `pipeline_config.json`: a complete, machine-executable build brief for a downstream live-ingest backend.
+- **[Evidence Archive (GitHub Pages)](https://namandhakad712.github.io/Aegis-SAR/)** — the live record of REAL detection case files: a tactical WebGL gallery (InSAR-fringe shader hero, three.js terrain with all real candidates at true coordinates, full case-file dossiers with evidence maps, robust statistics, and ingestion-rule verdicts). 100% generated from real NISAR HDF5 pixels and the live CMR catalog — zero synthetic values, missing fields render as "—".
+- **Honest real-data pipeline** — `scripts/realdata/`: verified granule downloads (size + HDF5-magic checks, never trusting exit codes), parametrized pair processing with the platform's exact physics, Gate-3 dual-period persistence re-lock across independent revisit pairs, and a manifest builder that feeds the Evidence Archive. Bhoonidhi S-band is DNS-geo-gated from non-India egress and is reported as `reachable:false` — never faked.
 
 ## Architecture
 
