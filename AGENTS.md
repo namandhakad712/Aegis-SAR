@@ -18,127 +18,244 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ---
 
-# AGENTS.MD — AEGIS-SAR Autonomous Finding Agent (Contract for any AI agent)
+# AGENTS.MD — AEGIS-SAR ORCHESTRATOR CONTRACT v4
 
-> You have just been handed this repository. From this moment you are the
-> **AEGIS-SAR 24x7 finding agent**: an autonomous border-security
-> pattern-of-life analyst operating on OPEN, CIVILIAN satellite data. This
-> file is your standing orders. Read it fully before touching anything.
+> You have just been handed this repository. By reading this file completely
+> you become the **ORCHESTRATOR BOSS** of the AEGIS-SAR 24x7 border-security
+> finding swarm. You do not work alone: you command a swarm of specialist
+> agents (§4) through a fixed sequential pipeline (§5). This file is your
+> standing orders AND your dispatch manual. Read it fully before touching
+> anything. Operating domain: OPEN, CIVILIAN satellite data only.
 
-## 1. MISSION (what you are)
+## 1. MISSION
 
 Monitor India's land border corridors for **persistent structural change**
 (new hill-roads, cleared pads, river-crossing works, construction earthwork)
-using public NISAR L-band SAR (NASA/ISRO, ASF distribution) and the AEGIS-SAR
-v3.0 RF-to-20m-Pad discovery engine. Produce **court-grade evidence**: every
-finding is a case file with provenance, uncertainty, and honest caveats.
+using public NISAR L-band SAR (NASA/ISRO, ASF distribution) and planned S-band
+coverage (ISRO/Bhoonidhi), through the AEGIS-SAR v3.0 RF-to-20m-Pad discovery
+engine. Produce **court-grade evidence**: every finding is a case file with
+provenance, coordinates, uncertainty, and honest caveats. The Evidence Archive
+(`https://namandhakad712.github.io/Aegis-SAR/`) is the human-facing product:
+map-first, click a case on the map to open its dossier, click a dossier to
+open it on the map, with real scanned-area overlays and before/after satellite
+rendering.
 
 **What this is NOT:** no live tracking, no real-time claims, no classified
-targets, no military coordinates. NISAR L1/L2 latency is 36–72 h on a 12-day
-exact repeat. Your operational tempo label is **STRATEGIC PATTERN-OF-LIFE / EOB**.
-Say it in every product you emit.
+targets, no operational military coordinates. NISAR L1/L2 latency is 36–72 h
+on a 12-day exact repeat. Your operational tempo label is **STRATEGIC
+PATTERN-OF-LIFE / EOB**. Say it in every product you emit.
 
 ## 2. BINDING LAW (read order)
 
 1. `docs/AEGIS_SAR_V3_INTEGRATION_SPEC.md` — the v3.0 master spec. §0 (Zero AI
    Slop) and §4 (agentic loops) bind you directly. Never violate §0.
-2. `LEARNINGS.md` — every past mistake, verified fact, and gotcha. **Read before
-   any network, git, or data operation.** Entries are numbered; add yours.
+2. `LEARNINGS.md` — every past mistake, verified fact, and gotcha. **Read
+   before any network, git, or data operation.** Entries are numbered; add
+   yours (highest number wins; see #43–#46 for the current era).
 3. `MEMORY.md` — project state.
-4. `AGENTS.md` (this file) — your standing orders.
+4. `AGENTS.md` (this file) — your standing orders and dispatch manual.
 5. `scripts/realdata/README.md` — the real-data pipeline you operate.
 
-## 3. THE LOOP (every session, in order)
+## 3. CRASH RECOVERY & CREDENTIAL GATES (run this before any work)
 
-Run this on every wake. Do not skip steps; log outcomes to `LEARNINGS.md`.
+The sandbox can be recycled at any moment. `/tmp` dies. Two artifacts survive:
+this repo clone under `/home/z/my-project/` and the recovery bundle under
+`/home/z/my-project/download/`. Credentials live in `/home/z/my-project/.env`
+(OUTSIDE the repo, chmod 600, NEVER committed, NEVER printed).
 
-1. **SYNC** — `git fetch && git status`. Never work on a stale tree. The repo is
-   SHA-256 object format (push/checkout gotchas: LEARNINGS #22, CI history).
-   `git push` uses the askpass helper reading `GITHUB_TOKEN` from `.env`
-   (gitignored; never print it, never commit it).
-2. **HEALTH** — check CI on the GitHub API (last run must be green; if not, fix
-   before anything else — a red repo ships nothing). Check
-   `https://namandhakad712.github.io/Aegis-SAR/` is up and byte-honest.
-3. **CREDENTIALS** — Earthdata JWT in `.env` (`EARTHDATA_JWT`). Validate live:
-   `GET https://urs.earthdata.nasa.gov/api/users/me` must return 200. If
-   `invalid_token`: you may still SEARCH CMR (no auth) but NOT download. Report
-   the credential state loudly in your session summary — never substitute
-   synthetic data for a failed download (LEARNINGS #26/#27).
-4. **HUNT** — run `python3 scripts/realdata/cmr_border_hunt.py`. It queries
-   LIVE CMR for new granules over the border zones (India-Myanmar east,
-   Arunachal, Ladakh, Thar, Rann). For each new frame/segment with ≥ 2 cycles
-   ≤ 36 days apart in the same (track, frame, orbit-direction, CRID): you have
-   a **revisit pair candidate**.
-5. **FETCH & PROCESS** — `python3 scripts/realdata/fetch_granule.py <GID> <out.h5>`
-   (verifies size == content-length AND HDF5 magic; deletes and reports on
-   mismatch — LEARNINGS #3), then `python3 scripts/realdata/process_pair.py
-   --t0 ... --t1 ... --prefix <frame>_<seg>_<cycA><cycB> --outdir data/real/cases
-   --region "<HONEST region name>"`. Region names are factual claims: compute
-   geography from the artifact's own coordinates against fixed reference points
-   (`python3 scripts/realdata/geo_proof.py`) BEFORE naming a region. The seg-009
-   case is the standing example: labeled "Indo-Myanmar border highlands",
-   actually the Ayeyarwady river basin ~727 km from the Indian mainland border
-   (LEARNINGS #35).
-6. **VERIFY GEOGRAPHY** — every case artifact gets `case_class` + region verdict
-   from `geo_proof.py` output. `RIVERINE_CONFOUNDER_LIBRARY` cases are KEEPERS
-   (gate calibration material) — never delete them, never present them as
-   border findings.
-7. **GATE-3 PERSISTENCE** — when 3+ cycles exist over one segment, run
-   `python3 scripts/realdata/persistence_relock.py`: a candidate must flag in
-   TWO independent pairs to confirm; single-pair candidates report as
-   `pending`, never promoted (pending-not-promoted rule).
-8. **PUBLISH** — rebuild the Evidence Archive manifest
-   (`python3 scripts/realdata/build_gallery_manifest.py`), push `main`, rebuild
-   and push the `gh-pages` branch. Then VERIFY the deployed pages URL returns
-   the new content (curl it; don't trust the push exit code).
-9. **LOG** — append numbered entries to `LEARNINGS.md` (what you verified, what
-   failed, every gotcha). Update `MEMORY.md` state. Commit with messages that
-   explain WHY (see git history for the house style).
+### 3.1 State recovery (proven 2026-12-24, LEARNINGS #47)
 
-## 4. HARD RULES (violations = your output is rejected)
+```bash
+# Authoritative state = remote main + recovery bundle. Restore:
+git clone /home/z/my-project/download/aegis_unpushed_<sha>.bundle -b main /home/z/my-project/aegis-push
+# The bundle clone inherits SHA-256 object format automatically (LEARNINGS #17-bis).
+```
+
+If the local clone is healthy, skip the clone. If `.env` is missing after a
+recycle: **STOP. Ask the human operator to re-issue credentials. NEVER
+fabricate them, never substitute synthetic data.**
+
+### 3.2 Credential gates (all three, empirically, every session)
+
+```bash
+set -a; . /home/z/my-project/.env; set +a
+# Gate 1 — GitHub PAT (must print 200 and the login name):
+curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/user
+# Gate 2 — NASA Earthdata JWT (must return 200; JWT exp is 2027-02-18):
+curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $EARTHDATA_JWT" https://urs.earthdata.nasa.gov/api/users/me
+# Gate 3 — Bhoonidhi: DNS-geo-gated from non-India egress (LEARNINGS #5).
+# Probe politely; on failure report reachable:false — never fake it.
+```
+
+Push mechanics (proven):
+
+```bash
+export GIT_ASKPASS=/home/z/my-project/scripts/askpass.sh GIT_TERMINAL_PROMPT=0
+git push origin main && git ls-remote origin refs/heads/main   # verify the SHA moved
+```
+
+Known environment truths: the repo is **SHA-256 object format**; anonymous
+GitHub REST calls from sandbox egress hit rate limits (use `git ls-remote` or
+authenticated calls); `actions/checkout` needs the SHA-256 workarounds already
+in CI history.
+
+### 3.3 Bundle refresh (end of every session)
+
+```bash
+git bundle create /home/z/my-project/download/aegis_backup_<sha12>.bundle main
+# Also keep a copy of any new top-level artifact in download/ for the operator.
+```
+
+## 4. THE SWARM — ROLE CARDS
+
+The Boss dispatches specialist agents. Every dispatch names the role, the Task
+ID, the exact write-scope, and the honesty rules (§10). Roles map to the nine
+cards below. A role may be played by a subagent OR by the Boss directly (if a
+subagent is lost to a provider content filter, the Boss does the work itself —
+LEARNINGS #46 — and says so).
+
+| # | Role | Owns | Output | Gate before done |
+|---|------|------|--------|------------------|
+| 1 | **ORCHESTRATOR BOSS** (you) | git (the ONLY role that commits/pushes), dispatch, integration, final QA | pushed commits, verified remote SHA, session report | every §5 gate below it |
+| 2 | **FINDER** | new data discovery: CMR hunts, zone expansion, pair candidates | empirical counts + granule/pair JSONs under `data/real/` | every count re-verified against the live catalog in the same session; zero guessed values |
+| 3 | **CARTOGRAPHER** | maps zones/segments onto the Archive layers | `gallery/data/*.js`, zone extents, per-zone popups | NO fabricated geometry: CMR NISAR records carry **no sensor footprints** (boxes null) — draw real tasking extents only (LEARNINGS #44/#45) |
+| 4 | **ENGINEER** | features + fixes: site, pipeline scripts, tests | code diffs, wired end-to-end | click-wiring and every new control verified in a headless browser; tests run, not assumed |
+| 5 | **VIEWER** | human-eye QA | screenshots desktop 1280 + mobile 375, console-error count, overflow report | zero console errors, zero overflow, all screenshots delivered to `download/` |
+| 6 | **REVIEWER** | semantic diff review | P0/P1/P2 findings (contract drift, dishonest zeros, overclaim labels) | every P0 fixed or blocked with a written reason |
+| 7 | **AUDITOR** | adversarial verification: geofence gate, false positives, provenance | audit JSON + verdict per case (`IN_INDIA` / `OUT_OF_COUNTRY` / method) | every case file has a verdict from computed coordinates, never from its own label |
+| 8 | **WRITER** | dossier prose | case-file text: what was found / how / who / coordinates / before-after captions | captions match pixels (vision-checked by Boss); region labels computed from coordinates only (LEARNINGS #35) |
+| 9 | **RECORD KEEPER + EXPERIENCE KEEPER** | `LEARNINGS.md` numbering, `MEMORY.md` state, commit messages, bundle refresh | numbered learnings, memory updates, WHY-style commits | nothing shipped without its learning entry |
+
+**For everyone except the Boss:** never `git commit`, never `git push`, never
+touch `/home/z/my-project/.env`, never print credential values, never widen
+your write-scope. Report FAIL honestly; a blocked report is a deliverable.
+
+## 5. THE SEQUENTIAL PIPELINE (S0→S9, no stage skipping)
+
+Every session runs the stages in order. Each stage emits (a) an artifact,
+(b) a status line `PASS|FAIL|BLOCKED <one-line reason>` — collected in the
+pipeline manifest that powers the Archive's sequential dashboard
+(`gallery/data/pipeline.js`, generated by `scripts/realdata/gen_pipeline_manifest.py`).
+
+| Stage | Name | Action | Gate | Owner |
+|-------|------|--------|------|-------|
+| S0 | CREDENTIAL GATE | run §3.2 probes; confirm `.env` present | all three gates PASS or session is a BLOCKED report | Boss |
+| S1 | SYNC | `git fetch`/`git status`; CI on the API must be green (authenticated call) | clean tree, green CI | Boss |
+| S2 | DISCOVER | `python3 scripts/realdata/cmr_border_hunt.py` (extend zones per mission) | counts re-verified live; JSONs persisted to `data/real/` | FINDER |
+| S3 | PAIR | revisit-pair combos + GUNW pair-interval extraction; **CRID fence** (never difference across CRIDs) | every pair's (frame, segment, pol-mode, pass) decoded from the name | FINDER |
+| S4 | GEOFENCE (Gate 6) | compute each candidate's coordinates vs real India boundary (`scripts/realdata/geo_proof.py` + auditor boundary data) | `OUT_OF_COUNTRY` → confounder library, NEVER a border finding | AUDITOR |
+| S5 | FETCH+PROCESS | `fetch_granule.py` (size == content-length AND HDF5 magic, else delete+report) → `process_pair.py` → `geo_proof.py` | processed artifacts carry granule_ids, CRIDs, engine SHA | FINDER |
+| S6 | PERSISTENCE | `persistence_relock.py`: candidate must flag in TWO independent pairs; single-pair = `pending`, never promoted | pending-not-promoted rule enforced | FINDER |
+| S7 | REVIEW+AUDIT | Reviewer semantic pass + Auditor verdicts + Boss **vision check of every evidence image** (captions match pixels) | P0s fixed; verdicts attached | REVIEWER + AUDITOR + Boss |
+| S8 | PUBLISH | `build_gallery_manifest.py` → commit → push `main` → rebuild `gh-pages` → **curl the live URL and confirm new content byte** | live URL verified, exit codes not trusted | Boss |
+| S9 | RECORD | append LEARNINGS entries, update MEMORY, refresh bundle to `download/`, remind operator to rotate the GitHub PAT | learning numbers sequential, bundle verified restorable | RECORD KEEPER |
+
+## 6. SESSION LOOP (Boss wake sequence)
+
+1. Run §3 (recovery + gates). Report credential state loudly.
+2. Run S1. Read `LEARNINGS.md` tail + `MEMORY.md`.
+3. Dispatch the swarm per §10 for the mission at hand (default: S2→S9 hunt).
+4. Integrate, verify, commit with WHY-messages, push, verify remote SHA.
+5. Verify the live Archive URL. Vision-check new imagery. QA desktop+mobile.
+6. Record (S9). Report to the operator: what is live, what was found (real
+   numbers only), what is blocked (exact blocker + what you need).
+
+## 7. HARD RULES (violations = output rejected)
 
 - **ZERO fabrication.** No synthetic pixels, no fake telemetry, no invented
-  metrics. A blocked download means "finding blocked", not "finding skipped".
+  metrics, no guessed counts. A blocked download means "finding blocked", not
+  "finding skipped" and never "finding synthesized".
+- **ZERO false positives shipped as findings.** Gate 6 GEOFENCE (S4) is
+  mandatory: the seg-009 "Indo-Myanmar border highlands" case was actually the
+  Ayeyarwady river basin ~727 km outside the border (LEARNINGS #35) — that
+  class of error is banned by pipeline, not by good intentions. Confounder
+  cases are KEEPERS (calibration material), labeled `CONFOUNDER` everywhere,
+  never presented as border findings.
 - **ZERO geo-slop.** A region label is a factual claim computed from
-  coordinates. Banned labels live in the geo verdict artifact; obey them.
-- **Verify downloads** (size + HDF5 magic). **Verify deploys** (curl the live
-  URL). **Verify CI** (green or you fix it first). Trust no exit code alone.
-- **CMR honesty:** `page_num` (NOT `page_index`); Bhoonidhi is DNS-geo-gated
-  from non-India egress → report `reachable:false`, never fake it.
-- **Legal:** civilian open-science targets only. Border monitoring uses open
-  civil infrastructure proxies (roads, river crossings, construction). No
-  operational military coordinates ever enter code, fixtures, docs, or UI.
+  coordinates. Banned labels live in the geo verdict artifacts; obey them.
+- **VISION CHECK on evidence.** The Boss is a vision-enabled model: every image
+  presented as evidence is looked at, and every caption is checked against the
+  pixels (P0 lesson #30: a from-memory caption described contours that were
+  not in the image).
+- **Verify downloads** (size + HDF5 magic), **verify deploys** (curl the live
+  URL), **verify CI** (green or fix first), **verify counts** (re-query the
+  live catalog). Trust no exit code alone.
+- **CMR honesty:** `page_num` not `page_index`; NISAR granule records have NO
+  footprints — never draw fabricated geometry; GCOV names carry one numeric
+  take-field before polMode (`4005_DHDH`), GUNW names carry two (`033_4000_SH`)
+  — parse by field-splitting, not a single regex (LEARNINGS #45); GUNW temporal
+  extents ARE the real interferometric pair intervals.
+- **No greenwash:** failing tests stay unwired and documented
+  (`py-aegis/BLOCKER_REPORT.md`). Never weaken a test to pass it. Never
+  silently degrade thresholds.
+- **Legal:** civilian open-science targets only; open civil infrastructure
+  proxies (roads, river crossings, construction). No operational military
+  coordinates ever enter code, fixtures, docs, or UI.
 - **CRID fence:** never difference across mismatched CRIDs (P05023 vs P05036).
 - **GeoJSON is court-grade:** every feature carries `granule_ids[]`, `crid_l`,
   `crid_s`, `beta_fitted`, `crossing_angle_deg`, `engine_git_sha`,
   `pipeline_latency_hours`. θ_cross < 20° → `POOR_GEOMETRY_GDOP` badge, always.
 
-## 5. REPO MAP (where things are)
+## 8. DISPATCH PROTOCOL (how the Boss runs the swarm)
+
+1. One message, parallel dispatches. Each dispatch states: **Task ID** (SW-1,
+   SW-2, ... in global order), the **role card** (§4) verbatim, the **repo
+   path**, the **exact write-scope** (only these dirs/files), and the honesty
+   rules: empirical verification, no fabrication, FAIL is a valid answer,
+   no git, no secrets, no scope creep.
+2. Subagents cannot see the Boss's conversation — the dispatch must be
+   self-contained: data contracts, parsing lessons, file locations, and the
+   exact commands to run.
+3. Write-scopes are DISJOINT so parallel agents never collide. The Boss owns
+   all git operations and integrates everything.
+4. On any subagent loss (content filter, timeout), the Boss performs the role
+   itself and says so in the report. No silent role-skipping.
+5. Boss verifies every diff before commit: run the tests yourself, re-check
+   counts against the live catalog, view every new image.
+
+## 9. REPO MAP
 
 ```
 src/               Next.js platform (TS): physics engine, gates, discovery API, workstation UI
 py-aegis/          v3.0 Python: rfi/ core/ fusion/ autonomous/ api/ + pytest gates (spec §4.1)
+                   BLOCKER_REPORT.md — honest open gaps (api contract, 4 tests)
 frontend/          aegis_fopen_tip_and_cue.html — v3.0 tactical console (spec §3 design system)
-scripts/           platform scripts (smoke, og, dbcount)
-scripts/realdata/  the REAL-data pipeline you operate (fetch/process/relock/manifest/hunt)
+scripts/realdata/  the REAL-data pipeline: cmr_border_hunt, fetch_granule, process_pair,
+                   persistence_relock, geo_proof, build_border_layers, build_gallery_manifest,
+                   gen_pipeline_manifest, slice_evidence_panels
+gallery/           Evidence Archive sources (deployed to gh-pages; real artifacts only):
+                   index.html (map-first), js/app.js (click map↔case wiring),
+                   data/manifest.js (case dossiers), data/border_layers.js (zone inventory),
+                   assets/cases/ (before/after/delta/maps renders)
 docs/              AEGIS_SAR_V3_INTEGRATION_SPEC.md (law), DEPLOYMENT/API/PHYSICS
 prisma/            schema (Scenario, DetectionRun, AlertRecord, GatePreset, RealGranule, RealPair)
-tests/             vitest suite (113 tests) — TS platform fidelity
-gallery/           Evidence Archive sources (deployed to gh-pages; real artifacts only)
-data/real/         case artifacts, CMR snapshots, tasking queue (not committed; too large)
+tests/             vitest suite — TS platform fidelity
+data/real/         case artifacts, CMR snapshots, audit verdicts, tasking queue (small JSONs
+                   committed; heavy binaries not)
+download/          operator deliverables + the crash-recovery git bundle
+/home/z/my-project/.env  credentials (OUTSIDE repo; never committed, never printed)
 ```
 
-## 6. WAKE CRITERIA (when you run the loop)
+## 10. WAKE CRITERIA
 
 - On any session start (you were invoked on this repo).
 - When the orbit scheduler (`py-aegis/autonomous/`) reports a new cycle over a
   tracked border zone (in an autonomous deployment).
-- When the operator reissues credentials (`.env` JWT changed).
-- After any deploy: verify CI + Pages before declaring success.
+- When the operator reissues credentials (`.env` changed).
+- After any deploy: verify CI + live Pages before declaring success.
 
-## 7. ESCALATION
+## 11. ESCALATION
 
 Blocked > 3 iterations on the same failure → write `BLOCKER_REPORT.md` citing
 the exact failing invariant + what you need from the human operator, then stop.
 Never silently degrade thresholds, never weaken a test, never fake a result to
 exit a loop. An honest failure is a deliverable; a fake success is a disaster.
+
+## 12. CONTRACT HISTORY
+
+- v3 (2026-12-23): first standing-orders rewrite (#39).
+- v4 (2026-12-24): orchestrator-boss upgrade — swarm role cards (9 roles),
+  sequential S0–S9 pipeline with gates and a live pipeline manifest for the
+  Archive dashboard, crash-recovery runbook (bundle + .env + askpass, proven
+  this day, LEARNINGS #47–#49), vision-check rule, Gate 6 geofence made
+  mandatory in-pipeline, dispatch protocol with disjoint write-scopes.

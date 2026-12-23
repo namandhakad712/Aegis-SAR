@@ -414,3 +414,27 @@
    `git init --object-format=sha256`. Lesson: **before pushing anywhere,
    check the remote's object format first** (`git ls-remote <url>` and look
    at OID length).
+
+47. **Commit-first recovery drill proven end-to-end (the crash-recovery pair
+    works)**: after a full sandbox recycle wiped `/tmp` and the credential
+    files, the operator re-issued credentials → everything recovered in one
+    pass. The pair that survives any recycle: (a) recovery git bundle in
+    `/home/z/my-project/download/` (clone it, it inherits SHA-256 object
+    format automatically), (b) credentials in `/home/z/my-project/.env`
+    (chmod 600, OUTSIDE the repo, askpass reads it). Verified:
+    `0b0b8e1..401e2a2 main -> main` pushed, remote SHA confirmed via
+    `git ls-remote`. Rule: **bundle refresh (§3.3) is part of every session's
+    S9, not an optional extra.**
+48. **Anonymous GitHub REST API is rate-limited from sandbox egress** (both
+    `/branches/main` and `/repos/<o>/<r>` returned rate-limit JSON before any
+    real check). Verification without auth: use the git protocol
+    (`git ls-remote origin refs/heads/main`) which is NOT rate-limited, or
+    make authenticated calls with the PAT. Trusting an empty API response
+    would have looked like "branch missing" — it was just rate limiting.
+49. **Stale divergent clone hazard**: after recovery, an old divergent repo
+    instance was found on disk (SHA-1 objects, UUID commit messages, no
+    remote). Before treating it as garbage: run a read-only containment diff
+    (`diff -rq` excluding `.git`/`node_modules`/`__pycache__`) against the
+    authoritative tree. Ours proved zero unique files, so nothing was lost.
+    Rule: **never `rm` an old clone until a diff proves nothing unique;
+    authoritative state = remote main + bundle, not any single working copy.**
