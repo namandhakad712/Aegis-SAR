@@ -24,12 +24,18 @@ jobs:
     env:
       npm_config_legacy_peer_deps: true
     steps:
-      - uses: actions/checkout@v5
-        with:
-          # SHA-256 repos: fetch by refname (github.ref), never by OID —
-          # GitHub's smart HTTP does not serve want-by-SHA for SHA-256 repos,
-          # which made every previous CI run die at checkout.
-          ref: ${{ github.ref }}
+      # actions/checkout (v4 AND v5) cannot fetch from a SHA-256 repository:
+      # it runs a plain `git init` (SHA-1) and its refname fetch dies with
+      # algorithm-mismatch exit 128; its default fetch-by-OID dies earlier
+      # with 'couldn't find remote ref <64-hex oid>'. A plain `git clone`
+      # auto-detects the remote's object-format and just works.
+      - name: Checkout (SHA-256-safe)
+        run: |
+          git clone --depth 1 "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" .
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            git fetch --depth=1 origin "refs/pull/${{ github.event.number }}/merge"
+            git checkout FETCH_HEAD
+          fi
 
       - uses: actions/setup-node@v4
         with:
@@ -63,12 +69,18 @@ jobs:
     env:
       npm_config_legacy_peer_deps: true
     steps:
-      - uses: actions/checkout@v5
-        with:
-          # SHA-256 repos: fetch by refname (github.ref), never by OID —
-          # GitHub's smart HTTP does not serve want-by-SHA for SHA-256 repos,
-          # which made every previous CI run die at checkout.
-          ref: ${{ github.ref }}
+      # actions/checkout (v4 AND v5) cannot fetch from a SHA-256 repository:
+      # it runs a plain `git init` (SHA-1) and its refname fetch dies with
+      # algorithm-mismatch exit 128; its default fetch-by-OID dies earlier
+      # with 'couldn't find remote ref <64-hex oid>'. A plain `git clone`
+      # auto-detects the remote's object-format and just works.
+      - name: Checkout (SHA-256-safe)
+        run: |
+          git clone --depth 1 "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" .
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            git fetch --depth=1 origin "refs/pull/${{ github.event.number }}/merge"
+            git checkout FETCH_HEAD
+          fi
 
       - uses: actions/setup-node@v4
         with:
