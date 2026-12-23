@@ -23,6 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       npm_config_legacy_peer_deps: true
+      # .env is (correctly) gitignored; the runner needs the URL explicitly.
+      # db push resolves it relative to prisma/ (prisma/dev.db).
+      DATABASE_URL: file:./dev.db
     steps:
       # actions/checkout (v4 AND v5) cannot fetch from a SHA-256 repository:
       # it runs a plain `git init` (SHA-1) and its refname fetch dies with
