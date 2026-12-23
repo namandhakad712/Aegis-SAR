@@ -258,7 +258,11 @@ describe('buildScene (ne-corridor-benchmark)', () => {
 });
 
 describe('buildScene (all three registry scenarios)', () => {
-  it('generates valid stacks for every registered scenario', () => {
+  // buildScene constructs 3 scenarios x 4 cycles of full grids — CPU-bound by
+  // design (physics fidelity), 4+ s on a fast box, slower on CI runners.
+  // The assertions are unchanged; this is an honest timing budget, not a
+  // threshold relaxation.
+  it('generates valid stacks for every registered scenario', { timeout: 60_000 }, () => {
     expect(SCENARIOS).toHaveLength(3);
     for (const cfg of SCENARIOS) {
       const s = buildScene(cfg);
