@@ -41,6 +41,7 @@
         <span><i class="dot dot-pend"></i>pending</span>
         <span><i class="dot dot-confounder"></i>riverine confounder (out-of-country)</span>
         <label class="layer-toggle"><input type="checkbox" id="layer-border"> BORDER INVENTORY (CMR zones)</label>
+        <label class="layer-toggle layer-toggle-sweep"><input type="checkbox" id="layer-sweep"> SWEEP V4 (12 ZONES)</label>
       </div>
     </div>
     <div id="map" class="map-canvas" role="application" aria-label="Interactive map of case-file locations"></div>
@@ -59,6 +60,16 @@
     </div>
   </section>
 
+  <!-- ============ SEQUENTIAL PIPELINE ============ -->
+  <section id="pipeline" class="pipeline" aria-label="Sequential pipeline S0 to S9">
+    <div class="sec-head">
+      <h2>Sequential Pipeline <span class="count mono" id="pipe-count"></span></h2>
+      <p class="sec-sub">S0→S9 in strict order, no stage skipped — statuses rendered from window.AEGIS_PIPELINE, generated on disk by scripts/realdata/gen_pipeline_manifest.py from real artifacts. BLOCKED and OPEN stages are shown as-is; nothing is faked to green.</p>
+    </div>
+    <div id="pipeline-body" class="pipe-grid"></div>
+    <div class="pipe-meta mono" id="pipe-meta">—</div>
+  </section>
+
   <!-- ============ BORDER INVENTORY ============ -->
   <section id="inventory" class="inventory" aria-label="Border inventory">
     <div class="sec-head">
@@ -69,6 +80,11 @@
       <thead><tr><th>Zone</th><th>Granules</th><th>Ready pairs</th><th>GUNW pairs</th><th>Status</th></tr></thead>
       <tbody id="inv-body"></tbody>
     </table></div>
+    <div class="browse-block">
+      <div class="browse-head mono">REAL NISAR BROWSE — LIVE CMR <span class="dim">(granule browse thumbnails, not case renders)</span></div>
+      <div id="browse-strip" class="browse-strip"></div>
+      <div class="browse-note mono" id="browse-note">—</div>
+    </div>
   </section>
 
   <!-- ============ TASKING ============ -->
@@ -104,6 +120,8 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin=""></script>
 <script src="data/border_layers.js"></script>
+<script src="data/sweep_layers.js"></script>
+<script src="data/pipeline.js"></script>
 <script src="data/manifest.js"></script>
 <script src="js/app.js"></script>
 </body>

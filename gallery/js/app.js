@@ -7,6 +7,8 @@
 
   var M = window.AEGIS_MANIFEST;
   var B = window.AEGIS_BORDER;
+  var S = window.AEGIS_SWEEP;   // SWEEP V4 layer (12 zones, geofence badges)
+  var P = window.AEGIS_PIPELINE; // sequential pipeline S0-S9 manifest
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -61,6 +63,7 @@
   /* ---------------- MAP ---------------- */
   var map = null;
   var borderLayer = null;
+  var sweepLayer = null;
 
   function initMap() {
     if (!window.L) { $('map-note').textContent = 'MAP LIBRARY UNAVAILABLE — case files below remain fully viewable.'; return; }
@@ -125,6 +128,31 @@
     });
     if (cb && cb.checked) borderLayer.addTo(map);
 
+    // SWEEP V4 layer (12 tasking-bbox zones, real counts + geofence badges)
+    var sweepZones = (S && S.zones) || [];
+    if (sweepZones.length) {
+      sweepLayer = L.layerGroup();
+      var st = S.style || { color: '#94A3B8', dashArray: '4 3', weight: 1.2, fillOpacity: 0.04 };
+      sweepZones.forEach(function (z) {
+        if (!z.bbox || z.bbox.length !== 4) return;
+        var bb = [[z.bbox[1], z.bbox[0]], [z.bbox[3], z.bbox[2]]];
+        var rect = L.rectangle(bb, {
+          color: z.color || st.color, weight: st.weight, dashArray: st.dashArray,
+          fillOpacity: st.fillOpacity, fillColor: z.color || st.color
+        }).bindPopup(sweepPopup(z));
+        rect.bindTooltip('SWEEP V4 · ' + z.name + ' · ' + fmt(z.gcovCount + z.gunwCount) +
+          ' GRANULES · ' + fmt(z.readyPairs) + ' READY PAIRS', {
+            direction: 'center', className: 'sweep-tag'
+          });
+        sweepLayer.addLayer(rect);
+      });
+      var scb = $('layer-sweep');
+      if (scb) scb.addEventListener('change', function () {
+        if (this.checked) sweepLayer.addTo(map); else map.removeLayer(sweepLayer);
+      });
+      if (scb && scb.checked) sweepLayer.addTo(map);
+    }
+
     $('map-note').textContent = seen
       ? 'DASHED SLATE = INDIA EXTENT · RECTANGLES = CASE AOI · CIRCLE SIZE = REAL FLAGGED AREA · CLICK A RECTANGLE TO OPEN ITS CASE FILE'
       : 'NO CASES YET — MAP SHOWS MONITORED EXTENTS.';
@@ -158,6 +186,29 @@
       '<div style="font-size:11px;margin-top:6px">GCOV: <b>' + fmt(z.collections && z.collections.GCOV ? z.collections.GCOV.kept : null) + '</b> · GUNW pairs: <b>' + fmt((z.gunwPairs || []).length) + '</b> · Ready revisit pairs: <b>' + fmt((z.readyPairs || []).length) + '</b></div>' +
       (rp ? '<div style="margin-top:6px;font-size:9px;color:#94A3B8;letter-spacing:.05em">READY PAIR COMBOS (frame/dir/seg):</div>' + rp : '') +
       '<div style="font-size:9px;color:#94A3B8;margin-top:8px;border-top:1px dashed #1E293B;padding-top:6px">PAIR FETCH+PROCESS AWAIT EARTHDATA AUTH (URS 401) — catalog evidence is REAL, downloads are queued. Full inventory in the BORDER INVENTORY section below.</div>' +
+      '</div>';
+  }
+
+  function sweepPopup(z) {
+    var gf = z.geofence || {};
+    var cross = gf.verdict === 'OUT_OF_COUNTRY';
+    var badgeColor = cross ? '#F59E0B' : '#10B981';
+    var badgeBorder = cross ? 'rgba(245,158,11,.5)' : 'rgba(16,185,129,.45)';
+    var notes = (gf.notes || []).map(function (n) {
+      return '<div style="font-size:10px;color:#FACC15;margin-top:5px">' + esc(n) + '</div>';
+    }).join('');
+    return '<div style="min-width:260px">' +
+      '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:.06em;color:' + (z.color || '#94A3B8') + '">SWEEP V4 TASKING ZONE</div>' +
+      '<div style="font-weight:600;font-size:13px;margin:2px 0">' + esc(z.name) + '</div>' +
+      '<div style="font-size:11px;color:#94A3B8">' + esc(z.desc) + '</div>' +
+      '<div style="font-size:10px;font-family:\'JetBrains Mono\',monospace;color:#94A3B8;margin-top:2px">zone id ' + esc(z.id) + ' · queried ' + esc(String(z.queriedUtc || '').replace('T', ' ').slice(0, 16)) + 'Z</div>' +
+      '<div style="font-size:11px;margin-top:6px">GCOV: <b>' + fmt(z.gcovCount) + '</b> · GUNW: <b>' + fmt(z.gunwCount) + '</b> · ready combos: <b>' + fmt(z.readyCombos) + '</b> · ready pairs: <b>' + fmt(z.readyPairs) + '</b></div>' +
+      '<div style="font-size:10px;font-family:\'JetBrains Mono\',monospace;color:#94A3B8;margin-top:2px">GUNW pair intervals: ' + fmt(z.gunwIntervals) + ' (real interferometric pair spans)</div>' +
+      (gf.badge ? '<div style="margin-top:8px"><span class="gf-badge' + (cross ? ' gf-cross' : ' gf-in') + '" style="color:' + badgeColor + ';border:1px solid ' + badgeBorder + '">GEOFENCE: ' + esc(gf.badge) + '</span>' +
+        (gf.distance_km_to_boundary != null ? '<span style="font-size:10px;color:#94A3B8;margin-left:8px">center ' + fmt(gf.distance_km_to_boundary, ' km') + ' to the border</span>' : '') + '</div>' +
+        '<div style="font-size:9px;color:#94A3B8;margin-top:4px">verdict source: ' + esc(gf.source || '—') + ' · informational zone verdict, not a case verdict</div>' : '') +
+      notes +
+      '<div style="font-size:9px;color:#94A3B8;margin-top:8px;border-top:1px dashed #1E293B;padding-top:6px">SOURCE: data/real/border_sweep_v4/ (LIVE CMR sweep v4) · NISAR granule footprints are never drawn — tasking bbox only.</div>' +
       '</div>';
   }
 
@@ -335,6 +386,70 @@
     $('honesty-list').innerHTML = hon.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('');
   }
 
+  /* ---------------- sequential pipeline (S0-S9) ---------------- */
+  var CHIP_CLS = { PASS: 'st-pass', BLOCKED: 'st-blocked', OPEN: 'st-open' };
+  var SUB_CLS = { pass: 'sub-pass', documented: 'sub-documented', fail: 'sub-fail' };
+
+  function stageNums(nums) {
+    return '<div class="stage-nums mono">' + (nums || []).map(function (n) {
+      return '<span class="n"><span class="k">' + esc(n[0]) + '</span><span class="v">' +
+        (n[1] == null ? '—' : esc(String(n[1]))) + '</span></span>';
+    }).join('') + '</div>';
+  }
+
+  function renderPipeline() {
+    var host = $('pipeline-body');
+    if (!host) return;
+    if (!P || !P.stages || !P.stages.length) {
+      host.innerHTML = '<div class="pipe-empty">PIPELINE MANIFEST NOT ATTACHED — run scripts/realdata/gen_pipeline_manifest.py. Nothing will be faked.</div>';
+      $('pipe-count').textContent = '—';
+      return;
+    }
+    $('pipe-count').textContent = P.stages.length + ' STAGES S0–S9';
+    host.innerHTML = P.stages.map(function (s) {
+      var sub = (s.gates || []).map(function (g) {
+        return '<span class="sub-chip ' + (SUB_CLS[g.kind] || '') + '" title="' +
+          esc(g.detail + ' · source: ' + g.source) + '">' + esc(g.label) + ' ' + esc(g.result) + '</span>';
+      }).join('');
+      return '<article class="stage" id="stage-' + esc(s.id) + '">' +
+        '<div class="stage-head"><span class="stage-id mono">' + esc(s.id) + '</span>' +
+          '<span class="stage-name">' + esc(s.name) + '</span>' +
+          '<span class="st-chip mono ' + (CHIP_CLS[s.status] || 'st-open') + '">' + esc(s.status) + '</span></div>' +
+        '<div class="stage-gate">GATE — ' + esc(s.gate) + '</div>' +
+        (sub ? '<div class="subchips">' + sub + '</div>' : '') +
+        stageNums(s.numbers) +
+        '<p class="stage-detail">' + esc(s.detail) + '</p>' +
+        '<div class="stage-src mono">' + (s.sources || []).map(esc).join(' · ') + '</div>' +
+        '</article>';
+    }).join('');
+    $('pipe-meta').textContent = 'GENERATED ' + String(P.generated_at || '—') +
+      ' · GIT ' + (P.tool_git_sha || '—') +
+      ' · generator ' + (P.generator || '—') +
+      ' · stage model ' + (P.stage_model || 'AGENTS.md §5');
+  }
+
+  /* ---------------- real NISAR browse strip ---------------- */
+  function renderBrowse() {
+    var host = $('browse-strip');
+    if (!host) return;
+    var b = (P && P.browse) || null;
+    var imgs = (b && b.images) || [];
+    if (!imgs.length) {
+      host.innerHTML = '<div class="browse-missing">NO BROWSE PROVENANCE ATTACHED — run scripts/realdata/gen_pipeline_manifest.py.</div>';
+      return;
+    }
+    host.innerHTML = imgs.map(function (im) {
+      return '<figure class="browse-card">' +
+        (im.asset ? '<img loading="lazy" alt="NISAR ' + esc(im.collection) + ' CMR browse thumbnail — ' + esc(im.granule_id) + '" src="' + esc(im.asset) + '">' :
+          '<div class="browse-missing">ASSET MISSING — provenance only (sha256 recorded)</div>') +
+        '<figcaption class="mono">' + esc(im.granule_id) + '</figcaption>' +
+        '<div class="browse-meta mono">' + esc(im.collection) + ' · ' + esc(im.zone) + ' · ' +
+          fmt(im.bytes, ' B') + ' · sha256 ' + esc(String(im.sha256 || '').slice(0, 12)) + '…</div>' +
+        '</figure>';
+    }).join('');
+    $('browse-note').textContent = 'Granule browse thumbnails are quick-look renders served by the CMR catalog for the exact granule named in each caption — NOT case before/after renders. Assets are sha256-verified copies of data/real/nisar_browse/ (' + imgs.length + ' of ' + fmt(b.downloaded) + ' downloaded this session).';
+  }
+
   /* ---------------- boot ---------------- */
   function boot() {
     if (!M) {
@@ -347,7 +462,9 @@
       ' · zero synthetic values';
     initMap();
     renderCases();
+    renderPipeline();
     renderInventory();
+    renderBrowse();
     renderMethod();
     // delegate OPEN CASE FILE buttons (inside map popups)
     document.addEventListener('click', function (ev) {
