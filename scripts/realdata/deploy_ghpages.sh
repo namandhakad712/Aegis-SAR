@@ -18,7 +18,7 @@ if git diff --cached --quiet; then
   echo "gh-pages: no changes to deploy"
 else
   git commit -q -m "OPS console v5 + flagship round: rann border-corridor case (509 findings, Gate-6 verified) + honest thar/ladakh confounders; real render stack, dossiers, swipe, 3D relief, LIVE"
-  git push origin gh-pages
+  git push origin HEAD:gh-pages
   echo "gh-pages pushed: $(git rev-parse --short HEAD)"
 fi
 cd "$REPO"
