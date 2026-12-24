@@ -1,8 +1,8 @@
 // AEGIS Sequential Pipeline manifest — generated from REAL on-disk artifacts.
 // BLOCKED/OPEN stages are emitted as BLOCKED/OPEN. Zero synthetic values.
 window.AEGIS_PIPELINE = {
- "generated_at": "2026-12-23T18:05:31Z",
- "tool_git_sha": "8c6bab9",
+ "generated_at": "2026-12-24T12:45:31Z",
+ "tool_git_sha": "c28cbe0",
  "generator": "scripts/realdata/gen_pipeline_manifest.py",
  "stage_model": "AGENTS.md \u00a75 sequential pipeline S0\u2192S9",
  "stages": [
@@ -69,7 +69,7 @@ window.AEGIS_PIPELINE = {
    "numbers": [
     [
      "HEAD",
-     "8c6bab9"
+     "c28cbe0"
     ],
     [
      "CI",
@@ -79,7 +79,7 @@ window.AEGIS_PIPELINE = {
    "detail": "CI green on the last commits as verified this session. Working tree carries the current dashboard build; Boss integrates + commits after review.",
    "sources": [
     "session_record (CI status)",
-    "git rev-parse --short HEAD -> 8c6bab9"
+    "git rev-parse --short HEAD -> c28cbe0"
    ],
    "gates": null
   },
@@ -277,7 +277,7 @@ window.AEGIS_PIPELINE = {
     ],
     [
      "GALLERY_SHA",
-     "8c6bab9"
+     "c28cbe0"
     ],
     [
      "LIVE_URL",
@@ -299,11 +299,11 @@ window.AEGIS_PIPELINE = {
    "numbers": [
     [
      "LEARNINGS_LATEST",
-     52
+     57
     ],
     [
      "LEARNINGS_ENTRIES",
-     52
+     57
     ],
     [
      "NUMBERING_GAPS",
@@ -314,7 +314,7 @@ window.AEGIS_PIPELINE = {
      "updated (session record)"
     ]
    ],
-   "detail": "LEARNINGS.md #52 is the latest entry (52 entries, no numbering gaps); #50\u2013#52 cover sweep v4, credential-gate precision, and the pytest resolution. MEMORY.md state and the crash-recovery bundle refresh are Boss duties completed this session (session record).",
+   "detail": "LEARNINGS.md #57 is the latest entry (57 entries, no numbering gaps); #50\u2013#52 cover sweep v4, credential-gate precision, and the pytest resolution. MEMORY.md state and the crash-recovery bundle refresh are Boss duties completed this session (session record).",
    "sources": [
     "LEARNINGS.md",
     "MEMORY.md",
