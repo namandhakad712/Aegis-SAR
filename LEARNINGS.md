@@ -6,7 +6,7 @@
 
 ---
 
-## Session 2026-12-24 — OPS console v5 + full-frame era staged pipeline (in flight)
+## Session 2026-12-24 — OPS console v5 + full-frame era staged pipeline
 
 52. **The catalog moved to a full-frame era: every current GCOV product is a
     10 m-spacing full frame (34,344 × 34,920 px ≈ 4.4–7 GiB).** The old
