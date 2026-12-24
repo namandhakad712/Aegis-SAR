@@ -6,6 +6,61 @@
 
 ---
 
+## Session 2026-12-24 — OPS console v5 + full-frame era staged pipeline (in flight)
+
+52. **The catalog moved to a full-frame era: every current GCOV product is a
+    10 m-spacing full frame (34,344 × 34,920 px ≈ 4.4–7 GiB).** The old
+    1.08 GiB `N_P_J` partial-take class is gone from new acquisitions (366
+    legacy P granules remain at cycles 033–037; even those re-measured at
+    4.37 GiB when reprocessed). Verified by HEAD content-length probes, not
+    by name flags. Two full frames cannot co-exist on the 7.8 GB sandbox
+    disk, so the pipeline is now STAGED: `stage_epoch.py` downloads one
+    epoch, streams it in 2,500-row chunks into a compact block-grid npz
+    (~61 MB), deletes the H5; `pair_from_staged.py` runs the exact
+    process_pair physics on staged grids. 10 m products are re-blocked ×2
+    deterministically to the 200 m analysis scale the physics constants and
+    classifier thresholds were derived on (block scale is now a recorded
+    stats field, never assumed).
+53. **Parallel-range fetching: 16 curl `-r` streams against the Bearer flow
+    give ~2× aggregate (sandbox egress caps ≈ 6.5 MiB/s; single stream
+    3.4 MB/s).** `fetch_granule_fast.py` preallocates the target (sparse
+    truncate), fetches byte ranges concurrently, assembles in place, and
+    enforces the SAME verification contract (size==content-length + HDF5
+    magic + delete on any failure). The `-L` redirect trap struck AGAIN
+    (LEARNINGS #3): without `-L`, every range curl wrote the 0-byte 303 body
+    and exited 0 — parts all "empty but successful". Rule: EVERY curl against
+    nisar.asf.earthdatacloud gets `-L`, no exceptions, tests included.
+54. **json.dump dies on numpy uint32** (H5 identification.trackNumber) —
+    the staged npz survived the crash (savez precedes the sidecar), the
+    partial sidecar was rebuilt from plan+granule-name facts, and ALL meta
+    fields are now explicitly cast. Also: a partial sidecar after a crash is
+    a signal to verify the npz separately, never to re-download blindly.
+55. **Two background drivers racing on the same H5 path corrupt files** —
+    the slow single-stream curl (11:08 driver) and the fast preallocating
+    fetcher (11:12 driver) both wrote `thar_jaisalmer_t0.h5`; usage
+    collapsed to a 4 KB sparse shell and both died silently. Fix: a
+    single-instance `mkdir` lock in the driver + `trap` release, plus
+    HDF5-magic verification before trusting ANY pre-existing H5 (a
+    preallocated file has the right size and garbage content).
+56. **fsspec+h5py remote range-reads are NOT viable here**: h5py lacks the
+    ros3 driver; h5py-over-fsspec-HTTPFile spent 30+ minutes walking the
+    6.6 GB file's object headers with zero output before being killed. The
+    local full download + staged extraction wins at sandbox bandwidth.
+57. **OPS console v5 shipped by the swarm** (gallery/ops/): border-sector
+    selector with live-CMR counts and geofence tags, case/finding dossiers,
+    HH/HV/composite/ΔZ render tabs, draggable BEFORE/AFTER swipe (pointer +
+    touch + range-input fallback), lazy Three.js radar-relief (HH-relief +
+    ΔZ-relief heightmaps), LIVE auto-cycling, honest empty/awaiting states.
+    Empty-state QA: zero console errors, 12 sectors render from
+    window.AEGIS_SWEEP, LIVE disabled while 0 cases. The deterministic
+    classifier (scripts/realdata/classify.py, thresholds derived from
+    seg-009 real percentiles, honesty caps, INSUFFICIENT_EVIDENCE default)
+    classified 454/454 seg-009 candidates; 0 HIGH confidence is the honest
+    outcome without per-candidate geoAudit/epochPresence — which the staged
+    pipeline now emits.
+
+---
+
 ## Session 2026-12-23 (cont.) — Gallery v3 (map-driven dossiers) + live border inventory
 
 43. **Evidence Archive v3 shipped: the map is now the index.** Clicking a case

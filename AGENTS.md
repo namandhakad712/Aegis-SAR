@@ -75,6 +75,12 @@ If the local clone is healthy, skip the clone. If `.env` is missing after a
 recycle: **STOP. Ask the human operator to re-issue credentials. NEVER
 fabricate them, never substitute synthetic data.**
 
+**Staged-epoch npz grids are RECOVERABLE WORK** (`data/real/staged/*.npz` +
+`*_meta.json`, committed): they are compact deterministic transformations of
+the real 4.4–7 GiB full-frame H5s, so a recycle never forces a re-download —
+the pair engine reruns directly from staged grids. The `.env` secrets are the
+only unrecoverable inputs.
+
 ### 3.2 Credential gates (all three, empirically, every session)
 
 ```bash
@@ -251,7 +257,43 @@ the exact failing invariant + what you need from the human operator, then stop.
 Never silently degrade thresholds, never weaken a test, never fake a result to
 exit a loop. An honest failure is a deliverable; a fake success is a disaster.
 
-## 12. CONTRACT HISTORY
+## 12. FULL-FRAME ERA ADDENDUM (2026-12-24 — S4b staged processing, v5 pipeline)
+
+The disseminator reprocessed the catalog into **10 m-spacing full frames
+(34,344 × 34,920 px ≈ 4.4–7 GiB)** — the 1.08 GiB partial-take class is gone
+from new acquisitions (verify with HEAD content-length probes, never by name
+flags). Two full frames cannot share the sandbox disk, so S5 splits:
+
+```
+S4b STAGE (per epoch, one at a time):
+  pick_pairs.py            # live CMR umm_json per zone → size-gated plan (≤1.6 GiB only in legacy zones)
+  fetch_granule_fast.py    # 16-way parallel ranges, -L MANDATORY, size+magic verified, delete on failure
+  stage_epoch.py           # stream 2,500-row chunks → 200 m-block npz (~61 MB) → delete H5
+S4c PAIR+RENDER (staged):
+  pair_from_staged.py      # absolute-meter window on corridor overlap → process_pair physics on staged grids
+                           # → Gate-6 cKDTree geofence → classify.py → full render stack → stats JSON
+  build_ops_manifest.py    # gallery/ops/data/renders.js + assets copy (OPS console data layer)
+```
+
+Binding rules for this era (violations = output rejected):
+- **Block scale is a recorded field, never an assumption** — 10 m products are
+  re-blocked ×2 deterministically to the 200 m analysis regime the physics
+  constants and classifier thresholds were derived on.
+- **Staged arrays start at each epoch's ACQUIRED corner** — cross-epoch mapping
+  goes through absolute grid meters (`slice_epoch`), never raw indices; the
+  sub-block residual is recorded in the stats JSON.
+- **Window selection is geospatial**: the intersection of acquired extents,
+  clipped to the 300×360-block window maximizing overlap with the REAL
+  national boundary (cKDTree, region-cropped). Zero-corridor strips are
+  window-centered and labeled OUT-OF-COUNTRY by Gate-6 (thar 113/A/017 frame
+  sits fully Pakistan-side — caught pre-publication, published as CONFOUNDER).
+- **One background driver at a time** (mkdir lock): two fetchers racing on the
+  same H5 path corrupt files silently.
+- **The OPS console (`gallery/ops/`) consumes `window.AEGIS_RENDERS` only** —
+  regenerated from real artifacts by `build_ops_manifest.py`; hand-editing it
+  is fabrication.
+
+## 13. CONTRACT HISTORY
 
 - v3 (2026-12-23): first standing-orders rewrite (#39).
 - v4 (2026-12-24): orchestrator-boss upgrade — swarm role cards (9 roles),

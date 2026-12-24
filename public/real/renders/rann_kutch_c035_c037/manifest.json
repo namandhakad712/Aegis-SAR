@@ -1,0 +1,151 @@
+{
+ "caseId": "rann_kutch_c035_c037",
+ "zone": "rann_kutch",
+ "region": "rann_kutch border corridor \u2014 Gate-6 verified: 376/509 clusters in-country, median 9.8 km from the national boundary",
+ "t0": {
+  "granuleId": "NISAR_L2_PR_GCOV_035_113_A_014_4005_DHDH_A_20261113T003627_20261113T003702_P05036_N_F_J_001",
+  "utc": "2026-11-13T00:36:27.000000000"
+ },
+ "t1": {
+  "granuleId": "NISAR_L2_PR_GCOV_037_113_A_014_4005_DHDH_A_20261207T003629_20261207T003703_P05036_N_F_J_001",
+  "utc": "2026-12-07T00:36:29.000000000"
+ },
+ "crid": "P05036",
+ "revisitDays": 24.0,
+ "flaggedCount": 509,
+ "blockScaleM": 200.0,
+ "pipeline": "staged_fullframe_v1 (single-epoch staging; pair math on 200 m block grids)",
+ "integrityGate": "block grids are deterministic transformations of verified H5 pixels; pair math = process_pair sequence on staged grids",
+ "artifacts": {
+  "hh_t0.png": {
+   "desc": "HH gamma0 dB, T0, 200 m blocks, 2-98% contrast",
+   "sha256": "835ce3f92003c3a42b1fece7fc1f1f689cf7d369fe3a8f174e58d29729c9ca93",
+   "bytes": 103653
+  },
+  "hh_t1.png": {
+   "desc": "HH gamma0 dB, T1, 200 m blocks",
+   "sha256": "7ba1bfcfc6bbddadb8d46cc792286d62e9d4c6761ac72e54ee98ead610734b73",
+   "bytes": 102865
+  },
+  "hv_t0.png": {
+   "desc": "HV gamma0 dB, T0, 200 m blocks",
+   "sha256": "7ddccfcaf93b2327eb6fbde73349250932b1e07283040d61145e0fff337e9d7e",
+   "bytes": 102966
+  },
+  "hv_t1.png": {
+   "desc": "HV gamma0 dB, T1, 200 m blocks",
+   "sha256": "cba6d8e7db4f91abcda80dd6ad2d0ffa14bc56ea725eaf30aff80ca5dc633c30",
+   "bytes": 103373
+  },
+  "composite_t0.png": {
+   "desc": "R=HH G=HV B=CPR dB, T0, 200 m blocks",
+   "sha256": "2045097690d15d78d1784f9de884581ca19aee77481aacee4617bea39526de7e",
+   "bytes": 308889
+  },
+  "composite_t1.png": {
+   "desc": "R=HH G=HV B=CPR dB, T1, 200 m blocks",
+   "sha256": "42548effdd0c83a955a281a71e50391c3d7d97ed512ba7ad16c85987a4126d62",
+   "bytes": 308770
+  },
+  "dz_map.png": {
+   "desc": "\u0394Zstruct findings map, lime candidate markers, 200 m blocks",
+   "sha256": "4ec5320d3036ac8c7ed305d807cab817d9a91d91e8d2d0be6e2a1ce53debb69d",
+   "bytes": 1597173
+  },
+  "crop_058_t0.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "26f0be7b2512ba1f1e930999923206e9d90fba6b14277750a6b8c037fc2ef7b8",
+   "bytes": 3960
+  },
+  "crop_058_t1.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "4c1524dec292625b39a2625df2a2531729ad58d5b588a95f3b36ccf499911a2b",
+   "bytes": 3948
+  },
+  "crop_126_t0.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "f5829d905bd9e56b7f38ce83afc88d64348a47e0c503fac9808d8d9cebf17272",
+   "bytes": 3972
+  },
+  "crop_126_t1.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "27a43aab50a12f4398eb4a2730b5d0ec144626ecbee03b9b67dd5ca39eb764fa",
+   "bytes": 3969
+  },
+  "crop_405_t0.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "4c3e4cd6d0f180abf7b67e119c6b7d8de3e3661f9ba61cdfc04183f25c6ed8fe",
+   "bytes": 3966
+  },
+  "crop_405_t1.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "676b07a94b333218208bbaf87ff71dd918f12aedf26cb9ba6c0c778755c5182d",
+   "bytes": 3967
+  },
+  "crop_490_t0.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "380114c51729ec078c1c6420e9d98d33c98317b878480036351f4751038fd738",
+   "bytes": 3971
+  },
+  "crop_490_t1.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "f64aeee697681b4d2aa3f12407b053ffac9e71a9966a7cc52515ec57554c83d9",
+   "bytes": 3956
+  },
+  "crop_577_t0.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "ef49887ac33ffc1f2f833525db188c4a39346cc6ad5aa699c3bb635d22a10ea6",
+   "bytes": 3965
+  },
+  "crop_577_t1.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "c630799ea2254f3432dcbf780aa1c06668f96c85d8ab1d66d711bf576f8026ac",
+   "bytes": 3964
+  },
+  "crop_604_t0.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "fac331d8406ccec6cea2dc17d9810e3a314132cc6cb9dd933a80a894d59a3f8e",
+   "bytes": 3969
+  },
+  "crop_604_t1.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "29f735cbee4f5233220755bece6fd2a41ea55023c187bfdee67a8fa3511f90c2",
+   "bytes": 3971
+  },
+  "crop_612_t0.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "f4a72c88e9343cc15f29935967f39295827589937941a0032b91e6e52cb9517b",
+   "bytes": 3975
+  },
+  "crop_612_t1.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "5c879a0fd54b40ee2eab447ccf2a09ec5211c6fb2d843ff804f207e19896e3ff",
+   "bytes": 3971
+  },
+  "crop_645_t0.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "0f330011c6ca856914fc08993712d92de867cbd58a16f7187e45c7aea8ebd6e3",
+   "bytes": 3921
+  },
+  "crop_645_t1.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "624a024f6e3efedbfeeb0f0c089624a610055f247274a8d4e70025573ee3fa3e",
+   "bytes": 3914
+  },
+  "relief_hh_heightmap.png": {
+   "desc": "3D height field = normalized HH amplitude T1 (radar relief, NOT a DEM)",
+   "sha256": "9356ccfaf3b9a82fcfa9d7ddc2adab8539873dac93b9d51b78f15c7c9fa7531b",
+   "bytes": 55957
+  },
+  "relief_dz_heightmap.png": {
+   "desc": "3D height field = positive \u0394Zstruct (change relief)",
+   "sha256": "859371e68d91ec9bb50159c769fdc23cf6cf4d0329d840a112d732f5549f1942",
+   "bytes": 55109
+  },
+  "relief_texture.png": {
+   "desc": "3D texture = HH/HV/CPR composite T1",
+   "sha256": "38d7dfd63b739dcb1e4e74568a0b7dcdce4beb3a2b2dd85e93098078c4795ec8",
+   "bytes": 663718
+  }
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "source": "ASF BROWSE (public) \u2014 real NISAR strip quicklooks",
+ "downloaded_utc": "2026-12-24T10:18:18.578102Z",
+ "zones": {
+  "ladakh_leh": [
+   {
+    "cycle": 34,
+    "date": "2026-10-28",
+    "granuleId": "NISAR_L2_PR_GCOV_034_055_A_020_4005_DHDH_A_20261028T000631_20261028T000705_P05036_N_F_J_001",
+    "browse_url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_020_4005_DHDH_A_20261028T000631_20261028T000705_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_020_4005_DHDH_A_20261028T000631_20261028T000705_P05036_N_F_J_001_LATLON.png",
+    "file": "ladakh_leh_c34.png",
+    "bytes": 4598754,
+    "width": 1964,
+    "height": 1925,
+    "sha256": "cb0e6ff95b4ae8bf88e0c7be29d1e72fe6893b865a4167fa6dd3eaa77c6026e1",
+    "site_copy": "public/real/browse/ladakh_leh_c34.jpg"
+   },
+   {
+    "cycle": 36,
+    "date": "2026-11-21",
+    "granuleId": "NISAR_L2_PR_GCOV_036_055_A_020_4005_DHDH_A_20261121T000632_20261121T000706_P05036_N_F_J_001",
+    "browse_url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_055_A_020_4005_DHDH_A_20261121T000632_20261121T000706_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_055_A_020_4005_DHDH_A_20261121T000632_20261121T000706_P05036_N_F_J_001_LATLON.png",
+    "file": "ladakh_leh_c36.png",
+    "bytes": 4590738,
+    "width": 1964,
+    "height": 1925,
+    "sha256": "4cf6479089b71a3a1004d1ed1bb0a37a213e2e1a2c1498d1ff427a0116a1112e",
+    "site_copy": "public/real/browse/ladakh_leh_c36.jpg"
+   },
+   {
+    "cycle": 38,
+    "date": "2026-12-15",
+    "granuleId": "NISAR_L2_PR_GCOV_038_055_A_020_4005_DHDH_A_20261215T000633_20261215T000707_P05036_N_F_J_001",
+    "browse_url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_038_055_A_020_4005_DHDH_A_20261215T000633_20261215T000707_P05036_N_F_J_001/NISAR_L2_PR_GCOV_038_055_A_020_4005_DHDH_A_20261215T000633_20261215T000707_P05036_N_F_J_001_LATLON.png",
+    "file": "ladakh_leh_c38.png",
+    "bytes": 4582843,
+    "width": 1964,
+    "height": 1925,
+    "sha256": "d316b249ff0c592b80d69c032c98f03a6e3551f2467a9d975ca2df74b89fab1a",
+    "site_copy": "public/real/browse/ladakh_leh_c38.jpg"
+   }
+  ],
+  "thar_jaisalmer": [
+   {
+    "cycle": 35,
+    "date": "2026-11-13",
+    "granuleId": "NISAR_L2_PR_GCOV_035_113_A_017_4005_DHDH_A_20261113T003808_20261113T003843_P05036_N_F_J_001",
+    "browse_url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_113_A_017_4005_DHDH_A_20261113T003808_20261113T003843_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_113_A_017_4005_DHDH_A_20261113T003808_20261113T003843_P05036_N_F_J_001_LATLON.png",
+    "file": "thar_jaisalmer_c35.png",
+    "bytes": 4426220,
+    "width": 1940,
+    "height": 1901,
+    "sha256": "a69d0bd4bd9fe0c583274622671351641fd5c39756340c5b3101402ff53acdae",
+    "site_copy": "public/real/browse/thar_jaisalmer_c35.jpg"
+   },
+   {
+    "cycle": 37,
+    "date": "2026-12-07",
+    "granuleId": "NISAR_L2_PR_GCOV_037_113_A_017_4005_DHDH_A_20261207T003809_20261207T003844_P05036_N_F_J_001",
+    "browse_url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_037_113_A_017_4005_DHDH_A_20261207T003809_20261207T003844_P05036_N_F_J_001/NISAR_L2_PR_GCOV_037_113_A_017_4005_DHDH_A_20261207T003809_20261207T003844_P05036_N_F_J_001_LATLON.png",
+    "file": "thar_jaisalmer_c37.png",
+    "bytes": 4439069,
+    "width": 1940,
+    "height": 1901,
+    "sha256": "f33cadb8e6f2501a0451c031d093ef03cc3b5d5c9d3d7831513c67d2d474899d",
+    "site_copy": "public/real/browse/thar_jaisalmer_c37.jpg"
+   },
+   {
+    "cycle": 38,
+    "date": "2026-12-19",
+    "granuleId": "NISAR_L2_PR_GCOV_038_113_A_017_4005_DHDH_A_20261219T003810_20261219T003845_P05036_N_F_J_001",
+    "browse_url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_038_113_A_017_4005_DHDH_A_20261219T003810_20261219T003845_P05036_N_F_J_001/NISAR_L2_PR_GCOV_038_113_A_017_4005_DHDH_A_20261219T003810_20261219T003845_P05036_N_F_J_001_LATLON.png",
+    "file": "thar_jaisalmer_c38.png",
+    "bytes": 4444761,
+    "width": 1940,
+    "height": 1901,
+    "sha256": "ba294de8da43d875d67333d9813e7ae698874edc38747030cb8500d3c4cf52af",
+    "site_copy": "public/real/browse/thar_jaisalmer_c38.jpg"
+   }
+  ],
+  "rann_kutch": [
+   {
+    "cycle": 35,
+    "date": "2026-11-13",
+    "granuleId": "NISAR_L2_PR_GCOV_035_113_A_014_4005_DHDH_A_20261113T003627_20261113T003702_P05036_N_F_J_001",
+    "browse_url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_113_A_014_4005_DHDH_A_20261113T003627_20261113T003702_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_113_A_014_4005_DHDH_A_20261113T003627_20261113T003702_P05036_N_F_J_001_LATLON.png",
+    "file": "rann_kutch_c35.png",
+    "bytes": 4263286,
+    "width": 1936,
+    "height": 1911,
+    "sha256": "2ac589be30de22e4af3eff0d7b915601c0344518a481d255eb3ffefa56635ac1",
+    "site_copy": "public/real/browse/rann_kutch_c35.jpg"
+   },
+   {
+    "cycle": 37,
+    "date": "2026-12-07",
+    "granuleId": "NISAR_L2_PR_GCOV_037_113_A_014_4005_DHDH_A_20261207T003629_20261207T003703_P05036_N_F_J_001",
+    "browse_url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_037_113_A_014_4005_DHDH_A_20261207T003629_20261207T003703_P05036_N_F_J_001/NISAR_L2_PR_GCOV_037_113_A_014_4005_DHDH_A_20261207T003629_20261207T003703_P05036_N_F_J_001_LATLON.png",
+    "file": "rann_kutch_c37.png",
+    "bytes": 4103310,
+    "width": 1936,
+    "height": 1911,
+    "sha256": "5c3184fe7f83ddee1c66b212f975cea0145e6cf4ce872ee4f8108839126740f5",
+    "site_copy": "public/real/browse/rann_kutch_c37.jpg"
+   },
+   {
+    "cycle": 38,
+    "date": "2026-12-19",
+    "granuleId": "NISAR_L2_PR_GCOV_038_113_A_014_4005_DHDH_A_20261219T003629_20261219T003704_P05036_N_F_J_001",
+    "browse_url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_038_113_A_014_4005_DHDH_A_20261219T003629_20261219T003704_P05036_N_F_J_001/NISAR_L2_PR_GCOV_038_113_A_014_4005_DHDH_A_20261219T003629_20261219T003704_P05036_N_F_J_001_LATLON.png",
+    "file": "rann_kutch_c38.png",
+    "bytes": 4240180,
+    "width": 1936,
+    "height": 1911,
+    "sha256": "78e96c2048c5496ccd90c305b6876303ff3c20dcc44cd5ffb8b2e0eeabffba2a",
+    "site_copy": "public/real/browse/rann_kutch_c38.jpg"
+   }
+  ]
+ }
+}

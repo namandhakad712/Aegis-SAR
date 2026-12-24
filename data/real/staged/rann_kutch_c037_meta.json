@@ -1,0 +1,22 @@
+{
+ "granuleId": "NISAR_L2_PR_GCOV_037_113_A_014_4005_DHDH_A_20261207T003629_20261207T003703_P05036_N_F_J_001",
+ "crid": "P05036",
+ "orbitPassDirection": "Ascending",
+ "trackNumber": 113,
+ "zeroDopplerStartTime": "2026-12-07T00:36:29.000000000",
+ "grid": {
+  "rows": 34200,
+  "cols": 34848,
+  "px": 10.0,
+  "epsg": 32642
+ },
+ "acquired": {
+  "r_first": 2336,
+  "r_last": 32305,
+  "c_first": 2480,
+  "c_last": 33713
+ },
+ "meanLooksStrip": 4.698,
+ "bytes": 6467616768,
+ "npz": "/home/z/my-project/aegis-push/data/real/staged/rann_kutch_c037.npz"
+}

@@ -1,0 +1,84 @@
+{
+ "zone": "ladakh_leh",
+ "bbox": "75.8,32.6,80.3,35.4",
+ "combo": "055/A/020",
+ "pol": "DHDH",
+ "pass_dir": "A",
+ "crid": "P05036",
+ "candidates": [
+  {
+   "key": "055/A/020",
+   "cycles": [
+    34,
+    36,
+    38
+   ],
+   "dates": {
+    "34": "2026-10-28",
+    "36": "2026-11-21",
+    "38": "2026-12-15"
+   },
+   "ncycles": 3
+  }
+ ],
+ "pair": {
+  "t0_cycle": 36,
+  "t1_cycle": 38,
+  "t0_date": "2026-11-21",
+  "t1_date": "2026-12-15",
+  "revisit_days": 24
+ },
+ "epochs": [
+  {
+   "granuleId": "NISAR_L2_PR_GCOV_034_055_A_020_4005_DHDH_A_20261028T000631_20261028T000705_P05036_N_F_J_001",
+   "cycle": 34,
+   "track": "055",
+   "pass": "A",
+   "segment": "020",
+   "take": "4005",
+   "pol": "DHDH",
+   "dir2": "A",
+   "crid": "P05036",
+   "start": "20261028T000631",
+   "end": "20261028T000705",
+   "dur_s": 34,
+   "date": "2026-10-28",
+   "data_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_020_4005_DHDH_A_20261028T000631_20261028T000705_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_020_4005_DHDH_A_20261028T000631_20261028T000705_P05036_N_F_J_001.h5",
+   "browse_url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_020_4005_DHDH_A_20261028T000631_20261028T000705_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_020_4005_DHDH_A_20261028T000631_20261028T000705_P05036_N_F_J_001_LATLON.png"
+  },
+  {
+   "granuleId": "NISAR_L2_PR_GCOV_036_055_A_020_4005_DHDH_A_20261121T000632_20261121T000706_P05036_N_F_J_001",
+   "cycle": 36,
+   "track": "055",
+   "pass": "A",
+   "segment": "020",
+   "take": "4005",
+   "pol": "DHDH",
+   "dir2": "A",
+   "crid": "P05036",
+   "start": "20261121T000632",
+   "end": "20261121T000706",
+   "dur_s": 34,
+   "date": "2026-11-21",
+   "data_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_055_A_020_4005_DHDH_A_20261121T000632_20261121T000706_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_055_A_020_4005_DHDH_A_20261121T000632_20261121T000706_P05036_N_F_J_001.h5",
+   "browse_url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_055_A_020_4005_DHDH_A_20261121T000632_20261121T000706_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_055_A_020_4005_DHDH_A_20261121T000632_20261121T000706_P05036_N_F_J_001_LATLON.png"
+  },
+  {
+   "granuleId": "NISAR_L2_PR_GCOV_038_055_A_020_4005_DHDH_A_20261215T000633_20261215T000707_P05036_N_F_J_001",
+   "cycle": 38,
+   "track": "055",
+   "pass": "A",
+   "segment": "020",
+   "take": "4005",
+   "pol": "DHDH",
+   "dir2": "A",
+   "crid": "P05036",
+   "start": "20261215T000633",
+   "end": "20261215T000707",
+   "dur_s": 34,
+   "date": "2026-12-15",
+   "data_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_038_055_A_020_4005_DHDH_A_20261215T000633_20261215T000707_P05036_N_F_J_001/NISAR_L2_PR_GCOV_038_055_A_020_4005_DHDH_A_20261215T000633_20261215T000707_P05036_N_F_J_001.h5",
+   "browse_url": "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_038_055_A_020_4005_DHDH_A_20261215T000633_20261215T000707_P05036_N_F_J_001/NISAR_L2_PR_GCOV_038_055_A_020_4005_DHDH_A_20261215T000633_20261215T000707_P05036_N_F_J_001_LATLON.png"
+  }
+ ]
+}

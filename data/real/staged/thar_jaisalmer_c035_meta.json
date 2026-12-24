@@ -1,0 +1,23 @@
+{
+ "granuleId": "NISAR_L2_PR_GCOV_035_113_A_017_4005_DHDH_A_20261113T003808_20261113T003843_P05036_N_F_J_001",
+ "crid": "P05036",
+ "orbitPassDirection": "A",
+ "trackNumber": 113,
+ "zeroDopplerStartTime": "2026-11-13T00:38:08.000000",
+ "grid": {
+  "rows": 34344,
+  "cols": 34920,
+  "px": 10.0,
+  "epsg": 32642
+ },
+ "acquired": {
+  "r_first": 2032,
+  "r_last": 32769,
+  "c_first": 2416,
+  "c_last": 34145
+ },
+ "meanLooksStrip": null,
+ "bytes": null,
+ "npz": "/home/z/my-project/aegis-push/data/real/staged/thar_jaisalmer_c035.npz",
+ "recovered": "sidecar rebuilt from plan+granule name after uint32 json crash; npz verified separately"
+}
