@@ -4,6 +4,17 @@
 > every session resume. Last updated: 2026-12-24 (orchestrator v4, pytest
 > 93/93, 12-zone sweep v4 live).
 
+## 0. Current state (v6, 2026-12-25)
+
+- Plane 2 rebuilt on native 10 m Sentinel-1 RTC over 11 AOI watchlist boxes;
+  NISAR branch honestly blocked (no Earthdata creds) and documented.
+- Product = 5 courtroom-verified findings, 14 recorded skeptic rejections,
+  0 false alarms on 2 negative controls. Numbers: docs/V6_MISSION.md.
+- Plane 3 = `console/` (Vite + React 19 + MapLibre globe + Three.js clip-space
+  beacons + Evidence Gallery + Telemetry treemap). vitest 13/13, Playwright
+  truth suite 7/7, production QA 12/12 views, 0 console errors.
+- Deploy = `console/dist` → gh-pages (CDN vendors, ~62 KB relay-safe app).
+
 ## 1. Mission
 
 Production-grade, deployable, collaborative fullstack platform port of the

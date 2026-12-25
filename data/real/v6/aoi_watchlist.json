@@ -1,0 +1,248 @@
+{
+ "schema": "aegis.v6.watchlist/1.0",
+ "note": "Reconstructed 1:1 from v6cache/staged/*_meta.json after the sandbox recycle; each entry is the exact dict the stager used (thar box re-labeled per its reclassification record). nc_thar_dunes is superseded by nc_thar_dunes2 + thar_agri_expansion.",
+ "aois": [
+  {
+   "id": "chardham_gangotri",
+   "center": [
+    78.9399,
+    30.9944
+   ],
+   "halfWidthKm": 4,
+   "kind": "highway-widening",
+   "name": "Char Dham all-weather road widening, Uttarkashi-Gangotri NH-34 (Uttarkashi district, Uttarakhand)",
+   "activity": "889 km Char Dham program ~75% complete with the remainder targeted for end-2026; active slope cutting, retaining works and widening on the Uttarkashi-Gangotri stretch.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim 'Gangotri' town node, Bhatwari, Uttarkashi",
+    "status": [
+     "Wikipedia Char Dham Highway",
+     "project 75% complete reporting"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Gangotri",
+     "https://en.wikipedia.org/wiki/Char_Dham_Highway"
+    ]
+   },
+   "confidence": "HIGH"
+  },
+  {
+   "id": "dak_punjab",
+   "center": [
+    76.0413,
+    30.2624
+   ],
+   "halfWidthKm": 5,
+   "kind": "expressway-works",
+   "name": "Delhi-Amritsar-Katra Expressway finishing works, Bhawanigarh section (Sangrur, Punjab)",
+   "activity": "Punjab packages ~90% complete with finishing works, interchange construction and re-tendered sections active through 2025-2026 (overall completion pushed to 2026-2028). Low-relief plains, snow-free in Nov-Dec \u2014 winter-safe physics window.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim 'Bhawanigarh' town node (expressway passes Bhawanigarh)",
+    "status": [
+     "Wikipedia DAK Expressway: Punjab section ~90% complete, packages re-tendered, deadline 2026-2028"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Bhawanigarh",
+     "https://en.wikipedia.org/wiki/Delhi%E2%80%93Amritsar%E2%80%93Katra_Expressway"
+    ]
+   },
+   "confidence": "HIGH"
+  },
+  {
+   "id": "navi_mumbai_apron",
+   "center": [
+    73.0657,
+    18.9914
+   ],
+   "halfWidthKm": 4,
+   "kind": "airport-finishing-works",
+   "name": "Navi Mumbai International Airport apron & terminal finishing works (Panvel, Raigad, Maharashtra)",
+   "activity": "Airport commissioned Dec 2025 with apron, taxiway and terminal finishing works continuing through 2026 \u2014 heavy concrete/paving activity on low-relief coastal plains, snow-free physics window.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim 'Navi Mumbai International Airport' node (Targhar, Panvel)",
+    "status": [
+     "Wikipedia Navi Mumbai International Airport"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Navi+Mumbai+International+Airport"
+    ]
+   },
+   "confidence": "HIGH"
+  },
+  {
+   "id": "nc_little_rann",
+   "center": [
+    71.05,
+    23.4
+   ],
+   "halfWidthKm": 4,
+   "kind": "NEGATIVE-CONTROL",
+   "name": "Little Rann of Kutch salt-flat core (Rapar Taluka, Kutch, Gujarat)",
+   "activity": "Stable tidal salt flat far from any construction. Gates MUST produce zero findings; any alert here is a false alarm and fails the mission audit.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim 'Little Rann of Kutch' wetland (bbox 23.09-23.63N, 70.71-71.39E); center chosen inside the core, >8 km from mapped roads",
+    "status": [
+     "Nominatim wetland feature"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Little+Rann+of+Kutch"
+    ]
+   },
+   "confidence": "HIGH"
+  },
+  {
+   "id": "nc_thar_dunes2",
+   "center": [
+    69.92,
+    26.55
+   ],
+   "halfWidthKm": 3.5,
+   "kind": "NEGATIVE-CONTROL",
+   "name": "Thar parabolic dune core, west of Desert NP agro-fringe (Jaisalmer district, Rajasthan)",
+   "activity": "Stable unbroken parabolic dune belt, verified barren via Sentinel-2 browse on 2026-12-25 (no fields, roads or structures in the box). Gates MUST produce zero verified findings.",
+   "verified": {
+    "coords": "mission S2 browse check 2026-12-25 + Wikipedia Desert National Park extent",
+    "status": [
+     "visual barren-verification by operator vision review"
+    ],
+    "urls": [
+     "https://en.wikipedia.org/wiki/Desert_National_Park"
+    ]
+   },
+   "confidence": "HIGH"
+  },
+  {
+   "id": "nyoma_alg",
+   "center": [
+    78.6497,
+    33.2055
+   ],
+   "halfWidthKm": 4,
+   "kind": "airfield-civil-works",
+   "name": "Nyoma airfield civil upgrade works (Leh district, Ladakh)",
+   "activity": "Publicly documented civil/airstrip upgrade works at the Nyoma landing ground announced 2024, with ground works reported through 2025-2026.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim 'Nyoma' village node, Leh district",
+    "status": [
+     "public BRO/Nyoma upgrade reporting 2024-2026"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Nyoma"
+    ]
+   },
+   "confidence": "MED"
+  },
+  {
+   "id": "sela_approach",
+   "center": [
+    92.106,
+    27.354
+   ],
+   "halfWidthKm": 5,
+   "kind": "tunnel-approach-works",
+   "name": "Sela Pass tunnel + approach roads (West Kameng, Arunachal Pradesh)",
+   "activity": "Sela Tunnel opened 2024; approach-road widening and stabilisation works on the Tezpur-Bomdila-Tawang axis continued through 2025-2026, with cut-and-fill slopes and bypass earthworks around the pass.",
+   "verified": {
+    "coords": "Wikipedia Sela Pass infobox coordinates",
+    "status": [
+     "Wikipedia Sela Pass / Sela Tunnel project"
+    ],
+    "urls": [
+     "https://en.wikipedia.org/wiki/Sela_Pass"
+    ]
+   },
+   "confidence": "MED"
+  },
+  {
+   "id": "shinkula_portal",
+   "center": [
+    77.1999,
+    32.9089
+   ],
+   "halfWidthKm": 5,
+   "kind": "tunnel-approach-works",
+   "name": "Shinku La tunnel + Darcha approach (Lahaul, Himachal Pradesh)",
+   "activity": "4.1 km twin-tube tunnel on the Nimu-Padum-Darcha road at ~15,800 ft: boring 50% complete May 2026, Darcha-Shinku La approach road >90% complete, completion target Aug 2028 \u2014 portals, spoil dumps and approach earthworks active.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim 'Shinku La' mountain-pass node (mapped as 'Shingo La')",
+    "status": [
+     "Wikipedia Shinku La 2026-05 update",
+     "travelcoffee Shinkula guide"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Shinku+La",
+     "https://en.wikipedia.org/wiki/Shinku_La"
+    ]
+   },
+   "confidence": "HIGH"
+  },
+  {
+   "id": "thar_agri_expansion",
+   "center": [
+    70.25,
+    26.35
+   ],
+   "halfWidthKm": 4,
+   "kind": "agri-expansion-watch",
+   "name": "Thar desert-margin cropland expansion watch (Jaisalmer district, Rajasthan)",
+   "activity": "Desert-margin agricultural expansion near the Desert National Park belt: new field clearance/irrigation parcels at the cropland-dune interface, publicly visible in Sentinel-2 optical change. Box was re-labeled from NEGATIVE-CONTROL to a strategic agri-expansion watch after the v6 courtroom verified real change; the Thar negative-control role moved to nc_thar_dunes2 (barren dune core).",
+   "verified": {
+    "coords": "Same 70.25E 26.35N box as the original Desert National Park periphery watch (Wikipedia geo refs retained); reclassification recorded in LEARNINGS v6",
+    "status": [
+     "courtroom-verified change (prior round)",
+     "Wikipedia Desert National Park"
+    ],
+    "urls": [
+     "https://en.wikipedia.org/wiki/Desert_National_Park"
+    ]
+   },
+   "confidence": "MED",
+   "reclassifiedFrom": "nc_thar_dunes (NEGATIVE-CONTROL)",
+   "stagedBundleSha256": "c5bca59f812081ba774ddf6fd5bb0f6845d1cbda324d790115804c844cfd9af0"
+  },
+  {
+   "id": "vadhavan_port",
+   "center": [
+    72.66,
+    19.93
+   ],
+   "halfWidthKm": 6,
+   "kind": "port-reclamation",
+   "name": "Vadhavan Port reclamation (Palghar district, Maharashtra)",
+   "activity": "India's largest active port project: groundbreaking Aug 2024, offshore reclamation and breakwater works ongoing through 2025-2026, Rs 45,000 crore program \u2014 massive coastal earthwork change.",
+   "verified": {
+    "coords": "Wikipedia Vadhavan Port infobox 19.9300N 72.6600E",
+    "status": [
+     "Wikipedia: groundbreaking 2024-08-30, approvals 2025-02, cost update Jan 2026"
+    ],
+    "urls": [
+     "https://en.wikipedia.org/wiki/Vadhavan_Port"
+    ]
+   },
+   "confidence": "HIGH"
+  },
+  {
+   "id": "zojila_tunnel",
+   "center": [
+    75.4821,
+    34.2856
+   ],
+   "halfWidthKm": 5,
+   "kind": "tunnel-approach-works",
+   "name": "Zoji La Tunnel corridor (Kargil district, Ladakh)",
+   "activity": "13.15 km twin-tube tunnel under active excavation through 2026: 6 km bored from the East Portal by Jan 2026, ~85% overall complete, commissioning target 2027; portal yards, spoil handling and approach works are visibly changing.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim 'Zoji La Tunnel' node (mapped as under-construction highway feature)",
+    "status": [
+     "ladakh.gov.in DC Drass East Portal visit 2026-05-14",
+     "Wikipedia Zoji-la Tunnel ~85% complete"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Zoji+La+tunnel",
+     "https://ladakh.gov.in/dc-drass-visits-eastern-portal-of-zojila-tunnel-project-lauds-sincere-efforts-of-officials-workers-of-meil",
+     "https://en.wikipedia.org/wiki/Zoji-la_Tunnel"
+    ]
+   },
+   "confidence": "HIGH"
+  }
+ ]
+}

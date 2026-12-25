@@ -1,0 +1,135 @@
+{
+ "aoi": "nyoma_alg",
+ "protocol": "prosecutor must see it; skeptic must fail to reject it",
+ "results": [
+  {
+   "id": 13,
+   "caseId": "nyoma_alg_f0013",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "A bright, curved high-backscatter feature appears in the left-center of the T1 radar image that is absent at T0, coinciding with a strong negative delta-Z anomaly (z\u2248-7.35) \u2014 consistent with new hard surface or earthworks/graded material on the valley floor. The Sentinel-2 optical context shows bare mountainous terrain with a drainage channel, and the flagged patch sits on this flat valley bottom ",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The delta-Z hotspots trace elongated streaks parallel to the ridge crest visible in both SAR images and confirmed by the Sentinel-2 optical (sharp ridgelines with a drainage valley), the classic geometry of radar layover/shadow: a small view-geometry shift or slope-facing change between passes flips compression zones to shadow along the same ridge flanks, producing coherent z=7.35 double-bounce de",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 19,
+   "caseId": "nyoma_alg_f0019",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The SAR frames show only speckled drainage patterns on vegetated/eroded slopes with no distinct geometric structure, and the delta-Z panel shows a diffuse linear negative streak along a gully rather than a coherent 900 m\u00b2 hard-surface or earthworks signature. This pattern is consistent with natural erosion/terrain speckle change, not geographically specific construction activity.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The Sentinel-2 image shows sharply dissected ridge-and-valley terrain, and the delta-Z hotspots form elongated strings running along the ridge flanks/drainage lines exactly where radar layover and foreshortening on steep slopes would produce large double-bounce changes with small viewing-geometry shifts. The coherent, ridge-aligned (not blob-like or field-like) pattern of the delta is characterist",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 25,
+   "caseId": "nyoma_alg_f0025",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "The T1 SAR frame shows several bright, compact high-backscatter returns in the central-right portion of the frame that are absent at T0, matching the discrete hotspots in the delta-Z image (z\u22486.9); this localized appearance of strong point scatterers is consistent with new structures or metal/heavy equipment on previously bare ground. The Sentinel-2 context shows sparsely built-up arid terrain alo",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The optical image shows built structures near a road with the delta-Z hotspots (z>6) clustering right at those building locations, consistent with real double-bounce change (construction/metal structures), not layover, water, or speckle \u2014 the hotspots are compact, point-like, and spatially coincident with visible infrastructure rather than ridge-aligned or field-shaped.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": true,
+   "hadOptical": true
+  },
+  {
+   "id": 35,
+   "caseId": "nyoma_alg_f0035",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "A bright, V-shaped ridge of high backscatter and strong positive dB change (red/orange in the delta panel) runs through the center of the frame, where T0 showed only dark, smooth desert terrain \u2014 consistent with new excavation or earthworks along the wadi edge. The Sentinel-2 context confirms this is bare, undeveloped desert with no pre-existing structures, so the flagged patch represents genuinel",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The Sentinel-2 optical shows steep, shadowed ridge flanks, and the T0/T1 dB images show the bright double-bounce signature flipping to the opposite side of the same ridge between passes \u2014 classic radar layover/foreshortening geometry change on a topographic slope, which the delta-Z heatmap traces exactly along the ridge flanks in a coherent linear pattern.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 26,
+   "caseId": "nyoma_alg_f0026",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The T0 and T1 radar frames show only speckle-dominated texture with no discernible new structure, hard surface, or earthworks, and the delta-Z hotspots appear as isolated speckle-like bright pixels scattered in the scene center rather than a coherent 700 m\u00b2 feature. Without a geometrically consistent change signature, the flagged patch is not visibly attributable to construction activity from thes",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The Sentinel-2 optical shows a settlement with buildings and roads along a wadi, and the delta-Z hits form a tight linear cluster matching that built-up corridor \u2014 coherent, structured double-bounce increases consistent with new construction, not speckle or terrain layover. No snow, water, or field-rotation signature is visible in either SAR epoch or the optical.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 10,
+   "caseId": "nyoma_alg_f0010",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The T0 and T1 radar frames show only subtle speckle variations in steep, dissected terrain, and the optical image reveals bare arid mountains with no visible structures or surfaces where a 600 m\u00b2 construction change could plausibly occur; the flagged delta appears consistent with radar layover/shadow on the ridge slopes rather than a geographically specific construction signal.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The delta-Z hotspots form narrow, parallel linear streaks that trace the flanks of the sharply dissected ridge-and-valley terrain visible in both SAR scenes and the Sentinel-2 optical \u2014 classic radar layover/shadow geometry, where a small satellite viewing-geometry shift or local slope-facing change makes bright double-bounce appear/disappear on steep facets. No field, water body, or snowline is p",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 38,
+   "caseId": "nyoma_alg_f0038",
+   "prosecutor": {
+    "verdict": "COURT_ERROR",
+    "quote": "",
+    "model": null
+   },
+   "skeptic": {
+    "verdict": "COURT_ERROR",
+    "quote": "",
+    "model": null
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 32,
+   "caseId": "nyoma_alg_f0032",
+   "prosecutor": {
+    "verdict": "COURT_ERROR",
+    "quote": "",
+    "model": null
+   },
+   "skeptic": {
+    "verdict": "COURT_ERROR",
+    "quote": "",
+    "model": null
+   },
+   "verified": false,
+   "hadOptical": true
+  }
+ ],
+ "verifiedCount": 1
+}

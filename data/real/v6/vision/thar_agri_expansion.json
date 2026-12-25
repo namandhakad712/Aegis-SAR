@@ -1,0 +1,23 @@
+{
+ "aoi": "thar_agri_expansion",
+ "protocol": "prosecutor must see it; skeptic must fail to reject it",
+ "results": [
+  {
+   "id": 1,
+   "caseId": "thar_agri_expansion_f0001",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "A bright, compact doublet of high-backscatter pixels appears in the upper-central portion of the T1 SAR frame that is absent at T0, co-located with the strong positive z-score hotspot (>+7) slightly left of the delta map's center, indicating new radar-bright hard material or structures on a dark background field; the Sentinel-2 optical context shows bare tan terrain with a small dark-green vegetat",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The Sentinel-2 image shows a patchwork of agricultural fields, and the coherent delta-Z hotspot sits exactly on a field that is bright in T1 but dark in T0 \u2014 a classic tilled-field/harvest or surface-moisture change, not a structure. The linear field boundaries in the optical image matching the delta-Z blob edges confirm an anthropogenic-agricultural explanation, so this candidate is rejected as f",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  }
+ ],
+ "verifiedCount": 0
+}

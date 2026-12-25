@@ -1,0 +1,23 @@
+{
+ "aoi": "vadhavan_port",
+ "protocol": "prosecutor must see it; skeptic must fail to reject it",
+ "results": [
+  {
+   "id": 337,
+   "caseId": "vadhavan_port_f0337",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "At T0 the frame center contains a compact dark radar-shadow/depression patch (~600 m\u00b2) consistent with excavated earthworks, while at T1 that same central location shows altered speckle with a new curved bright/dark boundary, and the delta-z heatmap (z=6.43) confirms a strong localized positive backscatter increase exactly at that spot \u2014 a geographically specific change consistent with new hard ma",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The T0 image shows a compact, sharply bounded dark (low-backscatter) patch at the cluster location that largely fades into speckle by T1 \u2014 the classic signature of standing water or saturated smooth soil (specular reflection away from the sensor) drying out between passes, i.e., a moisture/ponding-state change, not built structure. The Sentinel-2 frame is black (no usable optical confirmation), so",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  }
+ ],
+ "verifiedCount": 0
+}

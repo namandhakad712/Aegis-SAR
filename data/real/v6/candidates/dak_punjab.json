@@ -1,0 +1,91 @@
+{
+ "aoi": "dak_punjab",
+ "grid": {
+  "rows": 1000,
+  "cols": 1000,
+  "res": 10.0,
+  "epsg": 32643,
+  "x0": 595165.0,
+  "y1": 3353325.0
+ },
+ "epochs": [
+  {
+   "tag": "T1",
+   "platform": "sentinel-1d",
+   "orbit": "descending",
+   "utc": "2026-12-23T00:59:28.600109Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261223T005916_20261223T005941_006025_00BA7B_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T0",
+   "platform": "sentinel-1d",
+   "orbit": "descending",
+   "utc": "2026-11-24T00:51:22.885433Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261124T005110_20261124T005135_005602_00ABCA_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T2",
+   "platform": "sentinel-1d",
+   "orbit": "descending",
+   "utc": "2026-11-12T00:51:23.167672Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261112T005110_20261112T005135_005427_00A5B8_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  }
+ ],
+ "sentinel2": {
+  "T0": {
+   "itemId": "S2A_T43REP_20261124T055021_L2A",
+   "cloud": 3e-05,
+   "utc": "2026-11-24T05:50:41.912000Z",
+   "collection": "sentinel-2-c1-l2a"
+  },
+  "T1": {
+   "itemId": "S2B_T43REP_20261224T053236_L2A",
+   "cloud": 99.931693,
+   "utc": "2026-12-24T05:40:42.652000Z",
+   "collection": "sentinel-2-c1-l2a"
+  }
+ },
+ "params": {
+  "zMin": 6.0,
+  "areaMinM2": 600.0,
+  "areaMaxM2": 50000.0,
+  "arMin": 4.0,
+  "lenMinM": 100.0,
+  "postingM": 10.0
+ },
+ "fieldStats": {
+  "median_dVV": 3.919173240661621,
+  "mad_dVV": 1.8657608032226562,
+  "median_dVH": 6.481491565704346,
+  "mad_dVH": 2.4241652488708496
+ },
+ "rejections": {
+  "G1_firewall": 0,
+  "G2_ndwi": 0,
+  "G3_ndsi": 0,
+  "G4_slope": 0,
+  "G5_snr": 0,
+  "G6_morphology": 0,
+  "G7_novelty": 0
+ },
+ "tallies": {
+  "scanned_m2": 100000000.0,
+  "firewall_m2": 4400.0,
+  "steep_m2": 0.0,
+  "low_evidence_m2": 99995600.0,
+  "candidate_m2": 0,
+  "survivor_m2": 0
+ },
+ "survivorCount": 0,
+ "candidateCount": 0,
+ "candidates": [],
+ "log": {
+  "aoi": "dak_punjab"
+ }
+}

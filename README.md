@@ -1,3 +1,16 @@
+# AEGIS-SAR v6 — Courtroom-Verified 10 m Detection Console
+
+**LIVE:** https://namandhakad712.github.io/Aegis-SAR/
+
+> **v6 mission (2026-12-25):** 11 AOIs, 913 km² scanned at native 10 m,
+> 2 negative controls with **0 false alarms**, **5 courtroom-verified
+> findings** (prosecutor-vs-skeptic vision court on real pixels), three-view
+> console (3D globe / Evidence Gallery / Swarm Telemetry treemap). The 200 m
+> mudflat/dune era is archived on `archive/v5-legacy-200m`. Full mission
+> record: [docs/V6_MISSION.md](docs/V6_MISSION.md).
+
+---
+
 # AEGIS-SAR — FOPEN Border SAR Tip-and-Cue
 
 **Live product:** https://namandhakad712.github.io/Aegis-SAR/ (military-4

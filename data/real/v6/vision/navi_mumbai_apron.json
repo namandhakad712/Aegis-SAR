@@ -1,0 +1,135 @@
+{
+ "aoi": "navi_mumbai_apron",
+ "protocol": "prosecutor must see it; skeptic must fail to reject it",
+ "results": [
+  {
+   "id": 58,
+   "caseId": "navi_mumbai_apron_f0058",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "In the T1 radar image, a distinct cluster of bright, high-backscatter objects appears in the left-center of the frame (adjacent to the bright road/structure corridor) that is absent at T0, and the delta-Z panel confirms a strong localized positive change (z\u224811.4) concentrated on a compact patch at that same spot \u2014 a pattern consistent with new hard structures or metal-rich construction materials a",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The delta-Z shows a single compact, spatially coherent bright lobe (z=11.43) with surrounding dark terrain, not diffuse speckle or ridge-aligned layover banding, and the T0/T1 dB images show a localized brightening at that spot rather than a global decorrelation or moisture/snow-wide shift. Without coherent linear terrain structure or field boundaries explaining it, I cannot name a concrete natura",
+    "model": "glm-5.3-flash"
+   },
+   "verified": true,
+   "hadOptical": true
+  },
+  {
+   "id": 120,
+   "caseId": "navi_mumbai_apron_f0120",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "A bright, cross/plus-shaped double-bounce feature appears at center-frame in T1 that is absent at T0, with the delta image confirming a strong positive backscatter increase (z\u224811) localized exactly there\u2014consistent with a new structure or metallic/hard surface at frame center.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The delta-Z shows a compact, spatially coherent double-bounce cluster with a linear cross-like brightening in T1 SAR that is absent at T0 \u2014 a geometry inconsistent with speckle or layover, and the T1 image shows no snowpack or water-extent shift to attribute it to. With no visible ridge alignment, snowline, or moisture change to blame, this candidate stands.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": true,
+   "hadOptical": true
+  },
+  {
+   "id": 112,
+   "caseId": "navi_mumbai_apron_f0112",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "Between T0 and T1 a cluster of bright new radar backscatter appears in the east-central part of the frame, right of center, forming several strong point-like returns that were absent at T0; the delta-z overlay concentrates the flagged 2100 m\u00b2 change on that same east-central spot. This pattern of new, intense, compact scatter is consistent with newly erected structures or hard surfaces placed amon",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The T1 image shows a clear brightened band along the diagonal ridge crest running through the center-right of the scene, and the delta-Z hotspots (z\u224810.8, yellow/orange pixels) sit exactly on that same steep bright face \u2014 a classic radar layover/foreshortening signature on a visible ridge slope, with the hotspot string tracing the ridge line rather than any flat or man-made structure. No coherent ",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 55,
+   "caseId": "navi_mumbai_apron_f0055",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "A bright, compact rectangular structure (roughly 30 m across) appears at the center of the frame in the T1 radar image but is absent at T0, with the DELTA Z layer confirming a strong positive backscatter increase concentrated on that footprint \u2014 consistent with a newly built hard structure. The change is geographically pinned to the center-left of the flagged 4300 m\u00b2 patch, sitting along the edge ",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The delta-Z hotspot forms a coherent, elongated bright cluster aligned with the ridge-like bright band running across the T0/T1 images, not scattered salt-and-pepper noise, and the dark Sentinel-2 T1 frame prevents any snow/water/vegetation state check that would support a seasonal explanation. Without a resolvable layover geometry or visible surface-state change in the optical, I cannot name a co",
+    "model": "glm-5.3-flash"
+   },
+   "verified": true,
+   "hadOptical": true
+  },
+  {
+   "id": 60,
+   "caseId": "navi_mumbai_apron_f0060",
+   "prosecutor": {
+    "verdict": "COURT_ERROR",
+    "quote": "",
+    "model": null
+   },
+   "skeptic": {
+    "verdict": "COURT_ERROR",
+    "quote": "",
+    "model": null
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 150,
+   "caseId": "navi_mumbai_apron_f0150",
+   "prosecutor": {
+    "verdict": "COURT_ERROR",
+    "quote": "",
+    "model": null
+   },
+   "skeptic": {
+    "verdict": "COURT_ERROR",
+    "quote": "",
+    "model": null
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 144,
+   "caseId": "navi_mumbai_apron_f0144",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The T0 and T1 radar frames show only diffuse speckle with no resolvable structure, and the Sentinel-2 optical image is entirely dark, so no geographically specific construction-related change (new hard surface, structure, road, or earthworks) can be visually confirmed at any location within the frame.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The delta-Z heatmap shows only isolated, one-to-two-pixel hotspots scattered uniformly across the window with no coherent geometry \u2014 no ridge-aligned layover/shadow bands, no field- or shoreline-shaped anomalies \u2014 which is the classic signature of pure speckle decorrelation in a rugged, high-relief SAR scene (visible bright/dark texture mottling in both T0 and T1 dB images), not a real surface cha",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 155,
+   "caseId": "navi_mumbai_apron_f0155",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The T0 and T1 SAR frames show speckle-dominated textures with no clearly resolvable new structure, road, or hard surface, and the delta-Z patch appears as diffuse scattered hot spots rather than a coherent 1200 m\u00b2 geometric change; no geographically specific construction signature is visible.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The delta-Z map shows coherent, clustered double-bounce increases (z=8.09) in distinct blob structures that align with bright slope/ridge returns in the T1 image, not the diffuse salt-and-pepper pattern expected from speckle decorrelation or layover geometry shift alone. With no visible snow, water-line, or field-boundary change evident in the SAR pair, I cannot name a specific natural mechanism.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  }
+ ],
+ "verifiedCount": 3
+}

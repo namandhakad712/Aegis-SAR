@@ -1,0 +1,201 @@
+{
+ "aoi": "thar_agri_expansion",
+ "grid": {
+  "rows": 800,
+  "cols": 800,
+  "res": 10.0,
+  "epsg": 32642,
+  "x0": 620735.0,
+  "y1": 2919045.0
+ },
+ "epochs": [
+  {
+   "tag": "T1",
+   "platform": "sentinel-1d",
+   "orbit": "descending",
+   "utc": "2026-12-21T01:17:14.480872Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261221T011701_20261221T011726_005996_00B97F_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T0",
+   "platform": "sentinel-1d",
+   "orbit": "descending",
+   "utc": "2026-11-15T01:17:15.887859Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261115T011703_20261115T011728_005471_00A73D_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T2",
+   "platform": "sentinel-1d",
+   "orbit": "descending",
+   "utc": "2026-11-03T01:17:16.383345Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261103T011703_20261103T011728_005296_00A13C_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  }
+ ],
+ "sentinel2": {
+  "T0": {
+   "itemId": "S2C_T42RXQ_20261115T055104_L2A",
+   "cloud": 8.3e-05,
+   "utc": "2026-11-15T06:01:45.375000Z",
+   "collection": "sentinel-2-c1-l2a"
+  },
+  "T1": {
+   "itemId": "S2A_T42RXQ_20261220T061141_L2A",
+   "cloud": 14.892994,
+   "utc": "2026-12-20T06:11:47.185000Z",
+   "collection": "sentinel-2-c1-l2a"
+  }
+ },
+ "params": {
+  "zMin": 6.0,
+  "areaMinM2": 600.0,
+  "areaMaxM2": 50000.0,
+  "arMin": 4.0,
+  "lenMinM": 100.0,
+  "postingM": 10.0
+ },
+ "fieldStats": {
+  "median_dVV": 0.20941591262817383,
+  "mad_dVV": 1.2147612571716309,
+  "median_dVH": -0.24358844757080078,
+  "mad_dVH": 1.1576099395751953
+ },
+ "rejections": {
+  "G1_firewall": 0,
+  "G2_ndwi": 0,
+  "G3_ndsi": 0,
+  "G4_slope": 0,
+  "G5_snr": 0,
+  "G6_morphology": 1,
+  "G7_novelty": 0
+ },
+ "tallies": {
+  "scanned_m2": 64000000.0,
+  "firewall_m2": 1900.0,
+  "steep_m2": 0.0,
+  "low_evidence_m2": 63996900.0,
+  "candidate_m2": 1200.0,
+  "survivor_m2": 1100.0
+ },
+ "survivorCount": 1,
+ "candidateCount": 2,
+ "candidates": [
+  {
+   "id": 1,
+   "lat": 26.355637,
+   "lon": 70.282277,
+   "areaM2": 1100.0,
+   "pixels": 11,
+   "bboxAspect": 1.0,
+   "lengthM": 40.0,
+   "zAll": 7.31,
+   "zVV": 5.52,
+   "zVH": 5.04,
+   "zCPR": -0.53,
+   "dVVdB": 10.15,
+   "dVHdB": 8.41,
+   "dCPRdB": -1.74,
+   "snrT1dB": -0.66,
+   "noveltyZ": 1.2,
+   "rowCol": [
+    334,
+    721
+   ],
+   "bboxRC": [
+    332,
+    335,
+    720,
+    723
+   ],
+   "gates": {
+    "G1_firewall": true,
+    "G2_ndwi": true,
+    "G3_ndsi": true,
+    "G4_slope": true,
+    "G5_snr": true,
+    "G6_morphology": true,
+    "G7_novelty": true
+   },
+   "metrics": {
+    "wcFirewallFrac": 0.0,
+    "ndwiFrac": 0.0,
+    "ndsiFrac": 0.0,
+    "slopeFrac": 0.0,
+    "snrT1dB": -0.66,
+    "noveltyZ": 1.2,
+    "dualPolMin": 5.04
+   },
+   "rejected": false,
+   "reasons": [],
+   "panels": [
+    "data/panels/thar_agri_expansion_f0001/sar_t0.png",
+    "data/panels/thar_agri_expansion_f0001/sar_t1.png",
+    "data/panels/thar_agri_expansion_f0001/opt_t1.png",
+    "data/panels/thar_agri_expansion_f0001/opt_t0.png",
+    "data/panels/thar_agri_expansion_f0001/composite.png"
+   ],
+   "cropsCenterRC": [
+    334,
+    721
+   ]
+  },
+  {
+   "id": 2,
+   "lat": 26.355639,
+   "lon": 70.282077,
+   "areaM2": 100.0,
+   "pixels": 1,
+   "bboxAspect": 1.0,
+   "lengthM": 10.0,
+   "zAll": 6.51,
+   "zVV": 5.06,
+   "zVH": 4.35,
+   "zCPR": -0.67,
+   "dVVdB": 9.32,
+   "dVHdB": 7.22,
+   "dCPRdB": -2.11,
+   "snrT1dB": -5.95,
+   "noveltyZ": 0.32,
+   "rowCol": [
+    334,
+    719
+   ],
+   "bboxRC": [
+    334,
+    334,
+    719,
+    719
+   ],
+   "gates": {
+    "G1_firewall": true,
+    "G2_ndwi": true,
+    "G3_ndsi": true,
+    "G4_slope": true,
+    "G5_snr": true,
+    "G6_morphology": false,
+    "G7_novelty": true
+   },
+   "metrics": {
+    "wcFirewallFrac": 0.0,
+    "ndwiFrac": 0.0,
+    "ndsiFrac": 0.0,
+    "slopeFrac": 0.0,
+    "snrT1dB": -5.95,
+    "noveltyZ": 0.32,
+    "dualPolMin": 4.35
+   },
+   "rejected": true,
+   "reasons": [
+    "area=100m2 ar=1.0 len=10m"
+   ]
+  }
+ ],
+ "log": {
+  "aoi": "thar_agri_expansion"
+ }
+}

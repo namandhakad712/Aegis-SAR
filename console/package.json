@@ -1,0 +1,33 @@
+{
+  "name": "aegis-sar-tactical-web",
+  "private": true,
+  "version": "5.0.0",
+  "type": "module",
+  "description": "AEGIS-SAR v5 — Plane 3 commander-grade 3D tactical workstation (Vite + React 19 + MapLibre 3D terrain + Three.js beacons)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "maplibre-gl": "^5.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.1",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.4",
+    "@types/react-dom": "^19.0.2",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.8.3",
+    "vite": "^6.0.7",
+    "vitest": "^3.0.5"
+  }
+}

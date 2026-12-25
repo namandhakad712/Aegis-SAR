@@ -1,0 +1,158 @@
+{
+  "schema": "aegis.manifest/1.0",
+  "generated_utc": "2026-12-24T09:15:00Z",
+  "sectors": [
+    {
+      "id": "THAR-EAST",
+      "name": "THAR EAST",
+      "center": [70.85, 27.15],
+      "zoom": 10.5,
+      "pitch": 55,
+      "bearing": -18,
+      "aoi_ref": "config/aois/public_benchmarks.geojson#thar_east"
+    },
+    {
+      "id": "RANN-NORTH",
+      "name": "RANN NORTH",
+      "center": [69.65, 23.85],
+      "zoom": 10.2,
+      "pitch": 52,
+      "bearing": 12,
+      "aoi_ref": "config/aois/public_benchmarks.geojson#rann_north"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "CASE-0001",
+      "sector_id": "THAR-EAST",
+      "title": "COMPACT SITE DELTA — THAR EAST",
+      "headline": "A small compact site appeared between two satellite passes and is still there.",
+      "confidence": "HIGH",
+      "verdict": "ALERT",
+      "center": [70.8542, 27.1471],
+      "area_m2": 25000,
+      "first_seen_utc": "2026-11-14T06:02:11Z",
+      "last_seen_utc": "2026-11-26T05:58:03Z",
+      "timeline": [
+        { "utc": "2026-11-02T06:04:55Z", "event": "BACKGROUND PASS — nothing unusual recorded" },
+        { "utc": "2026-11-14T06:02:11Z", "event": "FIRST APPEARANCE — compact site detected" },
+        { "utc": "2026-11-26T05:58:03Z", "event": "STILL PRESENT — persistence confirmed" }
+      ],
+      "coordinates_dd": [70.8542, 27.1471],
+      "brief_bullets": [
+        "A compact site roughly the size of two football pitches appeared in an otherwise empty stretch of desert.",
+        "It is still there on the most recent pass, so it is not a passing vehicle or a shifting shadow.",
+        "An independent skeptic review found no natural explanation such as water, moving sand, or snow."
+      ],
+      "verdicts": {
+        "prosecutor": "Man-made compact site: radar brightness rises sharply and the structure persists across revisits.",
+        "skeptic": "PASSED",
+        "confidence": "HIGH"
+      },
+      "audit": {
+        "granules": [
+          "NISAR_L2_PR_GCOV_033_141_A_004_4005_DHDH_A_20261021T230737_20261021T230815_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_035_141_A_004_4005_DHDH_A_20261114T060211_20261114T060249_P05036_N_F_J_001"
+        ],
+        "deltas": { "dHH_db": 6.8, "dHV_db": 4.1, "dCPR_db": 2.3, "rho_drop": 0.31 },
+        "gates": { "g0": true, "g1": true, "g2": true, "g3": true, "g4": true, "g5": true, "g6": true, "g7": true },
+        "panels": [
+          "data/panels/CASE-0001_p0.png",
+          "data/panels/CASE-0001_p1.png",
+          "data/panels/CASE-0001_p2.png",
+          "data/panels/CASE-0001_p3.png",
+          "data/panels/CASE-0001_p4.png",
+          "data/panels/CASE-0001_p5.png"
+        ],
+        "cogs": {
+          "t0_hh": "data/cogs/CASE-0001_t0_hh.png",
+          "t1_hh": "data/cogs/CASE-0001_t1_hh.png",
+          "delta_z": "data/cogs/CASE-0001_delta_z.png",
+          "pol_rgb": "data/cogs/CASE-0001_pol_rgb.png"
+        },
+        "sha256": {
+          "inputs": {
+            "t0_gcov": "9f2c4d1e8b7a6f3e5c4d2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e",
+            "t1_gcov": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809"
+          },
+          "outputs": {
+            "delta_z": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+            "pol_rgb": "aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899"
+          }
+        }
+      },
+      "confounder": false,
+      "rejected_confounder_class": null
+    },
+    {
+      "case_id": "CASE-0002",
+      "sector_id": "RANN-NORTH",
+      "title": "LINEAR FEATURE DELTA — RANN NORTH",
+      "headline": "A narrow straight feature appeared next to an existing track.",
+      "confidence": "MEDIUM",
+      "verdict": "ALERT",
+      "center": [69.6488, 23.8522],
+      "area_m2": 4900,
+      "first_seen_utc": "2026-11-20T01:12:44Z",
+      "last_seen_utc": "2026-12-02T01:09:57Z",
+      "timeline": [
+        { "utc": "2026-11-08T01:15:02Z", "event": "BACKGROUND PASS — nothing unusual recorded" },
+        { "utc": "2026-11-20T01:12:44Z", "event": "FIRST APPEARANCE — linear feature detected" }
+      ],
+      "coordinates_dd": [69.6488, 23.8522],
+      "brief_bullets": [
+        "A narrow straight feature appeared next to an existing track in the salt flats.",
+        "It kept its shape between passes, which man-made structures do and natural puddles do not."
+      ],
+      "verdicts": {
+        "prosecutor": "Linear man-made morphology at 6:1 aspect along an existing baseline corridor.",
+        "skeptic": "PASSED",
+        "confidence": "MEDIUM"
+      },
+      "audit": {
+        "granules": [
+          "NISAR_L2_PR_GCOV_036_074_D_011_4005_DHDH_A_20261108T011502_20261108T011540_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_038_074_D_011_4005_DHDH_A_20261202T010957_20261202T011035_P05036_N_F_J_001"
+        ],
+        "deltas": { "dHH_db": 4.4, "dHV_db": 2.9, "dCPR_db": 1.2, "rho_drop": 0.18 },
+        "gates": { "g0": true, "g1": true, "g2": true, "g3": true, "g4": true, "g5": true, "g6": true, "g7": true },
+        "panels": [
+          "data/panels/CASE-0002_p0.png",
+          "data/panels/CASE-0002_p1.png",
+          "data/panels/CASE-0002_p2.png",
+          "data/panels/CASE-0002_p3.png",
+          "data/panels/CASE-0002_p4.png",
+          "data/panels/CASE-0002_p5.png"
+        ],
+        "cogs": {
+          "t0_hh": "data/cogs/CASE-0002_t0_hh.png",
+          "t1_hh": "data/cogs/CASE-0002_t1_hh.png",
+          "delta_z": "data/cogs/CASE-0002_delta_z.png",
+          "pol_rgb": "data/cogs/CASE-0002_pol_rgb.png"
+        },
+        "sha256": {
+          "inputs": {
+            "t0_gcov": "5150ab34cd56ef7890ab12cd34ef56ab7890ab12cd34ef56ab7890ab12cd3450",
+            "t1_gcov": "deadbeefcafebabe0123456789abcdefdeadbeefcafebabe0123456789abcdef"
+          },
+          "outputs": {
+            "delta_z": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809",
+            "pol_rgb": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0"
+          }
+        }
+      },
+      "confounder": false,
+      "rejected_confounder_class": null
+    }
+  ],
+  "confounders": [
+    {
+      "case_id": "CONF-0001",
+      "sector_id": "RANN-NORTH",
+      "title": "SEASONAL CREEK PULSE",
+      "center": [69.71, 23.9],
+      "area_m2": 310000,
+      "rejected_class": "NATURAL_HYDROLOGY"
+    }
+  ]
+}

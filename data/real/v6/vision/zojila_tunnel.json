@@ -1,0 +1,23 @@
+{
+ "aoi": "zojila_tunnel",
+ "protocol": "prosecutor must see it; skeptic must fail to reject it",
+ "results": [
+  {
+   "id": 10,
+   "caseId": "zojila_tunnel_f0010",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "A bright linear/diagonal feature with strong positive backscatter change (z\u22486.7) appears in the lower-central portion of the T1 frame, running diagonally from center toward lower-right, where the T0 image shows only dark, speckled terrain \u2014 consistent with new hard surface or cleared/graded earthworks at that spot.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The delta-Z anomaly is a coherent, elongated streak aligned with a visible valley/drainage corridor between the ridges, not scattered speckle, and it tracks a brightened T1 channel consistent with a moisture/water-state change along the drainage. Without an optical tiebreaker (Sentinel-2 is blank) or clear layover/shadow geometry matching the streak, I cannot name a specific rejecting mechanism.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": true,
+   "hadOptical": true
+  }
+ ],
+ "verifiedCount": 1
+}

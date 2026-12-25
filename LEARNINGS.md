@@ -580,3 +580,34 @@
     Rule: never edit a "corrupted" string that you only ever saw through
     tool output — re-verify with `git diff` / a hash / a second independent
     read before concluding the file is damaged.
+
+## v6 mission entries (2026-12-25)
+
+54. **MapLibre v5 custom-layer MVP space changed.** On the globe projection
+    (and v5 generally) `options.modelViewProjectionMatrix` for custom layers
+    operates on TILE-PIXEL coordinates (mercator [0,1] × worldSize =
+    512·2^zoom), not the [0,1] mercator of the classic three.js pattern. The
+    classic pattern silently renders NOTHING (three frustum culls everything;
+    `renderer.info.render.calls` stays 0) or draws displaced. Fix that is
+    projection-proof: anchor with `map.project()` and render in clip space
+    with an identity camera, `frustumCulled = false` everywhere; derive the
+    local px-per-meter scale from a second `map.project()` sample.
+55. **`queryTerrainElevation` is unreliable on globe** — it returned ~831 m
+    for a 3 m Mumbai site. Carry the REAL ground elevation (GLO-30 1×1 read)
+    in the feed manifest instead of trusting runtime queries.
+56. **Pipeline stages must write back derived fields.** The evidence renderer
+    mutated candidates in memory but never saved `audit.panels` to the
+    candidates JSON — the feed builder then emitted empty panel lists and the
+    gallery showed "PANEL UNAVAILABLE". Every derived artifact a downstream
+    stage reads must be persisted by the stage that computes it.
+57. **Boot-time camera flights race debug hooks.** `__AEGIS_FOCUS__` must
+    `killFlight()` before `jumpTo` or the GSAP boot tween overrides the focus
+    every frame; new headless Chrome (161) boots fast enough to lose the race
+    deterministically. Also: e2e pick targets must use the feed's full
+    6-decimal centers — rounding coordinates shifts the anchor by hundreds of
+    pixels at zoom 13.
+58. **Keep gigabyte staging outside the repo.** The sandbox recycle wiped the
+    in-repo working tree mid-mission; everything staged (S1/S2 windows,
+    masks, optical) survived because it lived in `v6cache/`, and the whole
+    physics→evidence→courtroom→feed chain re-ran from those bundles in
+    minutes without re-downloading a byte.
