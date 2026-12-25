@@ -52,15 +52,15 @@
    "sha256": "a716f98cb224dc29467856798f327948f4418ba8998ed31c0e4019dcdd8bb4d0",
    "bytes": 1623834
   },
-  "crop_051_t0.png": {
+  "crop_1140_t0.png": {
    "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "a359262653fe3b9c6c21531de8279f2db6e06d9b76f1a2af985da72b1155bdbc",
-   "bytes": 3961
+   "sha256": "089a890138732d26ab32966b61f9229ddbd45bc1be87adca6b267805bc5b0ce6",
+   "bytes": 3946
   },
-  "crop_051_t1.png": {
+  "crop_1140_t1.png": {
    "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "1457de252846cf2763bfa2f5646717211605c7ee050c95678afa559eab1c58aa",
-   "bytes": 3944
+   "sha256": "43180bc3728b8032fbb928cc21c73dc32025c04aba11c3e6f8417e3142f5e637",
+   "bytes": 3954
   },
   "crop_1213_t0.png": {
    "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
@@ -72,65 +72,65 @@
    "sha256": "7260375d37dd4a0f2b7a6c1e2a86d7d28317edb298e8ce99d52bfe3feb2d651d",
    "bytes": 3926
   },
-  "crop_236_t0.png": {
+  "crop_1236_t0.png": {
    "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "a309e115fcba47cb5ca580cc1ec849e7611e4e7bbb1c40c518a2c565dd11b46b",
-   "bytes": 3966
+   "sha256": "d0e0e6cdc69a37762f2c0740b9bed24a94a4eb41f7dab1daf299141ddf16b6e7",
+   "bytes": 3949
   },
-  "crop_236_t1.png": {
+  "crop_1236_t1.png": {
    "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "05da7f2d76065080a47013e70caeb7d533d65d6ff4cddbb99e468cc8bdc21aa8",
-   "bytes": 3958
+   "sha256": "cc68f631736668b9af4a7c21c4ccb8e2fb1f1d560b52a20e7fd8d567fba6da05",
+   "bytes": 3948
   },
-  "crop_282_t0.png": {
+  "crop_1303_t0.png": {
    "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "f60b9505b7cf365da6fc92141502bfb20a7a781e1aab8f179235898740a934f0",
-   "bytes": 3936
+   "sha256": "ec48ca20bcc36425d1f5bbaee7b6edf837689ac46e3bbc16a31d2d01ae01efef",
+   "bytes": 2802
   },
-  "crop_282_t1.png": {
+  "crop_1303_t1.png": {
    "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "3c595c24174fe2653a41db12c73f5a50e057d9f5e7933f4975fa11504bb95bbc",
-   "bytes": 3928
+   "sha256": "2622c2199d273622b3f72972f496ff8c2cc39c0e51f41ad469a0146c2e804d0b",
+   "bytes": 2804
   },
-  "crop_290_t0.png": {
+  "crop_402_t0.png": {
    "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "d1bfc8cb147cf7d41463cee79a924479a540bfafc2464f7956eeb7dbba7f7b73",
-   "bytes": 3957
+   "sha256": "c0e48e9f39675e5051f01804b1b5b2954de0747da46a0d5639e91573260ee6e3",
+   "bytes": 3961
   },
-  "crop_290_t1.png": {
+  "crop_402_t1.png": {
    "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "afa1d529e033afd66e6aad56d5d19990dbbc8d8291519b62898b410f9f30c642",
-   "bytes": 3952
+   "sha256": "ae60a030108e7fc10883b2b53d0c74d668a1234a57921c3560064be966b65b18",
+   "bytes": 3960
   },
-  "crop_298_t0.png": {
+  "crop_643_t0.png": {
    "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "0188b4f459649345c3066e22dcf0632ec568d453e148fffa787d620483088bde",
-   "bytes": 3935
+   "sha256": "be515e287eff5d3056b1358464a255c5d9a1192f0d649376fe981ec870785d37",
+   "bytes": 3939
   },
-  "crop_298_t1.png": {
+  "crop_643_t1.png": {
    "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "6f6f91bdd93209a517a87c393a6829c31ca560b247cd9184b047943347aadc63",
-   "bytes": 3938
-  },
-  "crop_443_t0.png": {
-   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "d8c49d60780f5bae493b0994d3e9a71a98f8f5a38ca5a0af9350759e28962f8d",
-   "bytes": 3946
-  },
-  "crop_443_t1.png": {
-   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "8441117f77e64b742842afb09fe2b8f936d2f28b491f8e2d94943a8ce7830a27",
-   "bytes": 3936
-  },
-  "crop_518_t0.png": {
-   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "b08ee8cd31e6dd3db268162b756a1d6fb4e218f319223a0c88795f25246bccdc",
-   "bytes": 3929
-  },
-  "crop_518_t1.png": {
-   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
-   "sha256": "af1f99166d9ca26d2b40404a321a62b41c43123b59dbacd20714caf863e8fcc1",
+   "sha256": "5ba40697690cc63da7d51061ad7ef2e6378694e063432073800ce8498b77b508",
    "bytes": 3922
+  },
+  "crop_671_t0.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "fabef4f4e6f916d260666024bd79f40bdf5e14201aa35cf92677a832a57ab378",
+   "bytes": 3954
+  },
+  "crop_671_t1.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "66a24700d8d312cef2aebde0ca0e33897c888220d707a54be62aeda81a99e8d0",
+   "bytes": 3960
+  },
+  "crop_926_t0.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "77d578db7687ae5cbe07e42b0a8688b07d7749af07fe36059c78db602bad9b56",
+   "bytes": 3947
+  },
+  "crop_926_t1.png": {
+   "desc": "1.6 km BEFORE/AFTER crop per candidate, 200 m block pixels (NEAREST x40)",
+   "sha256": "80f6dc766c50da60d459dd1e7d587667f0e060852ac0e6db076b9a5e336f09fb",
+   "bytes": 3941
   },
   "relief_hh_heightmap.png": {
    "desc": "3D height field = normalized HH amplitude T1 (radar relief, NOT a DEM)",

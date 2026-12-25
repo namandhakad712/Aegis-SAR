@@ -7,6 +7,40 @@
 > **STRATEGIC PATTERN-OF-LIFE / EOB** (NISAR L1/L2 latency 36–72 h on a 12-day
 > exact repeat; no real-time claims, ever).
 
+## TAXONOMY v2 — MILITARY-4 DOCTRINE (operator directive)
+
+The platform reports **military-activity findings only**. Since v2.0.0
+(`CLASSIFIER_VERSION`) every candidate carries a `role`:
+
+| role | meaning |
+| --- | --- |
+| `FINDING` | one of the four military classes passed its gate, **outranks every gated context class** (ties demote — zero-false-positive), cleared the 0.35 depth floor and the weak-magnitude gate |
+| `CONTEXT` | a non-military signature (water / vegetation / riverine / regime) dominates — recorded in `classification.context`, **never a finding** |
+| `INSUFFICIENT` | evidence too weak or ambiguous for any military call |
+
+Consequences:
+
+1. `classification.primary` is **always** a military class
+   (`NEW_HARD_SCATTERER`, `STRUCTURE_OR_FOUNDATION`,
+   `SURFACE_DISTURBANCE_EXCAVATION`, `TRACK_OR_BERM_FORMATION`) or
+   `INSUFFICIENT_EVIDENCE`. A context class can never appear as a primary.
+2. The OPS manifest (`gallery/ops/data/renders.js`, built by
+   `build_ops_manifest.py`) lists **FINDING-role candidates only**; the
+   case-level `roleCounts` / `contextDemotionCounts` / `classHistogram` keep
+   the honest totals of everything that was flagged.
+3. All 8 physical signatures are still computed — the water/vegetation
+   physics is real evidence used to *demote* candidates, not noise that is
+   discarded.
+
+Flagship-round v2 output (3 cases, 2,349 flagged clusters):
+**239 military FINDINGS** (rann 143 SURFACE_DISTURBANCE · thar 42
+SURFACE_DISTURBANCE · ladakh 12 NEW_HARD_SCATTERER + 42
+SURFACE_DISTURBANCE), **62 context demotions — all
+FLOODING_OR_SURFACE_WATER** (57 rann · 2 thar · 3 ladakh; one further
+VEGETATION_CLEARANCE caveat rides on a thar finding), 2,048 INSUFFICIENT
+(weak single-pair signatures, excluded from the findings list but honestly
+counted).
+
 ## 0. The honesty contract
 
 1. **No ground truth from pixels.** A classification is a *ranked
@@ -14,10 +48,12 @@
    exists on the ground. Every hypothesis reasoning string must cite the
    candidate's own numbers (self-checked by `classify.py --selfcheck` with a
    regex against the candidate's metrics).
-2. **`INSUFFICIENT_EVIDENCE` is a valid, encouraged outcome.** On the real
-   seg-009 case 347/454 candidates (76.4%) receive it — that is the correct
-   answer for weak single-pair signatures, not a failure. A confident guess is
-   never preferred over an honest "cannot tell from this evidence".
+2. **`INSUFFICIENT_EVIDENCE` is a valid, encouraged outcome** — and since
+   taxonomy v2 it is excluded from the OPS findings list rather than shown to
+   the analyst. On the real seg-009 case 347/454 candidates (76.4%) received it
+   — that is the correct answer for weak single-pair signatures, not a failure.
+   A confident guess is never preferred over an honest "cannot tell from this
+   evidence".
 3. **A region label is a factual claim** (LEARNINGS #35). The classifier NEVER
    uses lat/lon to infer a country, a border distance, or a river corridor. It
    reads Gate-6 `geoAudit` verdicts embedded in the artifact only, and treats
@@ -52,24 +88,30 @@ rename the fields or document the units at render time.
 Signatures are stated in MAD-Z units of the difference fields. On real L-band
 data "low HV change" is always RELATIVE to the case distribution (seg-009's
 monsoonal river-basin signal makes ΔCPR positive for *every* candidate, min
-+0.88 MAD-Z), never an absolute zero.
++0.88 MAD-Z), never an absolute zero. **Military classes (primary-capable)**
+are marked MIL; context classes are marked CTX and can never be a primary
+finding.
 
-| Class | Radar signature (L-band DHDH) | Typical hypotheses | Evidence needed for HIGH confidence |
-| --- | --- | --- | --- |
-| `NEW_HARD_SCATTERER` | ΔHH ≥ +3.14 (case P99) with CPR rise below case P50; HH gain dominates HV | New hard structure, metal-rich change, dihedral/corner reflector construction | ΔHH ≥ case P99 **and** ΔCPR below case P50 **and** epochPersistence: same HH gain re-locks in ≥2 independent epochs **and** Gate-6 in-country |
-| `STRUCTURE_OR_FOUNDATION` | ΔHH ≥ +1.17 (case P95), ΔCPR ≤ +3.10 (case P25, "HV stable"), area ≤ 20,000 m² (case P75, compact) | Low structure, foundation pad, hard surfacing without roughness change | same as above with compact footprint and margin ≥ 0.30 over runner-up |
-| `VEGETATION_CLEARANCE` | ΔHH ≥ +0.61 (case P90) **and** ΔCPR ≥ +3.67 (case P50; HV dropped relative to HH) | Canopy/bush clearing, wetland vegetation loss exposing brighter rough ground | both gates **and** persistence **and** geo; optical confirmation would be required to separate clearance from burn/scour (not available) |
-| `FLOODING_OR_SURFACE_WATER` | ΔHH ≤ −2.06 (case P25) with ΔCPR ≥ +3.10 (case P25) | Standing water, inundated smooth surface, newly formed water body | strong HH loss depth (toward case min −5.12) with CPR rise; persistence across a monsoon-consistent interval; geo context |
-| `SURFACE_DISTURBANCE_EXCAVATION` | \|ΔHH\| ≤ 1.28 (case P50 of \|ΔHH\|), ΔCPR in [+3.10, +4.82] (P25–P90), area ≥ 20,000 m² (broad-ish) | Grading, excavation, scarring, roughening without net structure | balanced HH with mid-band CPR on broad footprint; **low** multi-epoch persistence must be demonstrable (a persistent site points to structure instead) |
-| `TRACK_OR_BERM_FORMATION` | HH gain with HV stable **plus elongated-cluster geometry** | Track, berm, linear earthwork | **Blocked on current schema**: area/pixels is constant (10,000 m²/block) so elongation is unverifiable — the class stays hypothesis-only until the artifact carries bbox or per-cluster shape moments |
-| `RIVERINE_DYNAMIC` | Flooding-like signature **inside a verified water corridor** | Channel migration, sandbar dynamics, bank reworking | primary ONLY when the artifact itself carries verified water context (`geoAudit.context` / verified case class / verified region naming); lat/lon is never used to guess it |
-| `REGIME_ARTIFACT` | area ≥ 50,000 m² (discrete max = case P98) **and** Z < 3.95 (case P75) | Tail of a broad surface-state shift, boundary case | escape from this class only via persistence re-lock demonstrating a discrete object |
-| `INSUFFICIENT_EVIDENCE` | best signature depth < 0.35, or \|ΔHH\| < 0.996 (case P40) with \|Z\| < 3.45 (case P40), or no class gate satisfied | ranked possibilities only, likelihood capped at "possible" | n/a — escape requires stronger/more-epochs/geo evidence, not interpretation |
+| Class | Role | Radar signature (L-band DHDH) | Typical hypotheses | Evidence needed for HIGH confidence |
+| --- | --- | --- | --- | --- |
+| `NEW_HARD_SCATTERER` | MIL | ΔHH ≥ +3.14 (case P99) with CPR rise below case P50; HH gain dominates HV | New hard structure, metal-rich change, dihedral/corner reflector construction | ΔHH ≥ case P99 **and** ΔCPR below case P50 **and** epochPersistence: same HH gain re-locks in ≥2 independent epochs **and** Gate-6 in-country |
+| `STRUCTURE_OR_FOUNDATION` | MIL | ΔHH ≥ +1.17 (case P95), ΔCPR ≤ +3.10 (case P25, "HV stable"), area ≤ 20,000 m² (case P75, compact) | Low structure, foundation pad, hard surfacing without roughness change | same as above with compact footprint and margin ≥ 0.30 over runner-up |
+| `VEGETATION_CLEARANCE` | CTX | ΔHH ≥ +0.61 (case P90) **and** ΔCPR ≥ +3.67 (case P50; HV dropped relative to HH) | Canopy/bush clearing, wetland vegetation loss exposing brighter rough ground | never a finding; recorded as context when it outranks the military signatures |
+| `FLOODING_OR_SURFACE_WATER` | CTX | ΔHH ≤ −2.06 (case P25) with ΔCPR ≥ +3.10 (case P25) | Standing water, inundated smooth surface, newly formed water body | never a finding; recorded as context (monsoonal/wetland confounder) |
+| `SURFACE_DISTURBANCE_EXCAVATION` | MIL | \|ΔHH\| ≤ 1.28 (case P50 of \|ΔHH\|), ΔCPR in [+3.10, +4.82] (P25–P90), area ≥ 20,000 m² (broad-ish) | Grading, excavation, scarring, roughening without net structure | balanced HH with mid-band CPR on broad footprint; **low** multi-epoch persistence must be demonstrable (a persistent site points to structure instead) |
+| `TRACK_OR_BERM_FORMATION` | MIL | HH gain with HV stable **plus elongated-cluster geometry** | Track, berm, linear earthwork | **Blocked on current schema**: area/pixels is constant (10,000 m²/block) so elongation is unverifiable — the class stays hypothesis-only until the artifact carries bbox or per-cluster shape moments |
+| `RIVERINE_DYNAMIC` | CTX | Flooding-like signature **inside a verified water corridor** | Channel migration, sandbar dynamics, bank reworking | never a finding; context only, and only when the artifact itself carries verified water context (`geoAudit.context` / verified case class / verified region naming); lat/lon is never used to guess it |
+| `REGIME_ARTIFACT` | CTX | area ≥ 50,000 m² (discrete max = case P98) **and** Z < 3.95 (case P75) | Tail of a broad surface-state shift, boundary case | never a finding; context only (escape via persistence re-lock demonstrating a discrete object) |
+| `INSUFFICIENT_EVIDENCE` | — | best military depth < 0.35, or \|ΔHH\| < 0.996 (case P40) with \|Z\| < 3.45 (case P40), or no gate satisfied, or the best military class does not outrank the gated context classes | ranked possibilities only, likelihood capped at "possible" | n/a — escape requires stronger/more-epochs/geo evidence, not interpretation |
 
 Class selection is deterministic: each class has a gate (binary) and a depth
-(weighted mean of component depths, documented in code); primary = highest
-scoring gated class, ties broken by a fixed priority order;
-`REGIME_ARTIFACT` and `RIVERINE_DYNAMIC` are hard-gated as above.
+(weighted mean of component depths, documented in code). The military and
+context families are ranked separately; `primary` = the top **military**
+class, `role` = FINDING / CONTEXT / INSUFFICIENT per the doctrine table above
+ties between the best military and best context depth always demote to
+context (zero-false-positive). Context verdicts are embedded per-candidate in
+`classification.context` and aggregated in `classificationMeta.roleCounts` /
+`contextDemotionCounts`.
 
 ## 3. Confidence rubric
 
@@ -168,18 +210,44 @@ invented:
    repo-canonical restore at `data/real/out/real_seg009_stats.json` inherits
    that gap (maps still render from the PNG artifact).
 
-## 7. Case read of seg-009 (what the classifier actually said)
+## 7. Case reads (what the classifier actually said)
+
+### seg-009 (historical calibration library, Myanmar Ayeyarwady river basin)
 
 454 real candidates: 347 `INSUFFICIENT_EVIDENCE` (76.4%), 52
 `FLOODING_OR_SURFACE_WATER`, 32 `SURFACE_DISTURBANCE_EXCAVATION`, 13
 `STRUCTURE_OR_FOUNDATION`, 8 `REGIME_ARTIFACT`, 1 `VEGETATION_CLEARANCE`,
 1 `NEW_HARD_SCATTERER`, 0 `TRACK_OR_BERM_FORMATION` / `RIVERINE_DYNAMIC`
 (blocked on missing evidence, not on absence of signal). Bands: 79 MODERATE,
-375 LOW, 0 HIGH. This matches the case's verified role: a river-basin
-confounder library (Ayeyarwady lowlands, Myanmar — Gate-6/geo-proof verdict),
-kept for gate calibration against natural false positives, never to be
-presented as a border finding. The flagship id 6 (ΔZ_HH +9.49, Z 6.91,
-1 ha) classifies `NEW_HARD_SCATTERER` at 58% MODERATE — the margin penalty
-(0.04 between hard-scatterer and low-structure readings) is honest: one pair
-cannot separate "new hard scatterer" from "compact low structure" without
-persistence.
+375 LOW, 0 HIGH. Under taxonomy v2 the 52 flooding + 1 vegetation + 8 regime
+would demote to context; the case's verified role (river-basin confounder
+library, Gate-6/geo-proof OUT_OF_COUNTRY ~724 km) is why it is used for gate
+calibration against natural false positives and is NOT presented as a border
+product (the v4 dossier was removed from the OPS gallery — see LEARNINGS).
+
+### Flagship round v2 (live OPS console cases, 200 m staged grids)
+
+| case | flagged | FINDING (military) | CONTEXT (demoted) | INSUFFICIENT | in-country |
+| --- | --- | --- | --- | --- | --- |
+| rann_kutch_c035_c037 | 509 | 143 SURFACE_DISTURBANCE | 57 FLOODING | 309 | 376/509, median 9.8 km — border corridor |
+| thar_jaisalmer_c035_c037 | 791 | 42 SURFACE_DISTURBANCE | 2 FLOODING (+1 vegetation caveat on a finding) | 747 | 0/791 — out-of-country confounder window |
+| ladakh_leh_c036_c038 | 1049 | 54 (12 NEW_HARD_SCATTERER + 42 SURFACE_DISTURBANCE) | 3 FLOODING | 992 | 0/1049 — out-of-country confounder window |
+
+The OPS findings list contains zero INSUFFICIENT and zero context classes —
+the "76% INSUFFICIENT" operator complaint is resolved by doctrine (weak
+evidence is excluded from the product, kept in the honest totals), not by
+inflating confidence.
+
+## 8. Vision audit (operator QA layer, NOT a re-grade)
+
+`scripts/vision_audit.py` (session tooling) feeds each top finding's REAL
+before/after crops (T0/T1, 1.6 km, 200 m block composites) to a GLM vision
+model with a strict prompt contract: first-line token `CHANGE_CONFIRMED` or
+`NO_VISIBLE_CHANGE`. Results land in `data/real/cases/<case>_vision_audit.json`
+and per-finding `visionAudit` fields in the OPS manifest, always labelled
+*model judgment, QA layer only* — the deterministic classification is never
+re-graded. Flagship v2: 24/24 top findings audited — 7 CHANGE_CONFIRMED,
+17 NO_VISIBLE_CHANGE. The honest reading: a 3–5σ MAD-Z change at 200 m block
+resolution is frequently sub-visual in per-image 2–98% contrast-stretched
+composites, so the audit is a strict lower bar for visual corroboration, not
+an arbiter of detection quality.

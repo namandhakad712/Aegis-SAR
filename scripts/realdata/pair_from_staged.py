@@ -415,7 +415,12 @@ def main() -> None:
         classified = cl.classify_stats(stats)
         stats["classificationMeta"] = classified.get("classificationMeta")
         stats["flaggedClusters"] = classified["flaggedClusters"]
-        print("classification:", {k: v for k, v in (classified.get("classificationMeta", {}).get("classCounts", {}) or {}).items()})
+        stats["militaryFindingCount"] = classified.get("militaryFindingCount", 0)
+        clusters = stats["flaggedClusters"]  # keep the local view classified
+        print("classification:",
+              {k: v for k, v in (classified.get("classificationMeta", {})
+                                 .get("militaryClassCounts", {}) or {}).items()},
+              "| roles:", classified.get("classificationMeta", {}).get("roleCounts"))
     except Exception as e:
         print("CLASSIFY WARNING:", type(e).__name__, str(e)[:200])
 
@@ -466,7 +471,17 @@ def main() -> None:
     plt.close(fig)
     artifacts["dz_map.png"] = "ΔZstruct findings map, lime candidate markers, 200 m blocks"
 
-    for c in clusters[:8]:
+    # crop selection (taxonomy v2): military FINDINGS first — ranked by
+    # confidencePct then |Zstruct|; falls back to raw Z-struct order only if
+    # a case produced no military finding at all.
+    mil = [c for c in clusters
+           if (c.get("classification") or {}).get("role") == "FINDING"]
+    mil.sort(key=lambda c: (-(c["classification"].get("confidencePct") or 0),
+                            -abs(c.get("mean_Zstruct_std") or 0)))
+    crop_queue = (mil or clusters)[:8]
+    print(f"crop queue: {len(mil)} military findings -> crops for "
+          f"{[c['id'] for c in crop_queue]}")
+    for c in crop_queue:
         row = (c["y_km"] * 1000.0) / block_m + (nb_r - 1)
         col = (c["x_km"] * 1000.0) / block_m
         for tag, (hh, hv, cp) in (("t0", (F["w_hh0"], F["w_hv0"], F["w_cp0"])),

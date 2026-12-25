@@ -527,3 +527,56 @@
     the INDIA_MYANMAR_EAST tasking-extent center is 25.8 km inside Myanmar —
     tasking boxes that straddle the border must be labeled as such, never
     read as Indian territory.
+53. **Military-4 taxonomy v2 (operator directive, 2026-12-25)**: "only produce
+    military-activity findings" is implemented as a role system, not as class
+    deletion. `classify.py` v2.0.0 still computes all 8 physical signatures
+    (the water physics is real demotion evidence), but `primary` can only be
+    a military class or INSUFFICIENT_EVIDENCE, and a military FINDING must
+    outrank every gated context class — **ties demote** (zero-false-positive
+    is worth more than recall). Numbers: 2,349 flagged → 239 FINDING /
+    62 CONTEXT (all FLOODING) / 2,048 INSUFFICIENT; the OPS findings list now
+    contains ZERO INSUFFICIENT — the "76% INSUFFICIENT" complaint is resolved
+    by doctrine (exclude weak evidence from the product, keep the honest
+    totals in `roleCounts`), never by inflating confidence.
+54. **Deployed ≠ wired — three latent bugs in the v5 OPS console** (all found
+    by the 2026-12-25 QA pass, all silent failures in the deployed console):
+    (a) the finding swipe read `renders.crops[fid]` while the manifest stores
+    crops at `findings[].crops` — the console had NEVER shown a single real
+    per-finding crop, always the case-level composite fallback;
+    (b) `browseHtml` passed the browse ENTRY OBJECT to `assetUrl` →
+    `src="../[object Object]"` → 404 → every ASF strip rendered as ARTIFECT
+    MISSING (the error handler hid the root cause);
+    (c) `.s-name`/`.s-counts`/`.c-id`/`.c-meta` were inline spans concatenated
+    with no whitespace — sector names and counts ran together
+    ("ALL SECTORS1,868"). Lesson: a page that "renders" is not a page that
+    works — wire-level QA (click a finding, load a crop, load a browse) is
+    mandatory before any deploy claim, and error-handler UI
+    ("ARTIFACT MISSING") must surface the failing URL to make (b) debuggable.
+55. **Vision audit is a strict lower bar, and that is fine**: 24/24 top
+    military findings audited by a GLM vision model on REAL T0/T1 crops —
+    7 CHANGE_CONFIRMED, 17 NO_VISIBLE_CHANGE. A 3–5σ MAD-Z change at 200 m
+    block resolution is frequently sub-visual when each crop is independently
+    2–98% contrast-stretched, so the audit is corroboration, not arbitration:
+    the deterministic classification is never re-graded, the model verdict
+    rides along as `visionAudit` with an explicit model-judgment disclaimer.
+    Also: run audits SEQUENTIALLY with retry/backoff — two parallel `z-ai
+    vision` streams 429 immediately (the resume-with-cache pattern in
+    `scripts/vision_audit.py` recovered all 24 verdicts after rate limiting).
+56. **Archive hygiene is product hygiene**: the v4 Evidence Archive (a
+    Myanmar Ayeyarwady river-basin dossier) was the site ROOT for a
+    military-activity product — removed from `gallery/` and preserved on the
+    `legacy-archive` branch; the root is now a lean military landing →
+    `/ops/`. Also removed in the same sweep: `scripts/realdata/__pycache__`
+    (was committed) and a README that described an engine/web/swarm tree that
+    does not exist in this repo (fabricated capability claims — rewritten to
+    describe only verifiable, reproducible facts).
+
+57. **Tool-output sanitization can fabricate "corruption"**: the sandbox
+    display layer eats `[m` sequences (ANSI-reset-shaped fragments), so a
+    perfectly valid CI trigger `branches: [main]` DISPLAYED as
+    `branches: ain]`. A "fix" was applied to a file that was never broken
+    (caught by re-reading the file through `git diff`, which showed no
+    change, plus a controlled `printf 'A[main]B'` → `Aain]B` reproduction).
+    Rule: never edit a "corrupted" string that you only ever saw through
+    tool output — re-verify with `git diff` / a hash / a second independent
+    read before concluding the file is damaged.

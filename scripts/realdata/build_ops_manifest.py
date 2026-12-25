@@ -4,6 +4,13 @@
 asset into gallery/assets/ (the gh-pages tree). Idempotent — rerun when new
 cases land. Every path/number comes from real artifacts; nothing invented.
 
+TAXONOMY v2 (military-4 doctrine): the manifest `findings` list carries ONLY
+military FINDING-role candidates (NEW_HARD_SCATTERER / STRUCTURE_OR_FOUNDATION
+/ SURFACE_DISTURBANCE_EXCAVATION / TRACK_OR_BERM_FORMATION). Water, vegetation,
+riverine and regime signatures are demoted by classify.py to context and never
+appear as findings — the case-level `roleCounts` / `contextDemotionCounts`
+keep the honest totals.
+
 Contract (implemented by gallery/ops/js/ops.js):
 window.AEGIS_RENDERS = { version, generatedUtc, cases: [...] }
 Case render URLs are gallery-root-relative (ops.js prefixes ../ from /ops/).
@@ -57,8 +64,16 @@ def main() -> None:
 
         g0 = parse_granule(stats["t0"]["granuleId"])
         g1 = parse_granule(stats["t1"]["granuleId"])
+        cmeta = stats.get("classificationMeta") or {}
+        # operator vision audit (model judgment on real crops — QA layer only)
+        vpath = f"{CASES}/{case_id}_vision_audit.json"
+        vaudit = json.load(open(vpath)) if os.path.exists(vpath) else None
+        vmap = {r["id"]: r for r in (vaudit or {}).get("results", [])}
         findings = []
         for c in stats.get("flaggedClusters", []):
+            cl = c.get("classification") or {}
+            if cl.get("role") != "FINDING":
+                continue  # military-4 doctrine: FINDING role only
             audits = {a["id"]: a for a in stats.get("geoAudit", {}).get("clusters", [])}
             au = audits.get(c["id"], {})
             crops = {}
@@ -78,18 +93,28 @@ def main() -> None:
                 "geo": {"inCountry": au.get("inCountry"),
                         "nearestBorderKm": au.get("nearestBorder_km")},
                 "epochPresence": stats.get("epochPresence", {}).get("candidates", {}).get(str(c["id"]), {}),
-                "classification": c.get("classification", {"primary": "UNCLASSIFIED",
-                                                           "confidence": "NONE",
-                                                           "confidencePct": 0,
-                                                           "hypotheses": []}),
+                "classification": cl if cl else {"primary": "UNCLASSIFIED",
+                                                 "role": "INSUFFICIENT",
+                                                 "confidence": "NONE",
+                                                 "confidencePct": 0,
+                                                 "hypotheses": []},
                 "crops": crops,
+                "visionAudit": ({"verdict": v["verdict"], "reason": v.get("reason")}
+                                if (v := vmap.get(c["id"])) else None),
             })
+        # findings ranked by classification confidence, then structural Z
+        findings.sort(key=lambda f: (-(f["classification"].get("confidencePct") or 0),
+                                     -abs(f.get("zStruct") or 0)))
         zone = rman.get("zone") or case_id.split("_")[0]
         browse = {}
         for e in browse_src.get("zones", {}).get(zone, []):
+            src_jpg = f"{BROWSE_SITE}/{zone}_c{e['cycle']}.jpg"
             p = f"assets/browse/{zone}_c{e['cycle']}.jpg"
-            if os.path.exists(f"{GALLERY}/{p}"):
-                shutil.copy2(f"{BROWSE_SITE}/{zone}_c{e['cycle']}.jpg", f"{GALLERY}/{p}")
+            # v2 fix: gate on the SOURCE existence (the old check gated on the
+            # destination, so a clean tree never copied the strips at all)
+            if os.path.exists(src_jpg):
+                os.makedirs(f"{ASSETS}/browse", exist_ok=True)
+                shutil.copy2(src_jpg, f"{GALLERY}/{p}")
                 browse[str(e["cycle"])] = {
                     "url": p, "date": e["date"], "granuleId": e["granuleId"],
                     "source": "REAL ASF BROWSE — strip quicklook, NOT an AEGIS detection"}
@@ -106,7 +131,20 @@ def main() -> None:
             "windowCorridorBlocks": stats.get("window", {}).get("corridorBlocks"),
             "flaggedCount": stats.get("flaggedCount"),
             "flaggedAreaTotalM2": stats.get("flaggedAreaTotal_m2"),
+            "militaryFindingCount": stats.get("militaryFindingCount", len(findings)),
+            "classHistogram": cmeta.get("militaryClassCounts") or {},
+            "roleCounts": cmeta.get("roleCounts") or {},
+            "contextDemotionCounts": cmeta.get("contextDemotionCounts") or {},
             "regimeSeparation": stats.get("regimeSeparation"),
+            "visionAuditSummary": ({
+                "findingsAudited": (vaudit or {}).get("audit", {}).get("findingsAudited"),
+                "changeConfirmed": sum(1 for r in (vaudit or {}).get("results", [])
+                                        if r.get("verdict") == "CHANGE_CONFIRMED"),
+                "noVisibleChange": sum(1 for r in (vaudit or {}).get("results", [])
+                                        if r.get("verdict") == "NO_VISIBLE_CHANGE"),
+                "disclaimer": "GLM vision model judgment on REAL before/after crops; QA layer "
+                              "only — the deterministic classification is never re-graded",
+            } if vaudit else None),
             "findings": findings,
             "renders": {
                 "hhT0": f"assets/renders/{case_id}/hh_t0.png",
@@ -131,19 +169,31 @@ def main() -> None:
                 "granuleT1": stats["t1"]["granuleId"],
             },
         })
-        print(f"case {case_id}: {len(findings)} findings, zone {zone}")
+        print(f"case {case_id}: {len(findings)} military findings / "
+              f"{stats.get('flaggedCount')} flagged, zone {zone}")
 
     payload = {
-        "version": "v5-real-1",
+        "version": "v5-real-2",
         "generatedUtc": __import__("datetime").datetime.utcnow().isoformat() + "Z",
         "mission": {
             "platform": "AEGIS-SAR OPS",
             "sensor": "NASA-ISRO NISAR L-band GCOV (ASF distribution)",
             "collection": "NISAR_L2_GCOV_V1 · C3622241360-ASF",
             "crid": "P05036",
+            "taxonomy": {
+                "militaryPrimary": ["NEW_HARD_SCATTERER", "STRUCTURE_OR_FOUNDATION",
+                                    "SURFACE_DISTURBANCE_EXCAVATION", "TRACK_OR_BERM_FORMATION"],
+                "contextOnly": ["VEGETATION_CLEARANCE", "FLOODING_OR_SURFACE_WATER",
+                                "RIVERINE_DYNAMIC", "REGIME_ARTIFACT"],
+                "doctrine": ("findings list military-activity candidates only; water, "
+                             "vegetation, river and regime signatures are demoted to "
+                             "context by the deterministic classifier (Gate-7 v2) and "
+                             "never reported as findings"),
+            },
             "honesty": "every value from real HDF5 pixels or the live CMR catalog; "
                        "missing fields render as '—'; S-band (Bhoonidhi) is DNS-geo-gated "
-                       "from non-India egress and is reported unreachable, never faked",
+                       "from non-India egress and is reported unreachable, never faked; "
+                       "visionAudit fields are model judgment on real crops, flagged as such",
         },
         "cases": cases,
     }

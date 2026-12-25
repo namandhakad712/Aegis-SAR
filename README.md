@@ -1,55 +1,72 @@
-# AEGIS-SAR v5 — Sovereign Agentic OS for L-Band SAR Intelligence
+# AEGIS-SAR — FOPEN Border SAR Tip-and-Cue
 
-**Live workstation:** https://namandhakad712.github.io/Aegis-SAR/
-**Old v4 tree (archived):** branch `legacy-archive`
+**Live product:** https://namandhakad712.github.io/Aegis-SAR/ (military-4
+OPS console + landing)
+**Old v4 archive (water-basin dossiers, retired):** branch `legacy-archive`
 
-AEGIS-SAR v5 is a three-plane sovereign system for detecting and validating
-man-made change from real NISAR L-band SAR, built for non-technical commanders
-and adversarially audited by design:
+AEGIS-SAR detects **military-activity change** from real NASA-ISRO NISAR
+L-band GCOV products (ASF distribution) over Indian border corridors, with a
+zero-fabrication evidence doctrine: every number in every product comes from
+real HDF5 pixels or the live CMR catalog, or renders as an honest empty state.
 
-```text
-PLANE 1  Harness-native sovereign swarm (AGENTS.md + state/ + role cards)
-PLANE 2  Deterministic physics engine (engine/ — Python 3.12, zero ML, zero LLM)
-PLANE 3  Commander-grade 3D tactical UI (web/ — Vite + React 19 + MapLibre 3D)
-```
+## What the platform actually is
 
-## What is verified green right now
+| Plane | Contents |
+|---|---|
+| **Real-data staged pipeline** | `scripts/realdata/` — CMR hunt → pair picking → staged full-frame processing (4.4–7 GiB granules staged one at a time into 200 m block grids) → pair physics (annulus detrend + MAD-Z + ΔZstruct clustering) → Gate-6 geofence → deterministic Gate-7 military-4 classifier → render stack → OPS manifest |
+| **OPS console (deployed product)** | `gallery/` — static, dependency-light (Leaflet + vanilla JS; three.js lazy) map-centric analyst workstation: 12 border sectors, case dossiers, per-finding before/after crops, HH/HV/composite/ΔZ views, 3D radar relief, honest provenance |
+| **Next.js workstation + Python engine (repo app)** | `src/`, `py-aegis/` — the v3 interactive workstation (scenario engine, runs service, export) and the RFI/fusion research modules; CI-tested, not the deployed product |
+
+## Verified capability (everything below is reproducible from this repo)
 
 | Capability | Proof |
 |---|---|
-| Deterministic 10-20 m windowed SAR physics (DHDH/QPDH mode-aware, annulus detrend + MAD Z with scale floor, interior-masked clustering, Gates 0-7, geofence vs golden geoBoundaries ADM0, GUNW coherence + fail-closed persistence doctrine) | `python3 -m engine.cli selftest` → 13/13 ALL GREEN; `python3 -m pytest engine/tests -q` → 12 passed, 2 credential-blocked skips |
-| Per-cluster Gate 3 doctrine: a two-epoch pair without GUNW abstains EVERYTHING; re-lock evidence is granted per cluster, never run-level | selftest `pipeline_no_gunw` (0 alerts, fail-closed) + `pipeline_with_gunw` (exactly 1 HARDENED_PAD) |
-| 3D tactical workstation: full-bleed MapLibre 3D terrain globe, Three.js confidence beacons, GSAP fly-to, sector pills, 4D timeline dock, 3-tab case drawer (plain-English brief / before-after swipe / physics audit), honest AWAITING INTEL state | `cd web && npm run build && npm test` → build + vitest 13/13; browser QA 1440/1280/375 px, zero console errors, zero overflow |
-| Anti-cheat machinery: SHA-256 receipt oracle, golden-test hash lock, secret firewall, zero-synthetic-in-prod manifest audit | `python3 scripts/verify_receipt.py --task T1-ENGINE` (re-runs tests independently) — all receipts PASS |
-| 10-role swarm charters compiled to Claude Code + Codex harness cards (zero drift) | `python3 swarm/compile_harnesses.py --check` |
-| CI + deploy: build, unit contract tests, force-push dist to gh-pages | `.github/workflows/deploy-site.yml` |
-| Orbital tasking: Gate-0 CMR hunt with GUNW-first pairing | `state/scout/scout_hunt.json` — 27 GUNW-validated runnable pairs over public benchmark AOIs, zero bytes wasted |
+| Staged full-frame pair engine on REAL granules | `data/real/staged/*.npz` (6 staged epochs, committed) → `python3 scripts/realdata/pair_from_staged.py --t0 … --t1 …` (offline, no re-download) |
+| Military-4 taxonomy, zero water/vegetation/riverine findings | `scripts/realdata/classify.py` (Gate-7 v2.0.0) — `--selfcheck` green on all 3 cases; `docs/CLASSIFICATION.md` |
+| Flagship round: 3 border-corridor cases, 239 military findings | `data/real/cases/*_stats.json` + live OPS console — rann_kutch (143 SURFACE_DISTURBANCE, 376/509 in-country, median 9.8 km from boundary), thar (42), ladakh (12 NEW_HARD_SCATTERER + 42) |
+| Gate-6 geofence: geoBoundaries IND ADM0, per-cluster verdict | `scripts/realdata/render_stack.py::geofence_audit` + `data/real/audit/` (sha256-provenance boundary) |
+| Operator vision audit (model QA, never a re-grade) | `data/real/cases/*_vision_audit.json` — 24/24 top findings audited, 7 CHANGE_CONFIRMED / 17 NO_VISIBLE_CHANGE, disclaimers embedded |
+| 12-zone live-CMR border inventory (1,868 granules) | `data/real/border_sweep_v4/` + `gallery/data/sweep_layers.js` (sweep v4, self-checked) |
+| Honest confounder labeling | thar/ladakh windows are labeled OUT-OF-COUNTRY RIVERINE/REGIONAL CONFOUNDER (0/791, 0/1049 in-country) — never presented as border findings |
+| App test suite | `npm test` (vitest), `npm run smoke`; CI: `.github/workflows/ci.yml` |
 
-## Current honest status: AWAITING INTEL
+## Military-4 taxonomy (operator directive)
 
-The live console intentionally renders **zero synthetic intelligence**
-(Constitution Law 2). Real NISAR granule runs are staged and ready
-(`scripts/ops_data_run.py`) but **blocked on B-001** — the Earthdata JWT was
-destroyed by a sandbox wipe mid-campaign and must be re-issued by the operator.
-See `state/BLOCKERS.md` for the exact two-command resume path.
+Findings are limited to **NEW_HARD_SCATTERER · STRUCTURE_OR_FOUNDATION ·
+SURFACE_DISTURBANCE_EXCAVATION · TRACK_OR_BERM_FORMATION**. Water,
+vegetation, riverine and regime signatures are computed (real physics) but
+demoted to `classification.context` — they can never appear as findings. A
+military FINDING must pass its class gate, outrank every gated context class
+(ties demote), clear the 0.35 depth floor and the weak-magnitude gate. Full
+doctrine, thresholds and per-case reads: `docs/CLASSIFICATION.md`.
 
-The public benchmark watchlist (civilian dual-use construction proxies + three
-negative-control confounder zones) lives in `config/aois/public_benchmarks.geojson`.
-Surveillance targeting of active military facilities is forbidden in this
-repository (Law 5, OPSEC dual-profile).
-
-## Operating the system
+## Operating the pipeline
 
 ```bash
-# boot any vision-capable agent harness (Claude Code / Codex CLI) at repo root:
-#   it reads AGENTS.md + state/STATE.json, picks ONE ticket, and runs.
-
-# autonomous loop:
-./scripts/ralph_loop.sh --harness claude --mode sprint --max-iters 25
-
-# completion oracle (the only "done" that counts):
-python3 scripts/verify_receipt.py --task <ticket_id>
+# 1) task/pair selection (live CMR) — already materialized:
+#    data/real/pick/{thar_jaisalmer,ladakh_leh,rann_kutch}_plan.json
+# 2) staged round (downloads 4.4-7 GiB granules one at a time, stages to npz):
+bash scripts/realdata/run_staged_round.sh          # thar → ladakh → rann
+# 3) pair engine per case (offline once staged):
+python3 scripts/realdata/pair_from_staged.py \
+  --t0 data/real/staged/rann_kutch_c035.npz --t1 data/real/staged/rann_kutch_c037.npz \
+  --case-id rann_kutch_c035_c037 --zone rann_kutch
+# 4) OPS manifest + gallery assets:
+python3 scripts/realdata/build_ops_manifest.py
+# 5) deploy gallery/ to gh-pages:
+bash scripts/realdata/deploy_ghpages.sh
 ```
 
-Full doctrine: `AGENTS.md` — the sovereign constitution.
-Ops detail: `docs/OPS_RUNBOOK.md`. Scars: `LEARNINGS.md`.
+New granule acquisition needs an Earthdata token (operator-issued); the
+committed staged grids allow the entire pair/classify/render/deploy chain to
+run offline.
+
+## Doctrine and scars
+
+- `AGENTS.md` — orchestrator contract (swarm roles, S0–S9 pipeline, red lines)
+- `LEARNINGS.md` — every scar that produced a rule in this repo
+- `docs/CLASSIFICATION.md` — the military-4 taxonomy, thresholds, case reads
+- `docs/PHYSICS.md`, `docs/API.md`, `docs/DEPLOYMENT.md` — engine contracts
+
+Operating domain: **open, civilian satellite data only.** Surveillance
+targeting of active military facilities is forbidden (OPSEC dual-profile).

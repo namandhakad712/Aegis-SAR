@@ -1,0 +1,123 @@
+{
+ "caseId": "rann_kutch_c035_c037",
+ "audit": {
+  "purpose": "operator QA of the top military findings' before/after crops",
+  "method": "GLM vision model judgment on REAL render crops (T0 vs T1); NOT ground truth; the deterministic classification is never re-graded by this audit",
+  "promptContract": "first-line token CHANGE_CONFIRMED | NO_VISIBLE_CHANGE",
+  "findingsAudited": 8
+ },
+ "results": [
+  {
+   "verdict": "CHANGE_CONFIRMED",
+   "reason": " The central red/orange high-backscatter anomaly persists at both epochs with modest changes in shape and extent (e.g., new yellow/orange blocks lower-center), consistent with an active disturbance site, though overall it reads as evolution of the same feature rather than a wholly new excavation.",
+   "model": "glm-5.3-flash",
+   "id": 265,
+   "lat": 27.76741,
+   "lon": 72.21203,
+   "classification": "SURFACE_DISTURBANCE_EXCAVATION",
+   "confidencePct": 66,
+   "geo": {
+    "inCountry": true,
+    "nearestBorderKm": 37.7
+   }
+  },
+  {
+   "verdict": "CHANGE_CONFIRMED",
+   "reason": " The warm orange/red/yellow cluster near the center-left is larger and brighter in IMAGE 2 than in IMAGE 1, with more saturated orange-red blocks, consistent with a visible change in backscatter signature.",
+   "model": "glm-5.3-flash",
+   "id": 364,
+   "lat": 27.8105,
+   "lon": 71.62487,
+   "classification": "SURFACE_DISTURBANCE_EXCAVATION",
+   "confidencePct": 66,
+   "geo": {
+    "inCountry": true,
+    "nearestBorderKm": 7.4
+   }
+  },
+  {
+   "verdict": "NO_VISIBLE_CHANGE",
+   "reason": " The two images show only scattered, spatially incoherent block-level color differences with no localized, contiguous brightness or texture anomaly that would indicate an excavation site.",
+   "model": "glm-5.3-flash",
+   "id": 603,
+   "lat": 27.88135,
+   "lon": 71.69359,
+   "classification": "SURFACE_DISTURBANCE_EXCAVATION",
+   "confidencePct": 65,
+   "geo": {
+    "inCountry": true,
+    "nearestBorderKm": 0.8
+   }
+  },
+  {
+   "verdict": "NO_VISIBLE_CHANGE",
+   "reason": " The two images show only scattered pixel-to-pixel color/brightness variations typical of speckle, with no spatially coherent brightening, darkening, or textural pattern indicating excavation.",
+   "model": "glm-5.3-flash",
+   "id": 172,
+   "lat": 27.72129,
+   "lon": 72.17824,
+   "classification": "SURFACE_DISTURBANCE_EXCAVATION",
+   "confidencePct": 65,
+   "geo": {
+    "inCountry": true,
+    "nearestBorderKm": 38.3
+   }
+  },
+  {
+   "verdict": "NO_VISIBLE_CHANGE",
+   "reason": " The two images show similarly mottled mixtures of blue, tan, red, and yellow blocks with no coherent region of altered brightness, color, or texture between epochs \u2014 any pixel differences look like speckle, not an excavation signature.",
+   "model": "glm-5.3-flash",
+   "id": 311,
+   "lat": 27.79461,
+   "lon": 71.79086,
+   "classification": "SURFACE_DISTURBANCE_EXCAVATION",
+   "confidencePct": 65,
+   "geo": {
+    "inCountry": true,
+    "nearestBorderKm": 13.3
+   }
+  },
+  {
+   "verdict": "CHANGE_CONFIRMED",
+   "reason": " The T1 image shows a broad shift toward tan/brown tones (higher HH) across the central and upper-right blocks where T0 was mostly blue/purple, along with expanded red/orange clusters mid-left \u2014 a visible brightness and color change consistent with surface disturbance.",
+   "model": "glm-5.3-flash",
+   "id": 127,
+   "lat": 27.69903,
+   "lon": 71.78842,
+   "classification": "SURFACE_DISTURBANCE_EXCAVATION",
+   "confidencePct": 65,
+   "geo": {
+    "inCountry": true,
+    "nearestBorderKm": 23.0
+   }
+  },
+  {
+   "verdict": "NO_VISIBLE_CHANGE",
+   "reason": " The two epochs show the same spatial pattern \u2014 bright yellow/green feature on the right, dark maroon blocks center-left, blue elsewhere \u2014 with only minor speckle-level variations, so no visible brightness, color, or texture change supports an excavation label.",
+   "model": "glm-5.3-flash",
+   "id": 623,
+   "lat": 27.88357,
+   "lon": 71.85203,
+   "classification": "SURFACE_DISTURBANCE_EXCAVATION",
+   "confidencePct": 65,
+   "geo": {
+    "inCountry": true,
+    "nearestBorderKm": 6.4
+   }
+  },
+  {
+   "verdict": "NO_VISIBLE_CHANGE",
+   "reason": "The two epochs are pixel-for-pixel nearly identical (same bright yellow/white cluster bottom-center, same orange-red blocks top-right), with only minor block-level brightness variation and no coherent new bare-soil/excavation signature.",
+   "model": "glm-5.3-flash",
+   "id": 314,
+   "lat": 27.78572,
+   "lon": 72.2004,
+   "classification": "SURFACE_DISTURBANCE_EXCAVATION",
+   "confidencePct": 62,
+   "geo": {
+    "inCountry": true,
+    "nearestBorderKm": 35.6
+   }
+  }
+ ]
+}

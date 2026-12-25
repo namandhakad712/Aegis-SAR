@@ -89,8 +89,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 }
 .sector:hover{background:var(--bg-surface)}
 .sector.on{border-left-color:var(--pair);background:var(--bg-raised)}
-.sector .s-name{font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1.35}
-.sector .s-counts{font-size:9.5px;color:var(--muted);letter-spacing:.03em;margin-top:2px}
+.sector .s-name{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1.35}
+.sector .s-counts{display:block;font-size:9.5px;color:var(--muted);letter-spacing:.03em;margin-top:2px}
 .sector .s-gf{display:inline-block;font-size:8.5px;letter-spacing:.06em;margin-left:6px;
   padding:1px 5px;border:1px solid var(--border);color:var(--muted);vertical-align:1px}
 .s-gf.out{color:var(--pend);border-color:rgba(250,204,21,.4)}
@@ -101,8 +101,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   border-left:3px solid transparent;cursor:pointer;color:var(--text);padding:8px 14px}
 .case-row:hover{background:var(--bg-surface)}
 .case-row.on{border-left-color:var(--conf);background:var(--bg-raised)}
-.case-row .c-id{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px}
-.case-row .c-meta{font-size:9.5px;color:var(--muted);margin-top:1px;letter-spacing:.02em}
+.case-row .c-id{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px}
+.case-row .c-meta{display:block;font-size:9.5px;color:var(--muted);margin-top:1px;letter-spacing:.02em;white-space:normal;word-break:break-word}
 .sb-empty{font-size:10px;color:var(--muted);padding:10px 14px;line-height:1.6}
 
 /* ---------- center: map column ---------- */

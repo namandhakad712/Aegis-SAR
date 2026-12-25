@@ -1,11 +1,29 @@
 #!/usr/bin/env python3
 """AEGIS-SAR deterministic classification layer (Gate-7: metric -> class + confidence + ranked hypotheses).
 
+TAXONOMY v2 — MILITARY-4 DOCTRINE (operator directive): the platform reports
+MILITARY-ACTIVITY findings only. `classification.primary` is ALWAYS one of
+
+    NEW_HARD_SCATTERER · STRUCTURE_OR_FOUNDATION
+    SURFACE_DISTURBANCE_EXCAVATION · TRACK_OR_BERM_FORMATION
+
+or INSUFFICIENT_EVIDENCE. Water / vegetation / riverine / regime signatures
+are demoted to `classification.context` and can never become a primary
+finding. Every candidate additionally carries `classification.role`:
+
+    FINDING       military class passed its gate, outranks every gated
+                  context class (ties demote — zero-false-positive), cleared
+                  the 0.35 depth floor and the weak-magnitude gate
+    CONTEXT       a non-military interpretation dominates the signature
+    INSUFFICIENT  evidence too weak / ambiguous for any military call
+
 Turns REAL NISAR L-band GCOV candidate metrics (per-candidate dHH / dCPR /
 Z-struct / area / geometry from process_pair.py, plus optional geoAudit and
 epochPresence) into:
 
-  * classification.primary        - one of the 9 taxonomy classes
+  * classification.primary        - military class or INSUFFICIENT_EVIDENCE
+  * classification.role           - FINDING / CONTEXT / INSUFFICIENT
+  * classification.context        - demoted non-military interpretation
   * classification.confidence     - LOW / MODERATE / HIGH + confidencePct (0-100)
   * classification.hypotheses     - 2-4 ranked interpretations with explicit,
                                     numeric reasoning from the candidate's OWN numbers
@@ -44,7 +62,7 @@ import json
 import os
 import re
 
-CLASSIFIER_VERSION = "1.0.0"
+CLASSIFIER_VERSION = "2.0.0"
 THRESHOLDS_SOURCE = ("seg-009 REAL distribution: 454 discrete candidates in "
                      "data/real/out/real_seg009_stats.json (NISAR L-band GCOV, "
                      "033->035, 24 d revisit); percentiles computed from the "
@@ -120,6 +138,33 @@ TAXONOMY_ORDER = [
 ]
 INSUFFICIENT = "INSUFFICIENT_EVIDENCE"
 TAXONOMY = set(TAXONOMY_ORDER) | {INSUFFICIENT}
+
+# ---------------------------------------------------------------------------
+# TAXONOMY v2 — MILITARY-4 DOCTRINE. The full 8-signature physics is still
+# computed for every candidate (the water/vegetation signatures are real
+# evidence, not noise), but the OUTPUT contract is military-only:
+#   primary  in MILITARY_ORDER or INSUFFICIENT_EVIDENCE — nothing else
+#   role     FINDING | CONTEXT | INSUFFICIENT
+#   context  {label, note} whenever a non-military class is the dominant
+#            interpretation (or gated alongside a FINDING, as a caveat)
+# A military FINDING requires: military gate passed, military depth strictly
+# greater than every gated context depth (ties demote — zero false positives),
+# depth >= 0.35, and the weak-magnitude gate cleared.
+# ---------------------------------------------------------------------------
+MILITARY_ORDER = [
+    "NEW_HARD_SCATTERER",
+    "STRUCTURE_OR_FOUNDATION",
+    "SURFACE_DISTURBANCE_EXCAVATION",
+    "TRACK_OR_BERM_FORMATION",
+]
+CONTEXT_ORDER = [
+    "VEGETATION_CLEARANCE",
+    "FLOODING_OR_SURFACE_WATER",
+    "RIVERINE_DYNAMIC",
+    "REGIME_ARTIFACT",
+]
+MILITARY = set(MILITARY_ORDER)
+CONTEXT_CLASSES = set(CONTEXT_ORDER)
 
 # Verified water-corridor context strings (Gate-6 extensions; a region/case
 # label is a factual claim — LEARNINGS #35 — so RIVERINE_DYNAMIC is primary
@@ -535,6 +580,8 @@ def classify_candidate(c: dict, ctx: dict) -> dict:
     if miss:
         return {
             "primary": INSUFFICIENT,
+            "role": "INSUFFICIENT",
+            "context": None,
             "confidence": "LOW",
             "confidencePct": 0,
             "confidenceCaps": ["required metric fields missing: " + ", ".join(miss)],
@@ -565,24 +612,47 @@ def classify_candidate(c: dict, ctx: dict) -> dict:
     best, second = ranked[0], ranked[1]
     margin = round(scores[best] - scores[second], 4)
 
-    # 2) hard gates
-    caps, primary = [], best
-    if scores["REGIME_ARTIFACT"] > 0:
-        primary = "REGIME_ARTIFACT"
-        caps.append("hard gate: footprint at the 50,000 m2 discrete/regime boundary with Z below case P75 -> REGIME_ARTIFACT")
-    if primary == best and scores[best] <= 0.0:
-        primary = INSUFFICIENT
-        caps.append("no taxonomy class gate satisfied")
+    # 2) military-4 doctrine: rank military and context signatures separately
+    mil_ranked = sorted((k for k in MILITARY_ORDER if scores[k] > 0),
+                        key=lambda k: (-scores[k], MILITARY_ORDER.index(k)))
+    ctx_ranked = sorted((k for k in CONTEXT_ORDER if scores[k] > 0),
+                        key=lambda k: (-scores[k], CONTEXT_ORDER.index(k)))
+    best_mil = mil_ranked[0] if mil_ranked else None
+    best_mil_score = scores[best_mil] if best_mil is not None else 0.0
+    best_ctx = ctx_ranked[0] if ctx_ranked else None
+    best_ctx_score = scores[best_ctx] if best_ctx is not None else 0.0
 
-    # 3) INSUFFICIENT_EVIDENCE gates
+    # 3) INSUFFICIENT_EVIDENCE magnitude gate (unchanged physics)
     weak_mag = (abs(c["mean_dHH_dB"]) < th["DHH_ABS_P40"]        # seg-009 P40 of |dHH|
                 and abs(c["mean_Zstruct_std"]) < th["Z_P40"])     # seg-009 P40 of Z
-    if primary != "REGIME_ARTIFACT" and (scores[best] < 0.35 or weak_mag):
-        primary = INSUFFICIENT
-        caps.append(("weak magnitude gate: |DeltaZ_HH| %.2f < P40 %.2f and |Zstruct| %.2f < P40 %.2f"
-                     % (abs(c["mean_dHH_dB"]), th["DHH_ABS_P40"], abs(c["mean_Zstruct_std"]), th["Z_P40"]))
-                    if weak_mag else
-                    f"best signature score {_fmt(scores[best])} < 0.35 depth floor")
+
+    caps, primary, role, context = [], INSUFFICIENT, "INSUFFICIENT", None
+    if best_mil is not None and best_mil_score > best_ctx_score:
+        # the military interpretation outranks every gated context class
+        primary = best_mil
+        if best_mil_score < 0.35 or weak_mag:
+            role = "INSUFFICIENT"
+            caps.append(("weak magnitude gate: |DeltaZ_HH| %.2f < P40 %.2f and |Zstruct| %.2f < P40 %.2f"
+                         % (abs(c["mean_dHH_dB"]), th["DHH_ABS_P40"], abs(c["mean_Zstruct_std"]), th["Z_P40"]))
+                        if weak_mag else
+                        f"military signature score {_fmt(best_mil_score)} < 0.35 depth floor")
+        else:
+            role = "FINDING"
+            if best_ctx is not None:
+                context = {"label": best_ctx, "note": CLASS_BASIS[best_ctx]}
+                caps.append(f"context caveat: {best_ctx} gate also satisfied (depth "
+                            f"{_fmt(best_ctx_score)}) but outranked by the military signature")
+    elif best_ctx is not None:
+        # context-dominant: a non-military interpretation is the strongest, or
+        # ties the military one — ties demote (zero-false-positive doctrine)
+        role = "CONTEXT"
+        context = {"label": best_ctx, "note": CLASS_BASIS[best_ctx]}
+        mil_note = (f"best military class {best_mil} depth {_fmt(best_mil_score)}"
+                    if best_mil is not None else "no military class gate satisfied")
+        caps.append(f"context demotion: {best_ctx} signature depth {_fmt(best_ctx_score)} >= "
+                    f"best military signature ({mil_note}) — reported as context, never a military finding")
+    else:
+        caps.append("no taxonomy class gate satisfied")
 
     # 4) evidence factors
     ev = {}
@@ -610,7 +680,7 @@ def classify_candidate(c: dict, ctx: dict) -> dict:
     # 5) honesty caps
     if primary == INSUFFICIENT:
         pct = min(pct, 40.0)
-        caps.append("cap 40: INSUFFICIENT_EVIDENCE verdicts never exceed LOW band")
+        caps.append("cap 40: non-FINDING verdicts (INSUFFICIENT / CONTEXT-demoted) never exceed LOW band")
     if ev["multi_epoch_persistence"][0] == 0.0:
         pct = min(pct, 68.0)
         caps.append("cap 68: no multi-epoch persistence evidence (single pair) — HIGH unreachable")
@@ -620,9 +690,9 @@ def classify_candidate(c: dict, ctx: dict) -> dict:
     pct = int(round(max(0.0, min(100.0, pct))))
     confidence = "HIGH" if pct >= 70 else ("MODERATE" if pct >= 45 else "LOW")
 
-    # 6) hypotheses: primary + runner-ups (+ water-context caveat when geo absent)
+    # 6) hypotheses — military first; context demotions explained; runners ranked
     hyps = []
-    if primary != INSUFFICIENT:
+    if role == "FINDING":
         gate, depth, note = notes[primary]
         persist_note = ("multi-epoch persistence not verifiable from this artifact (single pair)"
                         if not ctx["epoch_present"]
@@ -634,7 +704,8 @@ def classify_candidate(c: dict, ctx: dict) -> dict:
             "reasoning": f"{_metric_prefix(c, ctx)} {CLASS_BASIS[primary]}. "
                          f"Gate evidence: {note}. {persist_note}.",
         })
-        runners = [k for k in ranked[1:] if k != primary and scores[k] >= 0.25][:2]
+        runners = [k for k in ranked[1:]
+                   if k != primary and k not in CONTEXT_CLASSES and scores[k] >= 0.25][:2]
         for i, k in enumerate(runners, start=2):
             hyps.append({
                 "rank": i,
@@ -644,9 +715,18 @@ def classify_candidate(c: dict, ctx: dict) -> dict:
                              f"(signature depth {_fmt(scores[k])} vs {_fmt(scores[primary])}): "
                              f"{_counter_evidence(k, c, th, ctx)}.",
             })
+        if context is not None and len(hyps) < 4:
+            k = context["label"]
+            hyps.append({
+                "rank": len(hyps) + 1,
+                "label": k,
+                "likelihood": "possible",
+                "reasoning": f"{_metric_prefix(c, ctx)} {CLASS_BASIS[k]} — demoted to CONTEXT "
+                             f"(signature depth {_fmt(scores[k])} below the military depth "
+                             f"{_fmt(scores[primary])}); never a military finding.",
+            })
         # river corridor caveat: water-like signature but geo context unverifiable
-        if (primary != "RIVERINE_DYNAMIC" and not _has_water_context(ctx)
-                and len(hyps) < 4
+        if (context is None and len(hyps) < 4
                 and c["mean_dHH_dB"] <= th["DHH_SIGNED_P25"] and c["mean_dCPR_dB"] >= th["DCPR_P25"]):
             hyps.append({
                 "rank": len(hyps) + 1,
@@ -656,10 +736,30 @@ def classify_candidate(c: dict, ctx: dict) -> dict:
                              f"sandbar dynamics) cannot be verified from this artifact — no geoAudit "
                              f"context field; lat/lon never used to guess geography.",
             })
+    elif role == "CONTEXT":
+        k = context["label"]
+        gate, depth, note = notes[k]
+        hyps.append({
+            "rank": 1,
+            "label": k,
+            "likelihood": _likelihood(scores[k]),
+            "reasoning": f"{_metric_prefix(c, ctx)} {CLASS_BASIS[k]}. CONTEXT DEMOTION — "
+                         f"gate evidence: {note}. The military mission reports water / vegetation "
+                         f"/ river / regime signatures as context, never as findings.",
+        })
+        for i, mk in enumerate(mil_ranked[:2], start=2):
+            hyps.append({
+                "rank": i,
+                "label": mk,
+                "likelihood": "possible",
+                "reasoning": f"{_metric_prefix(c, ctx)} {CLASS_BASIS[mk]} — rejected as a finding: "
+                             f"military signature depth {_fmt(scores[mk])} does not exceed the "
+                             f"{k} context depth {_fmt(scores[k])} (zero-false-positive doctrine); "
+                             f"{_counter_evidence(mk, c, th, ctx)}.",
+            })
     else:
-        # INSUFFICIENT: still rank the least-unlikely interpretations, honestly capped
-        th_order = [k for k in TAXONOMY_ORDER
-                    if k not in ("TRACK_OR_BERM_FORMATION", "RIVERINE_DYNAMIC", "REGIME_ARTIFACT")]
+        # INSUFFICIENT: rank the least-unlikely MILITARY interpretations, honestly capped
+        th_order = [k for k in MILITARY_ORDER if k != "TRACK_OR_BERM_FORMATION"]
         affinity = {}
         for k in th_order:
             _gate, depth, _n = SIGNATURES[k](c, th)
@@ -689,6 +789,8 @@ def classify_candidate(c: dict, ctx: dict) -> dict:
 
     return {
         "primary": primary,
+        "role": role,
+        "context": context,
         "confidence": confidence,
         "confidencePct": pct,
         "confidenceCaps": caps,
@@ -710,6 +812,16 @@ def classify_stats(stats: dict) -> dict:
         "tool": "scripts/realdata/classify.py",
         "version": CLASSIFIER_VERSION,
         "deterministic": True,
+        "taxonomy": {
+            "primaryClasses": list(MILITARY_ORDER),
+            "contextClasses": list(CONTEXT_ORDER),
+            "doctrine": ("military-activity findings only: classification.primary is always a "
+                         "military class or INSUFFICIENT_EVIDENCE; water / vegetation / riverine "
+                         "/ regime signatures are demoted to classification.context and never "
+                         "promoted to a finding"),
+            "findingBar": ("military gate passed AND military depth > every gated context depth "
+                           "(ties demote) AND depth >= 0.35 AND weak-magnitude gate cleared"),
+        },
         "thresholdsSource": THRESHOLDS_SOURCE,
         "thresholds": THRESHOLDS,
         "evidenceFactors": dict(sorted(EVIDENCE_FACTORS.items(), key=lambda kv: -kv[1])),
@@ -732,6 +844,20 @@ def classify_stats(stats: dict) -> dict:
         classified += 1
     out["classificationMeta"] = meta
     out["classifiedCount"] = classified
+    role_counts, class_counts, ctx_counts = {}, {}, {}
+    for c in out.get("flaggedClusters", []):
+        cl = c.get("classification") or {}
+        r = cl.get("role")
+        role_counts[r] = role_counts.get(r, 0) + 1
+        if r == "FINDING":
+            class_counts[cl.get("primary")] = class_counts.get(cl.get("primary"), 0) + 1
+        lab = (cl.get("context") or {}).get("label")
+        if lab:
+            ctx_counts[lab] = ctx_counts.get(lab, 0) + 1
+    meta["roleCounts"] = role_counts
+    meta["militaryClassCounts"] = class_counts
+    meta["contextDemotionCounts"] = ctx_counts
+    out["militaryFindingCount"] = int(sum(class_counts.values()))
     return out
 
 
@@ -752,6 +878,18 @@ def selfcheck(stats: dict) -> list:
             continue
         if cl["primary"] not in TAXONOMY:
             problems.append(f"candidate {cid}: primary '{cl['primary']}' outside taxonomy")
+        if cl["primary"] not in MILITARY and cl["primary"] != INSUFFICIENT:
+            problems.append(f"candidate {cid}: primary '{cl['primary']}' is a context class — "
+                            "taxonomy v2 forbids context primaries")
+        role = cl.get("role")
+        if role not in ("FINDING", "CONTEXT", "INSUFFICIENT"):
+            problems.append(f"candidate {cid}: bad role '{role}'")
+        if role == "FINDING" and cl["primary"] == INSUFFICIENT:
+            problems.append(f"candidate {cid}: FINDING role with INSUFFICIENT primary")
+        if role == "CONTEXT":
+            lab = (cl.get("context") or {}).get("label")
+            if lab not in CONTEXT_CLASSES:
+                problems.append(f"candidate {cid}: CONTEXT role without valid context label ('{lab}')")
         if not (isinstance(cl["confidencePct"], int) and 0 <= cl["confidencePct"] <= 100):
             problems.append(f"candidate {cid}: confidencePct {cl['confidencePct']} outside [0,100]")
         if cl["confidence"] not in ("LOW", "MODERATE", "HIGH"):
@@ -776,13 +914,17 @@ def print_summary(stats: dict, top_n: int = 10) -> None:
     dist = {}
     for c in clusters:
         dist[c["classification"]["primary"]] = dist.get(c["classification"]["primary"], 0) + 1
+    role = {}
+    for c in clusters:
+        role[c["classification"]["role"]] = role.get(c["classification"]["role"], 0) + 1
     band = {}
     for c in clusters:
         band[c["classification"]["confidence"]] = band.get(c["classification"]["confidence"], 0) + 1
-    print(f"\nCLASS DISTRIBUTION (n={len(clusters)} real candidates)")
+    print(f"\nCLASS DISTRIBUTION (n={len(clusters)} real candidates, taxonomy v2 military-4)")
     for k in sorted(TAXONOMY, key=lambda x: -dist.get(x, 0)):
         if dist.get(k):
             print(f"  {k:<34} {dist[k]:>4}  ({100.0 * dist[k] / len(clusters):.1f}%)")
+    print("ROLE COUNTS:", role)
     print("CONFIDENCE BANDS:", {k: band[k] for k in ("HIGH", "MODERATE", "LOW") if k in band})
     print(f"\nTOP-{top_n} BY CONFIDENCE (vision-audit queue)")
     for c in sorted(clusters, key=lambda x: (-x["classification"]["confidencePct"],

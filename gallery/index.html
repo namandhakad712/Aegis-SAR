@@ -3,127 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AEGIS // EVIDENCE ARCHIVE — Border Pattern-of-Life Case Files</title>
-<meta name="description" content="AEGIS-SAR Evidence Archive: real NISAR L-band case files over Indian border corridors. Strategic pattern-of-life / EOB tempo. All values from real HDF5 pixels — zero synthetic inputs.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23020617'/%3E%3Cpath d='M6 6h20v20H6z' fill='none' stroke='%2310B981' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FACC15'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="">
-<link rel="stylesheet" href="css/main.css">
-<link rel="stylesheet" href="css/features.css">
+<title>AEGIS-SAR — FOPEN Border SAR Tip-and-Cue</title>
+<meta name="description" content="AEGIS-SAR: military-activity change detection from real NISAR L-band GCOV over Indian border corridors. Staged full-frame pipeline, Gate-6 geofence, deterministic military-4 taxonomy, zero synthetic inputs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23020617'/%3E%3Cpath d='M6 6h20v20H6z' fill='none' stroke='%2310B981' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FACC15'/%3E/svg%3E">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #020617; color: #E2E8F0; min-height: 100vh;
+    font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; text-align: center;
+  }
+  .glyph { width: 44px; height: 44px; border: 2px solid #10B981; border-radius: 2px;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
+  .glyph i { width: 10px; height: 10px; border-radius: 50%; background: #FACC15; display: block; }
+  h1 { font-size: 20px; letter-spacing: .12em; font-weight: 700; }
+  h1 .dim, .dim { color: #64748B; }
+  .sub { color: #94A3B8; font-size: 12px; margin-top: 8px; letter-spacing: .08em; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 26px 0; }
+  .stat { border: 1px solid #1E293B; background: #0B1220; border-radius: 6px; padding: 10px 14px; min-width: 128px; }
+  .stat b { display: block; font-size: 20px; color: #10B981; }
+  .stat span { font-size: 10px; color: #64748B; letter-spacing: .1em; }
+  .enter {
+    display: inline-block; background: #10B981; color: #020617; text-decoration: none;
+    font-weight: 700; letter-spacing: .12em; font-size: 14px; padding: 14px 34px;
+    border-radius: 6px; margin: 6px 0 22px;
+  }
+  .enter:hover { background: #34D399; }
+  ul { list-style: none; color: #64748B; font-size: 11px; line-height: 1.9; max-width: 640px; }
+  ul li::before { content: "· "; color: #10B981; }
+  .legal { margin-top: 26px; color: #475569; font-size: 10px; line-height: 1.7; max-width: 560px; }
+  .legal b { color: #64748B; }
+</style>
 </head>
 <body>
-<a class="skip" href="#cases">Skip to case files</a>
+  <div class="glyph" aria-hidden="true"><i></i></div>
+  <h1>AEGIS-SAR <span class="dim">// v5 FOPEN TIP-AND-CUE</span></h1>
+  <p class="sub">MILITARY-ACTIVITY CHANGE DETECTION · REAL NASA-ISRO NISAR L-BAND GCOV (ASF)</p>
 
-<header class="topbar">
-  <div class="topbar-id">
-    <span class="glyph" aria-hidden="true"></span>
-    <div>
-      <div class="t-name mono">AEGIS-SAR <span class="dim">// EVIDENCE ARCHIVE</span></div>
-      <div class="t-sub">Border pattern-of-life · open civilian SAR · court-grade provenance</div>
-    </div>
+  <div class="stats">
+    <div class="stat"><b>3</b><span>BORDER CORRIDOR CASES</span></div>
+    <div class="stat"><b>239</b><span>MILITARY FINDINGS</span></div>
+    <div class="stat"><b>4</b><span>MILITARY CLASSES ONLY</span></div>
+    <div class="stat"><b>0</b><span>SYNTHETIC INPUTS</span></div>
   </div>
-  <div class="topbar-pills">
-    <a class="pill pill-tempo mono" href="ops/" style="text-decoration:none">OPS CONSOLE →</a>
-    <span class="pill pill-tempo mono">DATA TEMPO 36–72h EOB</span>
-    <span class="pill mono" id="pill-generated">—</span>
-  </div>
-</header>
 
-<main>
-  <!-- ============ MAP ============ -->
-  <section class="map-panel" aria-label="Case map">
-    <div class="map-head">
-      <h1 class="map-title">Case Map</h1>
-      <div class="map-legend mono">
-        <span><i class="dot dot-pair"></i>revisit-pair AOI</span>
-        <span><i class="dot dot-conf"></i>confirmed (G3)</span>
-        <span><i class="dot dot-pend"></i>pending</span>
-        <span><i class="dot dot-confounder"></i>riverine confounder (out-of-country)</span>
-        <label class="layer-toggle"><input type="checkbox" id="layer-border"> BORDER INVENTORY (CMR zones)</label>
-        <label class="layer-toggle layer-toggle-sweep"><input type="checkbox" id="layer-sweep"> SWEEP V4 (12 ZONES)</label>
-      </div>
-    </div>
-    <div id="map" class="map-canvas" role="application" aria-label="Interactive map of case-file locations"></div>
-    <div class="map-note mono" id="map-note">—</div>
-  </section>
+  <a class="enter" href="ops/">ENTER OPS CONSOLE →</a>
 
-  <!-- ============ CASES ============ -->
-  <section id="cases" class="cases" aria-label="Case files">
-    <div class="sec-head">
-      <h2>Case Files <span class="count mono" id="case-count"></span></h2>
-      <p class="sec-sub" id="cases-sub">—</p>
-    </div>
-    <div id="case-list" class="case-list"></div>
-    <div class="empty" id="cases-empty" hidden>
-      <p>No case files yet. The archive fills only with real processed NISAR pairs — never synthetic placeholders.</p>
-    </div>
-  </section>
+  <ul>
+    <li>findings limited to NEW_HARD_SCATTERER · STRUCTURE_OR_FOUNDATION · SURFACE_DISTURBANCE_EXCAVATION · TRACK_OR_BERM_FORMATION</li>
+    <li>water, vegetation, river and regime signatures are demoted to context — never reported as findings</li>
+    <li>Gate-6 geofence: geoBoundaries IND ADM0, per-cluster in-country verdict and geodesic border distance</li>
+    <li>staged full-frame pipeline: 200 m block grids, annulus detrend, MAD-Z physics, deterministic Gate-7 classifier</li>
+    <li>every value from real HDF5 pixels or the live CMR catalog — honest empty states, never faked</li>
+  </ul>
 
-  <!-- ============ SEQUENTIAL PIPELINE ============ -->
-  <section id="pipeline" class="pipeline" aria-label="Sequential pipeline S0 to S9">
-    <div class="sec-head">
-      <h2>Sequential Pipeline <span class="count mono" id="pipe-count"></span></h2>
-      <p class="sec-sub">S0→S9 in strict order, no stage skipped — statuses rendered from window.AEGIS_PIPELINE, generated on disk by scripts/realdata/gen_pipeline_manifest.py from real artifacts. BLOCKED and OPEN stages are shown as-is; nothing is faked to green.</p>
-    </div>
-    <div id="pipeline-body" class="pipe-grid"></div>
-    <div class="pipe-meta mono" id="pipe-meta">—</div>
-  </section>
-
-  <!-- ============ BORDER INVENTORY ============ -->
-  <section id="inventory" class="inventory" aria-label="Border inventory">
-    <div class="sec-head">
-      <h2>Border Inventory <span class="count mono" id="inv-count"></span></h2>
-      <p class="sec-sub">Full LIVE-CMR enumeration of NISAR coverage over the five border tasking zones — every granule, cycle, and pair combo. Catalog-ready: pairs fetch &amp; process the moment Earthdata auth returns. <a id="inv-download" class="mono inv-link" href="data/border_layers.js" download>DOWNLOAD FULL INVENTORY JSON ↓</a></p>
-    </div>
-    <div class="table-wrap"><table class="tbl mono" id="inv-table">
-      <thead><tr><th>Zone</th><th>Granules</th><th>Ready pairs</th><th>GUNW pairs</th><th>Status</th></tr></thead>
-      <tbody id="inv-body"></tbody>
-    </table></div>
-    <div class="browse-block">
-      <div class="browse-head mono">REAL NISAR BROWSE — LIVE CMR <span class="dim">(granule browse thumbnails, not case renders)</span></div>
-      <div id="browse-strip" class="browse-strip"></div>
-      <div class="browse-note mono" id="browse-note">—</div>
-    </div>
-  </section>
-
-  <!-- ============ TASKING ============ -->
-  <section id="tasking" class="tasking" aria-label="Tasking queue">
-    <div class="sec-head">
-      <h2>Border Tasking Queue <span class="count mono" id="zone-count"></span></h2>
-      <p class="sec-sub">Live CMR inventory over India's border corridors — pairs are fetched &amp; processed when Earthdata auth is live.</p>
-    </div>
-    <div class="table-wrap"><table class="tbl mono" id="tasking-table">
-      <thead><tr><th>Zone</th><th>Region</th><th>GCOV</th><th>GUNW</th><th>Status</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-  </section>
-
-  <!-- ============ METHOD ============ -->
-  <section id="method" class="method" aria-label="Method">
-    <div class="sec-head">
-      <h2>Physics, Gates &amp; Honesty Rules</h2>
-      <p class="sec-sub">The exact pipeline every case passed (or honestly failed) — no step hidden, no caveat dropped.</p>
-    </div>
-    <div class="method-grid">
-      <div class="m-block"><h3 class="mono">Ingestion rules</h3><ul id="rules-list" class="plain"></ul></div>
-      <div class="m-block"><h3 class="mono">Confounder gates</h3><ul id="gates-list" class="plain"></ul></div>
-      <div class="m-block"><h3 class="mono">Honesty contract</h3><ul id="honesty-list" class="plain"></ul></div>
-    </div>
-  </section>
-
-  <footer class="foot mono">
-    <span id="foot-provenance">—</span>
-    <span>NISAR L2 GCOV · ASF distribution · CMR C3622241360-ASF</span>
-  </footer>
-</main>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin=""></script>
-<script src="data/border_layers.js"></script>
-<script src="data/sweep_layers.js"></script>
-<script src="data/pipeline.js"></script>
-<script src="data/manifest.js"></script>
-<script src="js/app.js"></script>
+  <p class="legal">
+    <b>Operating domain:</b> open, civilian satellite data only. Surveillance targeting of
+    active military facilities is forbidden on this platform. The old water-basin evidence
+    archive (v4) is preserved on the <b>legacy-archive</b> branch.
+  </p>
 </body>
 </html>

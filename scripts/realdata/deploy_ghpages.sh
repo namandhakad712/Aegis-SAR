@@ -17,7 +17,7 @@ git add -A
 if git diff --cached --quiet; then
   echo "gh-pages: no changes to deploy"
 else
-  git commit -q -m "OPS console v5 + flagship round: rann border-corridor case (509 findings, Gate-6 verified) + honest thar/ladakh confounders; real render stack, dossiers, swipe, 3D relief, LIVE"
+  git commit -q -m "OPS console v5 + military-4 taxonomy v2: 239 military findings (rann 143 / thar 42 / ladakh 54), 62 water-context demotions, per-finding crops + vision audit wired, v4 water-basin archive removed, military landing root"
   git push origin HEAD:gh-pages
   echo "gh-pages pushed: $(git rev-parse --short HEAD)"
 fi
