@@ -1,0 +1,745 @@
+{
+ "schema": "aegis.manifest/1.0",
+ "generated_utc": "2026-12-25T14:51:45Z",
+ "sectors": [
+  {
+   "id": "chardham_gangotri",
+   "name": "Char Dham all-weather road widening, Uttarkashi-Gangotri NH-34 (Uttarkashi district, Uttarakhand)",
+   "center": [
+    78.9399,
+    30.9944
+   ],
+   "zoom": 12.6,
+   "pitch": 58,
+   "bearing": 0,
+   "aoi_ref": "data/real/v6/aoi_watchlist.json#chardham_gangotri"
+  },
+  {
+   "id": "dak_punjab",
+   "name": "Delhi-Amritsar-Katra Expressway finishing works, Bhawanigarh section (Sangrur, Punjab)",
+   "center": [
+    76.0413,
+    30.2624
+   ],
+   "zoom": 12.6,
+   "pitch": 58,
+   "bearing": 0,
+   "aoi_ref": "data/real/v6/aoi_watchlist.json#dak_punjab"
+  },
+  {
+   "id": "navi_mumbai_apron",
+   "name": "Navi Mumbai International Airport apron & terminal finishing works (Panvel, Raigad, Maharashtra)",
+   "center": [
+    73.0657,
+    18.9914
+   ],
+   "zoom": 12.6,
+   "pitch": 58,
+   "bearing": 0,
+   "aoi_ref": "data/real/v6/aoi_watchlist.json#navi_mumbai_apron"
+  },
+  {
+   "id": "nc_little_rann",
+   "name": "Little Rann of Kutch salt-flat core (Rapar Taluka, Kutch, Gujarat)",
+   "center": [
+    71.05,
+    23.4
+   ],
+   "zoom": 12.6,
+   "pitch": 58,
+   "bearing": 0,
+   "aoi_ref": "data/real/v6/aoi_watchlist.json#nc_little_rann"
+  },
+  {
+   "id": "nc_thar_dunes2",
+   "name": "Thar parabolic dune core, west of Desert NP agro-fringe (Jaisalmer district, Rajasthan)",
+   "center": [
+    69.92,
+    26.55
+   ],
+   "zoom": 12.6,
+   "pitch": 58,
+   "bearing": 0,
+   "aoi_ref": "data/real/v6/aoi_watchlist.json#nc_thar_dunes2"
+  },
+  {
+   "id": "nyoma_alg",
+   "name": "Nyoma airfield civil upgrade works (Leh district, Ladakh)",
+   "center": [
+    78.6497,
+    33.2055
+   ],
+   "zoom": 12.6,
+   "pitch": 58,
+   "bearing": 0,
+   "aoi_ref": "data/real/v6/aoi_watchlist.json#nyoma_alg"
+  },
+  {
+   "id": "sela_approach",
+   "name": "Sela Pass tunnel + approach roads (West Kameng, Arunachal Pradesh)",
+   "center": [
+    92.106,
+    27.354
+   ],
+   "zoom": 12.6,
+   "pitch": 58,
+   "bearing": 0,
+   "aoi_ref": "data/real/v6/aoi_watchlist.json#sela_approach"
+  },
+  {
+   "id": "shinkula_portal",
+   "name": "Shinku La tunnel + Darcha approach (Lahaul, Himachal Pradesh)",
+   "center": [
+    77.1999,
+    32.9089
+   ],
+   "zoom": 12.6,
+   "pitch": 58,
+   "bearing": 0,
+   "aoi_ref": "data/real/v6/aoi_watchlist.json#shinkula_portal"
+  },
+  {
+   "id": "thar_agri_expansion",
+   "name": "Thar desert-margin cropland expansion watch (Jaisalmer district, Rajasthan)",
+   "center": [
+    70.25,
+    26.35
+   ],
+   "zoom": 12.6,
+   "pitch": 58,
+   "bearing": 0,
+   "aoi_ref": "data/real/v6/aoi_watchlist.json#thar_agri_expansion"
+  },
+  {
+   "id": "vadhavan_port",
+   "name": "Vadhavan Port reclamation (Palghar district, Maharashtra)",
+   "center": [
+    72.66,
+    19.93
+   ],
+   "zoom": 12.6,
+   "pitch": 58,
+   "bearing": 0,
+   "aoi_ref": "data/real/v6/aoi_watchlist.json#vadhavan_port"
+  },
+  {
+   "id": "zojila_tunnel",
+   "name": "Zoji La Tunnel corridor (Kargil district, Ladakh)",
+   "center": [
+    75.4821,
+    34.2856
+   ],
+   "zoom": 12.6,
+   "pitch": 58,
+   "bearing": 0,
+   "aoi_ref": "data/real/v6/aoi_watchlist.json#zojila_tunnel"
+  }
+ ],
+ "cases": [
+  {
+   "case_id": "navi_mumbai_apron_f0055",
+   "sector_id": "navi_mumbai_apron",
+   "title": "Navi Mumbai International Airport apron & terminal finishing works (Panvel, Raigad, Maharashtra)",
+   "headline": "New 4,300 m\u00b2 hard-surface radar signature inside the Navi Mumbai International Airport apron & terminal finishing works works area",
+   "confidence": "HIGH",
+   "verdict": "VERIFIED \u2014 prosecutor saw the change; skeptic could not reject it",
+   "center": [
+    73.055622,
+    19.001414
+   ],
+   "area_m2": 4300.0,
+   "elevation_m": 1.0291706323623657,
+   "first_seen_utc": "2026-11-17T01:02:53.284122Z",
+   "last_seen_utc": "2026-12-23T01:02:51.680183Z",
+   "timeline": [
+    {
+     "utc": "2026-11-17T01:02:53.284122Z",
+     "event": "T0 epoch S1D_IW_GRDH_1SDV_20261117T010237_20261117T010308_005500_00A83B_rtc"
+    },
+    {
+     "utc": "2026-12-23T01:02:51.680183Z",
+     "event": "T1 epoch S1D_IW_GRDH_1SDV_20261223T010236_20261223T010307_006025_00BA7B_rtc"
+    }
+   ],
+   "coordinates_dd": [
+    73.055622,
+    19.001414
+   ],
+   "brief_bullets": [
+    "What changed: radar backscatter moved by +12.9 dB (VV) and +10.1 dB (VH) between the two epochs \u2014 a NEW_HARD_SCATTERER signature on native 10 m pixels.",
+    "Where: Navi Mumbai International Airport apron & terminal finishing works (Panvel, Raigad, Maharashtra) at 19.00141, 73.05562 \u2014 a verified 4,300 m\u00b2 footprint.",
+    "When: T0 2026-11-17 \u2192 T1 2026-12-23 (35 days apart), same pass direction (descending).",
+    "Why it is not natural noise: the water/salt/wetland/snow firewall is clean (0.0% natural-class pixels), the slope guard passed, and the change is temporally NEW (earlier-epoch novelty Z 0.52 < 3).",
+    "Evidence: real 10 m SAR panels + \u0394 double-bounce heatmap + Sentinel-2 optical corroboration."
+   ],
+   "verdicts": {
+    "prosecutor": "A bright, compact rectangular structure (roughly 30 m across) appears at the center of the frame in the T1 radar image but is absent at T0, with the DELTA Z layer confirming a strong positive backscatter increase concentrated on that footprint \u2014 consistent with a newly built hard structure. The change is geographically pinned to the center-left of the flagged 4300 m\u00b2 patch, sitting along the edge ",
+    "skeptic": "The delta-Z hotspot forms a coherent, elongated bright cluster aligned with the ridge-like bright band running across the T0/T1 images, not scattered salt-and-pepper noise, and the dark Sentinel-2 T1 frame prevents any snow/water/vegetation state check that would support a seasonal explanation. Without a resolvable layover geometry or visible surface-state change in the optical, I cannot name a co",
+    "confidence": "HIGH"
+   },
+   "audit": {
+    "granules": [
+     "S1D_IW_GRDH_1SDV_20261223T010236_20261223T010307_006025_00BA7B_rtc",
+     "S1D_IW_GRDH_1SDV_20261117T010237_20261117T010308_005500_00A83B_rtc",
+     "S1D_IW_GRDH_1SDV_20261105T010238_20261105T010309_005325_00A233_rtc"
+    ],
+    "deltas": {
+     "dHH_db": 12.94,
+     "dHV_db": 10.12,
+     "dCPR_db": -2.82,
+     "rho_drop": 0.193
+    },
+    "gates": {
+     "g0": true,
+     "g1": true,
+     "g2": true,
+     "g3": true,
+     "g4": true,
+     "g5": true,
+     "g6": true,
+     "g7": true
+    },
+    "panels": [
+     "data/panels/navi_mumbai_apron_f0055/sar_t0.png",
+     "data/panels/navi_mumbai_apron_f0055/sar_t1.png",
+     "data/panels/navi_mumbai_apron_f0055/opt_t1.png",
+     "data/panels/navi_mumbai_apron_f0055/opt_t0.png",
+     "data/panels/navi_mumbai_apron_f0055/composite.png"
+    ],
+    "cogs": {
+     "t1_hh": "data/drapes/navi_mumbai_apron/t1_hh.png",
+     "t0_hh": "data/drapes/navi_mumbai_apron/t0_hh.png",
+     "delta_z": "data/drapes/navi_mumbai_apron/delta_z.png",
+     "pol_rgb": "data/drapes/navi_mumbai_apron/pol_rgb_t1.png"
+    },
+    "sha256": {
+     "inputs": {
+      "candidates": "79c44fe5baa7c9387d0cc96c67c9a74ac6abda9522afc73806f5b7c59ee1887b",
+      "watchlist": "5a50fec766e962418c421a7193cadefe4e2599ff662a8db957a26fde64076434"
+     },
+     "outputs": {}
+    }
+   },
+   "confounder": false,
+   "rejected_confounder_class": null
+  },
+  {
+   "case_id": "navi_mumbai_apron_f0058",
+   "sector_id": "navi_mumbai_apron",
+   "title": "Navi Mumbai International Airport apron & terminal finishing works (Panvel, Raigad, Maharashtra)",
+   "headline": "Structure-scale 11,700 m\u00b2 radar signature at the Navi Mumbai International Airport apron & terminal finishing works site",
+   "confidence": "HIGH",
+   "verdict": "VERIFIED \u2014 prosecutor saw the change; skeptic could not reject it",
+   "center": [
+    73.03616,
+    19.000847
+   ],
+   "area_m2": 11700.0,
+   "elevation_m": 5.021027565002441,
+   "first_seen_utc": "2026-11-17T01:02:53.284122Z",
+   "last_seen_utc": "2026-12-23T01:02:51.680183Z",
+   "timeline": [
+    {
+     "utc": "2026-11-17T01:02:53.284122Z",
+     "event": "T0 epoch S1D_IW_GRDH_1SDV_20261117T010237_20261117T010308_005500_00A83B_rtc"
+    },
+    {
+     "utc": "2026-12-23T01:02:51.680183Z",
+     "event": "T1 epoch S1D_IW_GRDH_1SDV_20261223T010236_20261223T010307_006025_00BA7B_rtc"
+    }
+   ],
+   "coordinates_dd": [
+    73.03616,
+    19.000847
+   ],
+   "brief_bullets": [
+    "What changed: radar backscatter moved by +18.0 dB (VV) and +10.5 dB (VH) between the two epochs \u2014 a STRUCTURE_OR_FOUNDATION signature on native 10 m pixels.",
+    "Where: Navi Mumbai International Airport apron & terminal finishing works (Panvel, Raigad, Maharashtra) at 19.00085, 73.03616 \u2014 a verified 11,700 m\u00b2 footprint.",
+    "When: T0 2026-11-17 \u2192 T1 2026-12-23 (35 days apart), same pass direction (descending).",
+    "Why it is not natural noise: the water/salt/wetland/snow firewall is clean (0.0% natural-class pixels), the slope guard passed, and the change is temporally NEW (earlier-epoch novelty Z 0.95 < 3).",
+    "Evidence: real 10 m SAR panels + \u0394 double-bounce heatmap + Sentinel-2 optical corroboration."
+   ],
+   "verdicts": {
+    "prosecutor": "In the T1 radar image, a distinct cluster of bright, high-backscatter objects appears in the left-center of the frame (adjacent to the bright road/structure corridor) that is absent at T0, and the delta-Z panel confirms a strong localized positive change (z\u224811.4) concentrated on a compact patch at that same spot \u2014 a pattern consistent with new hard structures or metal-rich construction materials a",
+    "skeptic": "The delta-Z shows a single compact, spatially coherent bright lobe (z=11.43) with surrounding dark terrain, not diffuse speckle or ridge-aligned layover banding, and the T0/T1 dB images show a localized brightening at that spot rather than a global decorrelation or moisture/snow-wide shift. Without coherent linear terrain structure or field boundaries explaining it, I cannot name a concrete natura",
+    "confidence": "HIGH"
+   },
+   "audit": {
+    "granules": [
+     "S1D_IW_GRDH_1SDV_20261223T010236_20261223T010307_006025_00BA7B_rtc",
+     "S1D_IW_GRDH_1SDV_20261117T010237_20261117T010308_005500_00A83B_rtc",
+     "S1D_IW_GRDH_1SDV_20261105T010238_20261105T010309_005325_00A233_rtc"
+    ],
+    "deltas": {
+     "dHH_db": 18.02,
+     "dHV_db": 10.52,
+     "dCPR_db": -7.5,
+     "rho_drop": 0.743
+    },
+    "gates": {
+     "g0": true,
+     "g1": true,
+     "g2": true,
+     "g3": true,
+     "g4": true,
+     "g5": true,
+     "g6": true,
+     "g7": true
+    },
+    "panels": [
+     "data/panels/navi_mumbai_apron_f0058/sar_t0.png",
+     "data/panels/navi_mumbai_apron_f0058/sar_t1.png",
+     "data/panels/navi_mumbai_apron_f0058/opt_t1.png",
+     "data/panels/navi_mumbai_apron_f0058/opt_t0.png",
+     "data/panels/navi_mumbai_apron_f0058/composite.png"
+    ],
+    "cogs": {
+     "t1_hh": "data/drapes/navi_mumbai_apron/t1_hh.png",
+     "t0_hh": "data/drapes/navi_mumbai_apron/t0_hh.png",
+     "delta_z": "data/drapes/navi_mumbai_apron/delta_z.png",
+     "pol_rgb": "data/drapes/navi_mumbai_apron/pol_rgb_t1.png"
+    },
+    "sha256": {
+     "inputs": {
+      "candidates": "79c44fe5baa7c9387d0cc96c67c9a74ac6abda9522afc73806f5b7c59ee1887b",
+      "watchlist": "5a50fec766e962418c421a7193cadefe4e2599ff662a8db957a26fde64076434"
+     },
+     "outputs": {}
+    }
+   },
+   "confounder": false,
+   "rejected_confounder_class": null
+  },
+  {
+   "case_id": "navi_mumbai_apron_f0120",
+   "sector_id": "navi_mumbai_apron",
+   "title": "Navi Mumbai International Airport apron & terminal finishing works (Panvel, Raigad, Maharashtra)",
+   "headline": "New 3,100 m\u00b2 hard-surface radar signature inside the Navi Mumbai International Airport apron & terminal finishing works works area",
+   "confidence": "HIGH",
+   "verdict": "VERIFIED \u2014 prosecutor saw the change; skeptic could not reject it",
+   "center": [
+    73.094947,
+    18.975716
+   ],
+   "area_m2": 3100.0,
+   "elevation_m": 26.848548889160156,
+   "first_seen_utc": "2026-11-17T01:02:53.284122Z",
+   "last_seen_utc": "2026-12-23T01:02:51.680183Z",
+   "timeline": [
+    {
+     "utc": "2026-11-17T01:02:53.284122Z",
+     "event": "T0 epoch S1D_IW_GRDH_1SDV_20261117T010237_20261117T010308_005500_00A83B_rtc"
+    },
+    {
+     "utc": "2026-12-23T01:02:51.680183Z",
+     "event": "T1 epoch S1D_IW_GRDH_1SDV_20261223T010236_20261223T010307_006025_00BA7B_rtc"
+    }
+   ],
+   "coordinates_dd": [
+    73.094947,
+    18.975716
+   ],
+   "brief_bullets": [
+    "What changed: radar backscatter moved by +18.9 dB (VV) and +8.5 dB (VH) between the two epochs \u2014 a NEW_HARD_SCATTERER signature on native 10 m pixels.",
+    "Where: Navi Mumbai International Airport apron & terminal finishing works (Panvel, Raigad, Maharashtra) at 18.97572, 73.09495 \u2014 a verified 3,100 m\u00b2 footprint.",
+    "When: T0 2026-11-17 \u2192 T1 2026-12-23 (35 days apart), same pass direction (descending).",
+    "Why it is not natural noise: the water/salt/wetland/snow firewall is clean (0.0% natural-class pixels), the slope guard passed, and the change is temporally NEW (earlier-epoch novelty Z 1.94 < 3).",
+    "Evidence: real 10 m SAR panels + \u0394 double-bounce heatmap + Sentinel-2 optical corroboration."
+   ],
+   "verdicts": {
+    "prosecutor": "A bright, cross/plus-shaped double-bounce feature appears at center-frame in T1 that is absent at T0, with the delta image confirming a strong positive backscatter increase (z\u224811) localized exactly there\u2014consistent with a new structure or metallic/hard surface at frame center.",
+    "skeptic": "The delta-Z shows a compact, spatially coherent double-bounce cluster with a linear cross-like brightening in T1 SAR that is absent at T0 \u2014 a geometry inconsistent with speckle or layover, and the T1 image shows no snowpack or water-extent shift to attribute it to. With no visible ridge alignment, snowline, or moisture change to blame, this candidate stands.",
+    "confidence": "HIGH"
+   },
+   "audit": {
+    "granules": [
+     "S1D_IW_GRDH_1SDV_20261223T010236_20261223T010307_006025_00BA7B_rtc",
+     "S1D_IW_GRDH_1SDV_20261117T010237_20261117T010308_005500_00A83B_rtc",
+     "S1D_IW_GRDH_1SDV_20261105T010238_20261105T010309_005325_00A233_rtc"
+    ],
+    "deltas": {
+     "dHH_db": 18.88,
+     "dHV_db": 8.47,
+     "dCPR_db": -10.41,
+     "rho_drop": 0.89
+    },
+    "gates": {
+     "g0": true,
+     "g1": true,
+     "g2": true,
+     "g3": true,
+     "g4": true,
+     "g5": true,
+     "g6": true,
+     "g7": true
+    },
+    "panels": [
+     "data/panels/navi_mumbai_apron_f0120/sar_t0.png",
+     "data/panels/navi_mumbai_apron_f0120/sar_t1.png",
+     "data/panels/navi_mumbai_apron_f0120/opt_t1.png",
+     "data/panels/navi_mumbai_apron_f0120/opt_t0.png",
+     "data/panels/navi_mumbai_apron_f0120/composite.png"
+    ],
+    "cogs": {
+     "t1_hh": "data/drapes/navi_mumbai_apron/t1_hh.png",
+     "t0_hh": "data/drapes/navi_mumbai_apron/t0_hh.png",
+     "delta_z": "data/drapes/navi_mumbai_apron/delta_z.png",
+     "pol_rgb": "data/drapes/navi_mumbai_apron/pol_rgb_t1.png"
+    },
+    "sha256": {
+     "inputs": {
+      "candidates": "79c44fe5baa7c9387d0cc96c67c9a74ac6abda9522afc73806f5b7c59ee1887b",
+      "watchlist": "5a50fec766e962418c421a7193cadefe4e2599ff662a8db957a26fde64076434"
+     },
+     "outputs": {}
+    }
+   },
+   "confounder": false,
+   "rejected_confounder_class": null
+  },
+  {
+   "case_id": "nyoma_alg_f0025",
+   "sector_id": "nyoma_alg",
+   "title": "Nyoma airfield civil upgrade works (Leh district, Ladakh)",
+   "headline": "New 600 m\u00b2 hard-surface radar signature inside the Nyoma airfield civil upgrade works works area",
+   "confidence": "HIGH",
+   "verdict": "VERIFIED \u2014 prosecutor saw the change; skeptic could not reject it",
+   "center": [
+    78.636279,
+    33.203843
+   ],
+   "area_m2": 600.0,
+   "elevation_m": 4145.1787109375,
+   "first_seen_utc": "2026-11-19T00:42:26.810980Z",
+   "last_seen_utc": "2026-12-18T00:50:31.904006Z",
+   "timeline": [
+    {
+     "utc": "2026-11-19T00:42:26.810980Z",
+     "event": "T0 epoch S1D_IW_GRDH_1SDV_20261119T004214_20261119T004239_005529_00A948_rtc"
+    },
+    {
+     "utc": "2026-12-18T00:50:31.904006Z",
+     "event": "T1 epoch S1D_IW_GRDH_1SDV_20261218T005019_20261218T005044_005952_00B7E8_rtc"
+    }
+   ],
+   "coordinates_dd": [
+    78.636279,
+    33.203843
+   ],
+   "brief_bullets": [
+    "What changed: radar backscatter moved by +23.6 dB (VV) and +12.7 dB (VH) between the two epochs \u2014 a NEW_HARD_SCATTERER signature on native 10 m pixels.",
+    "Where: Nyoma airfield civil upgrade works (Leh district, Ladakh) at 33.20384, 78.63628 \u2014 a verified 600 m\u00b2 footprint.",
+    "When: T0 2026-11-19 \u2192 T1 2026-12-18 (29 days apart), same pass direction (descending).",
+    "Why it is not natural noise: the water/salt/wetland/snow firewall is clean (0.0% natural-class pixels), the slope guard passed, and the change is temporally NEW (earlier-epoch novelty Z 0.50 < 3).",
+    "Evidence: real 10 m SAR panels + \u0394 double-bounce heatmap + Sentinel-2 optical corroboration."
+   ],
+   "verdicts": {
+    "prosecutor": "The T1 SAR frame shows several bright, compact high-backscatter returns in the central-right portion of the frame that are absent at T0, matching the discrete hotspots in the delta-Z image (z\u22486.9); this localized appearance of strong point scatterers is consistent with new structures or metal/heavy equipment on previously bare ground. The Sentinel-2 context shows sparsely built-up arid terrain alo",
+    "skeptic": "The optical image shows built structures near a road with the delta-Z hotspots (z>6) clustering right at those building locations, consistent with real double-bounce change (construction/metal structures), not layover, water, or speckle \u2014 the hotspots are compact, point-like, and spatially coincident with visible infrastructure rather than ridge-aligned or field-shaped.",
+    "confidence": "HIGH"
+   },
+   "audit": {
+    "granules": [
+     "S1D_IW_GRDH_1SDV_20261218T005019_20261218T005044_005952_00B7E8_rtc",
+     "S1D_IW_GRDH_1SDV_20261119T004214_20261119T004239_005529_00A948_rtc",
+     "S1D_IW_GRDH_1SDV_20261107T004214_20261107T004239_005354_00A33B_rtc"
+    ],
+    "deltas": {
+     "dHH_db": 23.55,
+     "dHV_db": 12.69,
+     "dCPR_db": -10.86,
+     "rho_drop": 0.994
+    },
+    "gates": {
+     "g0": true,
+     "g1": true,
+     "g2": true,
+     "g3": true,
+     "g4": true,
+     "g5": true,
+     "g6": true,
+     "g7": true
+    },
+    "panels": [
+     "data/panels/nyoma_alg_f0025/sar_t0.png",
+     "data/panels/nyoma_alg_f0025/sar_t1.png",
+     "data/panels/nyoma_alg_f0025/opt_t1.png",
+     "data/panels/nyoma_alg_f0025/opt_t0.png",
+     "data/panels/nyoma_alg_f0025/composite.png"
+    ],
+    "cogs": {
+     "t1_hh": "data/drapes/nyoma_alg/t1_hh.png",
+     "t0_hh": "data/drapes/nyoma_alg/t0_hh.png",
+     "delta_z": "data/drapes/nyoma_alg/delta_z.png",
+     "pol_rgb": "data/drapes/nyoma_alg/pol_rgb_t1.png"
+    },
+    "sha256": {
+     "inputs": {
+      "candidates": "f760db62960c5f360cb769711c63c3a6ca57acd694eea0065c819db9b4eaf2fd",
+      "watchlist": "5a50fec766e962418c421a7193cadefe4e2599ff662a8db957a26fde64076434"
+     },
+     "outputs": {}
+    }
+   },
+   "confounder": false,
+   "rejected_confounder_class": null
+  },
+  {
+   "case_id": "zojila_tunnel_f0010",
+   "sector_id": "zojila_tunnel",
+   "title": "Zoji La Tunnel corridor (Kargil district, Ladakh)",
+   "headline": "New 900 m\u00b2 hard-surface radar signature inside the Zoji La Tunnel corridor works area",
+   "confidence": "HIGH",
+   "verdict": "VERIFIED \u2014 prosecutor saw the change; skeptic could not reject it",
+   "center": [
+    75.47572,
+    34.303629
+   ],
+   "area_m2": 900.0,
+   "elevation_m": 3561.31396484375,
+   "first_seen_utc": "2026-11-17T00:58:40.200237Z",
+   "last_seen_utc": "2026-12-23T00:58:38.599778Z",
+   "timeline": [
+    {
+     "utc": "2026-11-17T00:58:40.200237Z",
+     "event": "T0 epoch S1D_IW_GRDH_1SDV_20261117T005827_20261117T005852_005500_00A83B_rtc"
+    },
+    {
+     "utc": "2026-12-23T00:58:38.599778Z",
+     "event": "T1 epoch S1D_IW_GRDH_1SDV_20261223T005826_20261223T005851_006025_00BA7B_rtc"
+    }
+   ],
+   "coordinates_dd": [
+    75.47572,
+    34.303629
+   ],
+   "brief_bullets": [
+    "What changed: radar backscatter moved by +8.6 dB (VV) and +10.6 dB (VH) between the two epochs \u2014 a NEW_HARD_SCATTERER signature on native 10 m pixels.",
+    "Where: Zoji La Tunnel corridor (Kargil district, Ladakh) at 34.30363, 75.47572 \u2014 a verified 900 m\u00b2 footprint.",
+    "When: T0 2026-11-17 \u2192 T1 2026-12-23 (35 days apart), same pass direction (descending).",
+    "Why it is not natural noise: the water/salt/wetland/snow firewall is clean (0.0% natural-class pixels), the slope guard passed, and the change is temporally NEW (earlier-epoch novelty Z 1.51 < 3).",
+    "Evidence: real 10 m SAR panels + \u0394 double-bounce heatmap + Sentinel-2 optical corroboration."
+   ],
+   "verdicts": {
+    "prosecutor": "A bright linear/diagonal feature with strong positive backscatter change (z\u22486.7) appears in the lower-central portion of the T1 frame, running diagonally from center toward lower-right, where the T0 image shows only dark, speckled terrain \u2014 consistent with new hard surface or cleared/graded earthworks at that spot.",
+    "skeptic": "The delta-Z anomaly is a coherent, elongated streak aligned with a visible valley/drainage corridor between the ridges, not scattered speckle, and it tracks a brightened T1 channel consistent with a moisture/water-state change along the drainage. Without an optical tiebreaker (Sentinel-2 is blank) or clear layover/shadow geometry matching the streak, I cannot name a specific rejecting mechanism.",
+    "confidence": "HIGH"
+   },
+   "audit": {
+    "granules": [
+     "S1D_IW_GRDH_1SDV_20261223T005826_20261223T005851_006025_00BA7B_rtc",
+     "S1D_IW_GRDH_1SDV_20261117T005827_20261117T005852_005500_00A83B_rtc",
+     "S1D_IW_GRDH_1SDV_20261105T005828_20261105T005853_005325_00A233_rtc"
+    ],
+    "deltas": {
+     "dHH_db": 8.6,
+     "dHV_db": 10.63,
+     "dCPR_db": 2.03,
+     "rho_drop": 0.359
+    },
+    "gates": {
+     "g0": true,
+     "g1": true,
+     "g2": true,
+     "g3": true,
+     "g4": true,
+     "g5": true,
+     "g6": true,
+     "g7": true
+    },
+    "panels": [
+     "data/panels/zojila_tunnel_f0010/sar_t0.png",
+     "data/panels/zojila_tunnel_f0010/sar_t1.png",
+     "data/panels/zojila_tunnel_f0010/opt_t1.png",
+     "data/panels/zojila_tunnel_f0010/opt_t0.png",
+     "data/panels/zojila_tunnel_f0010/composite.png"
+    ],
+    "cogs": {
+     "t1_hh": "data/drapes/zojila_tunnel/t1_hh.png",
+     "t0_hh": "data/drapes/zojila_tunnel/t0_hh.png",
+     "delta_z": "data/drapes/zojila_tunnel/delta_z.png",
+     "pol_rgb": "data/drapes/zojila_tunnel/pol_rgb_t1.png"
+    },
+    "sha256": {
+     "inputs": {
+      "candidates": "67642ce666c2145c31eae1f7ebfaa402f908a5e7c25621fc7be03c520b9ba865",
+      "watchlist": "5a50fec766e962418c421a7193cadefe4e2599ff662a8db957a26fde64076434"
+     },
+     "outputs": {}
+    }
+   },
+   "confounder": false,
+   "rejected_confounder_class": null
+  }
+ ],
+ "confounders": [
+  {
+   "case_id": "chardham_gangotri_r0007",
+   "sector_id": "chardham_gangotri",
+   "title": "Rejected natural signature \u2014 ndsi_frac=1.00; slope_frac=1.00",
+   "center": [
+    78.934139,
+    30.97322
+   ],
+   "area_m2": 100.0,
+   "elevation_m": 4194.2998046875,
+   "rejected_class": "WATER_SALT_OR_SNOW"
+  },
+  {
+   "case_id": "chardham_gangotri_r0011",
+   "sector_id": "chardham_gangotri",
+   "title": "Rejected natural signature \u2014 ndsi_frac=1.00; dual-pol min=3.7<4",
+   "center": [
+    78.942433,
+    30.967218
+   ],
+   "area_m2": 100.0,
+   "elevation_m": 3653.3515625,
+   "rejected_class": "WATER_SALT_OR_SNOW"
+  },
+  {
+   "case_id": "navi_mumbai_apron_r0017",
+   "sector_id": "navi_mumbai_apron",
+   "title": "Rejected natural signature \u2014 firewall wc_frac=1.00",
+   "center": [
+    73.045342,
+    19.011514
+   ],
+   "area_m2": 5300.0,
+   "elevation_m": 11.603951454162598,
+   "rejected_class": "WATER_SALT_OR_SNOW"
+  },
+  {
+   "case_id": "navi_mumbai_apron_r0119",
+   "sector_id": "navi_mumbai_apron",
+   "title": "Rejected natural signature \u2014 noveltyZ=3.09",
+   "center": [
+    73.095892,
+    18.976178
+   ],
+   "area_m2": 2700.0,
+   "elevation_m": 22.42093276977539,
+   "rejected_class": "SPECKLE_NOT_NEW"
+  },
+  {
+   "case_id": "nyoma_alg_r0041",
+   "sector_id": "nyoma_alg",
+   "title": "Rejected natural signature \u2014 dual-pol min=3.0<4",
+   "center": [
+    78.687842,
+    33.192729
+   ],
+   "area_m2": 3600.0,
+   "elevation_m": 4277.443359375,
+   "rejected_class": "NATURAL_SIGNATURE"
+  },
+  {
+   "case_id": "nyoma_alg_r0007",
+   "sector_id": "nyoma_alg",
+   "title": "Rejected natural signature \u2014 area=200m2 ar=2.0 len=20m",
+   "center": [
+    78.673443,
+    33.226185
+   ],
+   "area_m2": 200.0,
+   "elevation_m": 4871.6962890625,
+   "rejected_class": "OUT_OF_MORPHOLOGY"
+  },
+  {
+   "case_id": "sela_approach_r0001",
+   "sector_id": "sela_approach",
+   "title": "Rejected natural signature \u2014 area=100m2 ar=1.0 len=10m",
+   "center": [
+    92.140928,
+    27.342601
+   ],
+   "area_m2": 100.0,
+   "elevation_m": 3453.409912109375,
+   "rejected_class": "OUT_OF_MORPHOLOGY"
+  },
+  {
+   "case_id": "shinkula_portal_r0140",
+   "sector_id": "shinkula_portal",
+   "title": "Rejected natural signature \u2014 firewall wc_frac=1.00; ndsi_frac=1.00",
+   "center": [
+    77.222084,
+    32.89066
+   ],
+   "area_m2": 100.0,
+   "elevation_m": 5608.9384765625,
+   "rejected_class": "WATER_SALT_OR_SNOW"
+  },
+  {
+   "case_id": "shinkula_portal_r0073",
+   "sector_id": "shinkula_portal",
+   "title": "Rejected natural signature \u2014 firewall wc_frac=0.40; ndsi_frac=1.00",
+   "center": [
+    77.241293,
+    32.914935
+   ],
+   "area_m2": 500.0,
+   "elevation_m": 5091.2109375,
+   "rejected_class": "WATER_SALT_OR_SNOW"
+  },
+  {
+   "case_id": "thar_agri_expansion_r0002",
+   "sector_id": "thar_agri_expansion",
+   "title": "Rejected natural signature \u2014 area=100m2 ar=1.0 len=10m",
+   "center": [
+    70.282077,
+    26.355639
+   ],
+   "area_m2": 100.0,
+   "elevation_m": 102.28960418701172,
+   "rejected_class": "OUT_OF_MORPHOLOGY"
+  },
+  {
+   "case_id": "vadhavan_port_r0131",
+   "sector_id": "vadhavan_port",
+   "title": "Rejected natural signature \u2014 firewall wc_frac=1.00",
+   "center": [
+    72.6474,
+    19.94378
+   ],
+   "area_m2": 1600.0,
+   "elevation_m": 0.0,
+   "rejected_class": "WATER_SALT_OR_SNOW"
+  },
+  {
+   "case_id": "vadhavan_port_r0103",
+   "sector_id": "vadhavan_port",
+   "title": "Rejected natural signature \u2014 firewall wc_frac=1.00; noveltyZ=8.99",
+   "center": [
+    72.682355,
+    19.9502
+   ],
+   "area_m2": 7900.0,
+   "elevation_m": 0.0,
+   "rejected_class": "WATER_SALT_OR_SNOW"
+  },
+  {
+   "case_id": "zojila_tunnel_r0011",
+   "sector_id": "zojila_tunnel",
+   "title": "Rejected natural signature \u2014 firewall wc_frac=1.00; area=300m2 ar=1.0 len=20m",
+   "center": [
+    75.475387,
+    34.302368
+   ],
+   "area_m2": 300.0,
+   "elevation_m": 3505.479248046875,
+   "rejected_class": "WATER_SALT_OR_SNOW"
+  },
+  {
+   "case_id": "zojila_tunnel_r0012",
+   "sector_id": "zojila_tunnel",
+   "title": "Rejected natural signature \u2014 firewall wc_frac=0.60; area=500m2 ar=1.5 len=30m",
+   "center": [
+    75.478317,
+    34.301545
+   ],
+   "area_m2": 500.0,
+   "elevation_m": 3499.05810546875,
+   "rejected_class": "WATER_SALT_OR_SNOW"
+  }
+ ]
+}

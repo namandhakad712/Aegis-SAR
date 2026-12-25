@@ -1,0 +1,349 @@
+{
+ "schema": "aegis.telemetry/1.0",
+ "generatedUtc": "2026-12-25T14:51:45Z",
+ "totals": {
+  "aoisWatched": 11,
+  "aoisStrategic": 9,
+  "negativeControls": 2,
+  "scannedM2": 913000000.0,
+  "verifiedCount": 5,
+  "falseAlarmsOnControls": 0
+ },
+ "treemap": [
+  {
+   "label": "TOTAL SCANNED (10 m)",
+   "areaM2": 913000000.0,
+   "kind": "scanned"
+  },
+  {
+   "label": "FIREWALL: WATER/SALT/SNOW",
+   "areaM2": 310194900.0,
+   "kind": "firewall"
+  },
+  {
+   "label": "SLOPE > 30\u00b0 LAYOVER",
+   "areaM2": 1653700.0,
+   "kind": "steep"
+  },
+  {
+   "label": "LOW-EVIDENCE NOISE",
+   "areaM2": 601916700.0,
+   "kind": "low_evidence"
+  },
+  {
+   "label": "MORPHOLOGY-REJECTED",
+   "areaM2": 1753900.0,
+   "kind": "candidate"
+  },
+  {
+   "label": "VERIFIED FINDINGS",
+   "areaM2": 20600.0,
+   "kind": "verified"
+  }
+ ],
+ "ledger": [
+  {
+   "runId": "v6-run-chardham_gangotri",
+   "utc": "2026-12-25T14:51:45Z",
+   "actor": "aegis-v6-autonomous-agent",
+   "aois": [
+    "chardham_gangotri"
+   ],
+   "sensors": [
+    "sentinel-1-rtc (planetary computer)",
+    "sentinel-2-c1-l2a (element84)",
+    "esa-worldcover-2021",
+    "copernicus-glo-30"
+   ],
+   "resolutionM": 10,
+   "granuleItems": [
+    "S1D_IW_GRDH_1SDV_20261217T124651_20261217T124716_005945_00B7AB_rtc",
+    "S1D_IW_GRDH_1SDV_20261111T124653_20261111T124718_005420_00A57D_rtc",
+    "S1D_IW_GRDH_1SDV_20261030T124653_20261030T124718_005245_009F71_rtc"
+   ],
+   "gates": {
+    "passed": 0,
+    "rejected": 25
+   },
+   "vision": {
+    "prosecutor": 0,
+    "skeptic": 0,
+    "verified": 0
+   },
+   "sha256": "cd67eb4e4d29417837c344e0c599882111a7588e58161454dd2916a2d11a5f18",
+   "commit": "13484bf5776e46e84a183437120e562854972f37713a366731c94d8634aa20e7"
+  },
+  {
+   "runId": "v6-run-dak_punjab",
+   "utc": "2026-12-25T14:51:45Z",
+   "actor": "aegis-v6-autonomous-agent",
+   "aois": [
+    "dak_punjab"
+   ],
+   "sensors": [
+    "sentinel-1-rtc (planetary computer)",
+    "sentinel-2-c1-l2a (element84)",
+    "esa-worldcover-2021",
+    "copernicus-glo-30"
+   ],
+   "resolutionM": 10,
+   "granuleItems": [
+    "S1D_IW_GRDH_1SDV_20261223T005916_20261223T005941_006025_00BA7B_rtc",
+    "S1D_IW_GRDH_1SDV_20261124T005110_20261124T005135_005602_00ABCA_rtc",
+    "S1D_IW_GRDH_1SDV_20261112T005110_20261112T005135_005427_00A5B8_rtc"
+   ],
+   "gates": {
+    "passed": 0,
+    "rejected": 0
+   },
+   "vision": {
+    "prosecutor": 0,
+    "skeptic": 0,
+    "verified": 0
+   },
+   "sha256": "fca5c0671016b6be846d6b8e1ea8852452898c421cf9153071c32134048880d4",
+   "commit": "13484bf5776e46e84a183437120e562854972f37713a366731c94d8634aa20e7"
+  },
+  {
+   "runId": "v6-run-navi_mumbai_apron",
+   "utc": "2026-12-25T14:51:45Z",
+   "actor": "aegis-v6-autonomous-agent",
+   "aois": [
+    "navi_mumbai_apron"
+   ],
+   "sensors": [
+    "sentinel-1-rtc (planetary computer)",
+    "sentinel-2-c1-l2a (element84)",
+    "esa-worldcover-2021",
+    "copernicus-glo-30"
+   ],
+   "resolutionM": 10,
+   "granuleItems": [
+    "S1D_IW_GRDH_1SDV_20261223T010236_20261223T010307_006025_00BA7B_rtc",
+    "S1D_IW_GRDH_1SDV_20261117T010237_20261117T010308_005500_00A83B_rtc",
+    "S1D_IW_GRDH_1SDV_20261105T010238_20261105T010309_005325_00A233_rtc"
+   ],
+   "gates": {
+    "passed": 28,
+    "rejected": 283
+   },
+   "vision": {
+    "prosecutor": 3,
+    "skeptic": 3,
+    "verified": 3
+   },
+   "sha256": "79c44fe5baa7c9387d0cc96c67c9a74ac6abda9522afc73806f5b7c59ee1887b",
+   "commit": "13484bf5776e46e84a183437120e562854972f37713a366731c94d8634aa20e7"
+  },
+  {
+   "runId": "v6-run-nyoma_alg",
+   "utc": "2026-12-25T14:51:45Z",
+   "actor": "aegis-v6-autonomous-agent",
+   "aois": [
+    "nyoma_alg"
+   ],
+   "sensors": [
+    "sentinel-1-rtc (planetary computer)",
+    "sentinel-2-c1-l2a (element84)",
+    "esa-worldcover-2021",
+    "copernicus-glo-30"
+   ],
+   "resolutionM": 10,
+   "granuleItems": [
+    "S1D_IW_GRDH_1SDV_20261218T005019_20261218T005044_005952_00B7E8_rtc",
+    "S1D_IW_GRDH_1SDV_20261119T004214_20261119T004239_005529_00A948_rtc",
+    "S1D_IW_GRDH_1SDV_20261107T004214_20261107T004239_005354_00A33B_rtc"
+   ],
+   "gates": {
+    "passed": 15,
+    "rejected": 39
+   },
+   "vision": {
+    "prosecutor": 4,
+    "skeptic": 4,
+    "verified": 4
+   },
+   "sha256": "f760db62960c5f360cb769711c63c3a6ca57acd694eea0065c819db9b4eaf2fd",
+   "commit": "13484bf5776e46e84a183437120e562854972f37713a366731c94d8634aa20e7"
+  },
+  {
+   "runId": "v6-run-sela_approach",
+   "utc": "2026-12-25T14:51:45Z",
+   "actor": "aegis-v6-autonomous-agent",
+   "aois": [
+    "sela_approach"
+   ],
+   "sensors": [
+    "sentinel-1-rtc (planetary computer)",
+    "sentinel-2-c1-l2a (element84)",
+    "esa-worldcover-2021",
+    "copernicus-glo-30"
+   ],
+   "resolutionM": 10,
+   "granuleItems": [
+    "S1D_IW_GRDH_1SDV_20261223T115642_20261223T115707_006032_00BAB4_rtc",
+    "S1D_IW_GRDH_1SDV_20261117T115643_20261117T115708_005507_00A876_rtc",
+    "S1D_IW_GRDH_1SDV_20261105T115644_20261105T115709_005332_00A26C_rtc"
+   ],
+   "gates": {
+    "passed": 0,
+    "rejected": 1
+   },
+   "vision": {
+    "prosecutor": 4,
+    "skeptic": 4,
+    "verified": 4
+   },
+   "sha256": "061c284575aaad31194ac67ecb1518f09d9e0c922f37fea035a14da0e77c5239",
+   "commit": "13484bf5776e46e84a183437120e562854972f37713a366731c94d8634aa20e7"
+  },
+  {
+   "runId": "v6-run-shinkula_portal",
+   "utc": "2026-12-25T14:51:45Z",
+   "actor": "aegis-v6-autonomous-agent",
+   "aois": [
+    "shinkula_portal"
+   ],
+   "sensors": [
+    "sentinel-1-rtc (planetary computer)",
+    "sentinel-2-c1-l2a (element84)",
+    "esa-worldcover-2021",
+    "copernicus-glo-30"
+   ],
+   "resolutionM": 10,
+   "granuleItems": [
+    "S1D_IW_GRDH_1SDV_20261222T125556_20261222T125621_006018_00BA3C_rtc",
+    "S1D_IW_GRDH_1SDV_20261128T125557_20261128T125622_005668_00AE19_rtc",
+    "S1D_IW_GRDH_1SDV_20261116T125558_20261116T125623_005493_00A7F5_rtc"
+   ],
+   "gates": {
+    "passed": 0,
+    "rejected": 563
+   },
+   "vision": {
+    "prosecutor": 4,
+    "skeptic": 4,
+    "verified": 4
+   },
+   "sha256": "d9ef947ef899f1974c542707ee172cbc1be482c20f56a24d6e007f6de84bec0b",
+   "commit": "13484bf5776e46e84a183437120e562854972f37713a366731c94d8634aa20e7"
+  },
+  {
+   "runId": "v6-run-thar_agri_expansion",
+   "utc": "2026-12-25T14:51:45Z",
+   "actor": "aegis-v6-autonomous-agent",
+   "aois": [
+    "thar_agri_expansion"
+   ],
+   "sensors": [
+    "sentinel-1-rtc (planetary computer)",
+    "sentinel-2-c1-l2a (element84)",
+    "esa-worldcover-2021",
+    "copernicus-glo-30"
+   ],
+   "resolutionM": 10,
+   "granuleItems": [
+    "S1D_IW_GRDH_1SDV_20261221T011701_20261221T011726_005996_00B97F_rtc",
+    "S1D_IW_GRDH_1SDV_20261115T011703_20261115T011728_005471_00A73D_rtc",
+    "S1D_IW_GRDH_1SDV_20261103T011703_20261103T011728_005296_00A13C_rtc"
+   ],
+   "gates": {
+    "passed": 1,
+    "rejected": 1
+   },
+   "vision": {
+    "prosecutor": 4,
+    "skeptic": 4,
+    "verified": 4
+   },
+   "sha256": "3e23712ca1fe5cdfd0272737957b04172c79ec1e8b1ac7156d70dfe72ef30a15",
+   "commit": "13484bf5776e46e84a183437120e562854972f37713a366731c94d8634aa20e7"
+  },
+  {
+   "runId": "v6-run-vadhavan_port",
+   "utc": "2026-12-25T14:51:45Z",
+   "actor": "aegis-v6-autonomous-agent",
+   "aois": [
+    "vadhavan_port"
+   ],
+   "sensors": [
+    "sentinel-1-rtc (planetary computer)",
+    "sentinel-2-c1-l2a (element84)",
+    "esa-worldcover-2021",
+    "copernicus-glo-30"
+   ],
+   "resolutionM": 10,
+   "granuleItems": [
+    "S1D_IW_GRDH_1SDV_20261223T010211_20261223T010236_006025_00BA7B_rtc",
+    "S1D_IW_GRDH_1SDV_20261117T010212_20261117T010237_005500_00A83B_rtc",
+    "S1D_IW_GRDH_1SDV_20261105T010213_20261105T010238_005325_00A233_rtc"
+   ],
+   "gates": {
+    "passed": 1,
+    "rejected": 1102
+   },
+   "vision": {
+    "prosecutor": 4,
+    "skeptic": 4,
+    "verified": 4
+   },
+   "sha256": "531fba49089e4c117cab2e9e1ddd4a8025bc55f6979adced43968226617858c5",
+   "commit": "13484bf5776e46e84a183437120e562854972f37713a366731c94d8634aa20e7"
+  },
+  {
+   "runId": "v6-run-zojila_tunnel",
+   "utc": "2026-12-25T14:51:45Z",
+   "actor": "aegis-v6-autonomous-agent",
+   "aois": [
+    "zojila_tunnel"
+   ],
+   "sensors": [
+    "sentinel-1-rtc (planetary computer)",
+    "sentinel-2-c1-l2a (element84)",
+    "esa-worldcover-2021",
+    "copernicus-glo-30"
+   ],
+   "resolutionM": 10,
+   "granuleItems": [
+    "S1D_IW_GRDH_1SDV_20261223T005826_20261223T005851_006025_00BA7B_rtc",
+    "S1D_IW_GRDH_1SDV_20261117T005827_20261117T005852_005500_00A83B_rtc",
+    "S1D_IW_GRDH_1SDV_20261105T005828_20261105T005853_005325_00A233_rtc"
+   ],
+   "gates": {
+    "passed": 1,
+    "rejected": 39
+   },
+   "vision": {
+    "prosecutor": 5,
+    "skeptic": 5,
+    "verified": 5
+   },
+   "sha256": "67642ce666c2145c31eae1f7ebfaa402f908a5e7c25621fc7be03c520b9ba865",
+   "commit": "13484bf5776e46e84a183437120e562854972f37713a366731c94d8634aa20e7"
+  }
+ ],
+ "negativeControls": [
+  {
+   "aoi": "nc_little_rann",
+   "name": "Little Rann of Kutch salt-flat core (Rapar Taluka, Kutch, Gujarat)",
+   "scannedM2": 64000000.0,
+   "alerts": 0,
+   "verdict": "PASS",
+   "epochs": [
+    "2026-11-10",
+    "2026-12-16"
+   ]
+  },
+  {
+   "aoi": "nc_thar_dunes2",
+   "name": "Thar parabolic dune core, west of Desert NP agro-fringe (Jaisalmer district, Rajasthan)",
+   "scannedM2": 49000000.0,
+   "alerts": 0,
+   "verdict": "PASS",
+   "epochs": [
+    "2026-11-27",
+    "2026-12-21"
+   ]
+  }
+ ]
+}
