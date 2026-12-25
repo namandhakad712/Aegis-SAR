@@ -461,8 +461,13 @@
     var keys = Object.keys(br).sort();
     var html = '<div class="browse-strip">';
     keys.forEach(function (k) {
-      var u = assetUrl(br[k]);
-      var d = pairDate(c, k);
+      // v2 fix: manifest browse entries are OBJECTS {url, date, granuleId,
+      // source}; the old code passed the object to assetUrl -> "../[object
+      // Object]" -> 404 -> every strip rendered as ARTIFACT MISSING.
+      var ent = br[k];
+      var uu = (ent && typeof ent === 'object') ? gv(ent, 'url') : ent;
+      var d = (ent && typeof ent === 'object' && gv(ent, 'date')) ? gv(ent, 'date') : pairDate(c, k);
+      var u = assetUrl(uu);
       html += '<figure class="browse-card">' +
         '<span class="browse-badge">REAL ASF BROWSE — strip quicklook, NOT an AEGIS detection</span>' +
         (u ? '<img data-fb loading="lazy" alt="ASF browse strip, cycle ' + esc(k) + ' — ' + esc(String(gv(c, 'caseId') != null ? c.caseId : '')) + '" src="' + esc(u) + '">' :
@@ -486,15 +491,26 @@
     var fs = (gv(c, 'findings') || []).slice().sort(function (a, b) {
       return (num(b.areaM2) || 0) - (num(a.areaM2) || 0);
     });
+    var rc = gv(c, 'roleCounts') || {};
+    var ch = gv(c, 'classHistogram') || {};
+    var chParts = Object.keys(ch).map(function (k) {
+      return esc(String(k).replace(/_/g, ' ')) + ' ' + ch[k];
+    });
+    var va = gv(c, 'visionAuditSummary') || null;
+    var vaLine = va ? (fmt(va.changeConfirmed) + ' confirmed / ' + fmt(va.noVisibleChange) +
+      ' no-visible-change of ' + fmt(va.findingsAudited) + ' audited (model QA, never a re-grade)') : '—';
     var rows = fs.map(function (f) {
       var cl = gv(f, 'classification') || {};
+      var vf = gv(f, 'visionAudit') || null;
+      var vaTag = vf ? (vf.verdict === 'CHANGE_CONFIRMED' ? ' · VA-CONFIRMED' :
+        (vf.verdict === 'NO_VISIBLE_CHANGE' ? ' · VA-NOCHANGE' : '')) : '';
       var on = st.selFinding === f ? ' on' : '';
       return '<button class="f-row' + on + '" data-finding="' + esc(String(gv(f, 'id') != null ? f.id : '')) + '">' +
         '<span class="f-id">' + esc(gv(f, 'id') != null ? f.id : '—') + '</span>' +
         '<span class="f-badge-col"><span class="badge ' + confidenceCls(cl.confidence) + '">' +
         esc(gv(cl, 'primary') || '—') + ' ' + esc(String(gv(cl, 'confidence') || '—')) + '</span></span>' +
         '<span class="f-sub">' + fmt(gv(f, 'areaM2'), ' m²') + ' · ΔHH ' + fmt(gv(f, 'dHHdBTrue'), ' dB') +
-        ' · ' + coord(f.lat) + ', ' + coord(f.lon) + '</span>' +
+        ' · ' + coord(f.lat) + ', ' + coord(f.lon) + vaTag + '</span>' +
         '<span class="f-badge-col f-sub mono">' + (fs.indexOf(f) + 1) + '/' + fs.length + '</span>' +
         '</button>';
     }).join('');
@@ -520,11 +536,14 @@
         kvRow('pol mode', fmt(gv(c, 'pol'))) +
       '</dl></div></div>' +
 
-      '<div class="dsec"><div class="dsec-h mono">FLAGGED SUMMARY</div><div class="dsec-b"><dl class="kv">' +
-        kvRow('flagged count', fmt(gv(c, 'flaggedCount'))) +
-        kvRow('flagged area', fmt(gv(c, 'flaggedAreaTotalM2'), ' m²')) +
-        kvRow('findings listed', fmt(fs.length)) +
-      '</dl></div></div>' +
+      '<div class="dsec"><div class="dsec-h mono">MILITARY TAXONOMY v2</div><div class="dsec-b"><dl class="kv">' +
+        kvRow('flagged (all clusters)', fmt(gv(c, 'flaggedCount'))) +
+        kvRow('military findings', fmt(gv(c, 'militaryFindingCount') != null ? c.militaryFindingCount : fs.length)) +
+        kvRow('context demoted', fmt(gv(rc, 'CONTEXT'))) +
+        kvRow('insufficient', fmt(gv(rc, 'INSUFFICIENT'))) +
+        kvRow('class histogram', chParts.length ? chParts.join(' · ') : '—') +
+        kvRow('vision audit', vaLine) +
+      '</dl><p class="ep-cap mono">findings list military-activity candidates only — water / vegetation / river / regime signatures are demoted to context by the deterministic classifier (Gate-7 v2) and never reported as findings</p></div></div>' +
 
       '<div class="dsec"><div class="dsec-h mono">FINDINGS <span class="dim">' + esc(String(fs.length)) + '</span></div>' +
         (rows ? '<div id="find-rows">' + rows + '</div>' :
@@ -718,9 +737,11 @@
   function cropHtml(c, f) {
     var rd = gv(c, 'renders') || {};
     var pr = gv(c, 'pair') || {};
-    var crops = gv(rd, 'crops') || {};
     var fid = gv(f, 'id');
-    var crop = (fid != null && crops && crops[fid]) ? crops[fid] : null;
+    // v2 wiring: crops live ON THE FINDING (f.crops = {t0, t1}); the legacy
+    // renders.crops[fid] lookup never matched and silently fell back to the
+    // case composite — fixed, per-finding crops now drive the swipe.
+    var crop = gv(f, 'crops') || (gv(rd, 'crops') || {})[fid != null ? fid : ''] || null;
     var u0, u1, note;
     if (crop && (crop.t0 || crop.t1)) {
       u0 = assetUrl(crop.t0); u1 = assetUrl(crop.t1);
@@ -730,7 +751,7 @@
       note = 'NO PER-FINDING CROP FOR ' + (fid != null ? String(fid) : 'THIS FINDING') + ' — CASE-LEVEL COMPOSITE SHOWN (full strip, not cropped to this finding).';
     } else {
       return '<div class="img-missing wide">NO CROP AND NO CASE-LEVEL COMPOSITE IN MANIFEST — before/after swipe unavailable (honest empty state)</div>' +
-        '<p class="swipe-note">The render generator will attach crops keyed by finding id (renders.crops[&quot;' + esc(String(fid != null ? fid : '')) + '&quot;].t0/.t1).</p>';
+        '<p class="swipe-note">The render generator attaches crops keyed by finding id (findings[].crops.t0/.t1).</p>';
     }
     var id0 = 'BEFORE T0 · ' + (pr.t0Date || fmt(pr.t0Cycle));
     var id1 = 'AFTER T1 · ' + (pr.t1Date || fmt(pr.t1Cycle));
@@ -777,6 +798,16 @@
 
       '<div class="dsec"><div class="dsec-h mono">EPOCH PRESENCE — Z(HH) BY CYCLE</div><div class="dsec-b">' +
         epochBarsHtml(f) + '</div></div>' +
+
+      (function () {
+        var vf = gv(f, 'visionAudit') || null;
+        if (!vf) return '';
+        return '<div class="dsec"><div class="dsec-h mono">VISION AUDIT (MODEL QA)</div><div class="dsec-b">' +
+          '<div class="hyp"><div class="hyp-top"><span class="hyp-rank">VA</span>' +
+          '<span class="hyp-label">' + esc(String(vf.verdict || '—')) + '</span></div>' +
+          (vf.reason != null ? '<p class="hyp-why">' + esc(vf.reason) + '</p>' : '') +
+          '<p class="ep-cap mono">model judgment on the real T0/T1 crops — QA layer only, the deterministic classification is never re-graded</p></div></div></div>';
+      })() +
 
       '<div class="dsec"><div class="dsec-h mono">CLASSIFICATION — WHAT IT COULD BE</div><div class="dsec-b">' +
         hypothesesHtml(f) + '</div></div>' +
