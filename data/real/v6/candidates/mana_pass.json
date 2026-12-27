@@ -1,0 +1,91 @@
+{
+ "aoi": "mana_pass",
+ "grid": {
+  "rows": 1000,
+  "cols": 1000,
+  "res": 10.0,
+  "epsg": 32644,
+  "x0": 342335.0,
+  "y1": 3433415.0
+ },
+ "epochs": [
+  {
+   "tag": "T1",
+   "platform": "sentinel-1d",
+   "orbit": "ascending",
+   "utc": "2026-12-17T12:47:04.320176Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261217T124651_20261217T124716_005945_00B7AB_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T0",
+   "platform": "sentinel-1d",
+   "orbit": "descending",
+   "utc": "2026-11-19T00:42:51.811115Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261119T004239_20261119T004304_005529_00A948_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T2",
+   "platform": "sentinel-1d",
+   "orbit": "descending",
+   "utc": "2026-11-07T00:42:52.262058Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261107T004239_20261107T004304_005354_00A33B_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  }
+ ],
+ "sentinel2": {
+  "T0": {
+   "itemId": "S2A_T44RLV_20261118T052849_L2A",
+   "cloud": 0.001085,
+   "utc": "2026-11-18T05:30:23.047000Z",
+   "collection": "sentinel-2-c1-l2a"
+  },
+  "T1": {
+   "itemId": "S2C_T44RLV_20261216T052916_L2A",
+   "cloud": 47.184187,
+   "utc": "2026-12-16T05:30:17.440000Z",
+   "collection": "sentinel-2-c1-l2a"
+  }
+ },
+ "params": {
+  "zMin": 6.0,
+  "areaMinM2": 600.0,
+  "areaMaxM2": 50000.0,
+  "arMin": 4.0,
+  "lenMinM": 100.0,
+  "postingM": 10.0
+ },
+ "fieldStats": {
+  "median_dVV": -0.6798381805419922,
+  "mad_dVV": 2.654818534851074,
+  "median_dVH": -0.1732954978942871,
+  "mad_dVH": 2.177049160003662
+ },
+ "rejections": {
+  "G1_firewall": 0,
+  "G2_ndwi": 0,
+  "G3_ndsi": 0,
+  "G4_slope": 0,
+  "G5_snr": 0,
+  "G6_morphology": 0,
+  "G7_novelty": 0
+ },
+ "tallies": {
+  "scanned_m2": 100000000.0,
+  "firewall_m2": 98744300.0,
+  "steep_m2": 82700.0,
+  "low_evidence_m2": 1254400.0,
+  "candidate_m2": 0,
+  "survivor_m2": 0
+ },
+ "survivorCount": 0,
+ "candidateCount": 0,
+ "candidates": [],
+ "log": {
+  "aoi": "mana_pass"
+ }
+}

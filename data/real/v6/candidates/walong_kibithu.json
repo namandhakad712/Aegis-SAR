@@ -1,0 +1,91 @@
+{
+ "aoi": "walong_kibithu",
+ "grid": {
+  "rows": 1200,
+  "cols": 1200,
+  "res": 10.0,
+  "epsg": 32647,
+  "x0": 299195.0,
+  "y1": 3119065.0
+ },
+ "epochs": [
+  {
+   "tag": "T1",
+   "platform": "sentinel-1d",
+   "orbit": "ascending",
+   "utc": "2026-12-20T11:32:26.069253Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261220T113213_20261220T113238_005988_00B92C_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T0",
+   "platform": "sentinel-1d",
+   "orbit": "descending",
+   "utc": "2026-11-21T23:29:38.517462Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261121T232926_20261121T232951_005572_00AAC0_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T2",
+   "platform": "sentinel-1d",
+   "orbit": "descending",
+   "utc": "2026-11-09T23:29:38.802681Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261109T232926_20261109T232951_005397_00A4B8_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  }
+ ],
+ "sentinel2": {
+  "T0": {
+   "itemId": "S2B_T47RKM_20261120T041349_L2A",
+   "cloud": 0.596119,
+   "utc": "2026-11-20T04:20:35.722000Z",
+   "collection": "sentinel-2-c1-l2a"
+  },
+  "T1": {
+   "itemId": "S2B_T47RKM_20261220T041634_L2A",
+   "cloud": 0.022389,
+   "utc": "2026-12-20T04:20:35.386000Z",
+   "collection": "sentinel-2-c1-l2a"
+  }
+ },
+ "params": {
+  "zMin": 6.0,
+  "areaMinM2": 600.0,
+  "areaMaxM2": 50000.0,
+  "arMin": 4.0,
+  "lenMinM": 100.0,
+  "postingM": 10.0
+ },
+ "fieldStats": {
+  "median_dVV": -0.38758230209350586,
+  "mad_dVV": 3.4304754734039307,
+  "median_dVH": -0.7715640068054199,
+  "mad_dVH": 3.043409824371338
+ },
+ "rejections": {
+  "G1_firewall": 0,
+  "G2_ndwi": 0,
+  "G3_ndsi": 0,
+  "G4_slope": 0,
+  "G5_snr": 0,
+  "G6_morphology": 0,
+  "G7_novelty": 0
+ },
+ "tallies": {
+  "scanned_m2": 144000000.0,
+  "firewall_m2": 3096600.0,
+  "steep_m2": 938100.0,
+  "low_evidence_m2": 139965300.0,
+  "candidate_m2": 0,
+  "survivor_m2": 0
+ },
+ "survivorCount": 0,
+ "candidateCount": 0,
+ "candidates": [],
+ "log": {
+  "aoi": "walong_kibithu"
+ }
+}

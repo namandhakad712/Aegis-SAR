@@ -1,115 +1,7 @@
 {
- "schema": "aegis.v6.watchlist/1.0",
- "note": "Reconstructed 1:1 from v6cache/staged/*_meta.json after the sandbox recycle; each entry is the exact dict the stager used (thar box re-labeled per its reclassification record). nc_thar_dunes is superseded by nc_thar_dunes2 + thar_agri_expansion.",
+ "schema": "aegis.v7.watchlist/1.0",
+ "note": "v7 corridor watchlist: existing v6 AOIs kept verbatim from staged metas; 7 new frontier/maritime corridors geocoded via OSM Nominatim (provenance in each entry). NISAR remains blocked (no Earthdata credentials) - Sentinel-1 RTC 10 m fallback per doctrine.",
  "aois": [
-  {
-   "id": "chardham_gangotri",
-   "center": [
-    78.9399,
-    30.9944
-   ],
-   "halfWidthKm": 4,
-   "kind": "highway-widening",
-   "name": "Char Dham all-weather road widening, Uttarkashi-Gangotri NH-34 (Uttarkashi district, Uttarakhand)",
-   "activity": "889 km Char Dham program ~75% complete with the remainder targeted for end-2026; active slope cutting, retaining works and widening on the Uttarkashi-Gangotri stretch.",
-   "verified": {
-    "coords": "OpenStreetMap Nominatim 'Gangotri' town node, Bhatwari, Uttarkashi",
-    "status": [
-     "Wikipedia Char Dham Highway",
-     "project 75% complete reporting"
-    ],
-    "urls": [
-     "https://nominatim.openstreetmap.org/search?q=Gangotri",
-     "https://en.wikipedia.org/wiki/Char_Dham_Highway"
-    ]
-   },
-   "confidence": "HIGH"
-  },
-  {
-   "id": "dak_punjab",
-   "center": [
-    76.0413,
-    30.2624
-   ],
-   "halfWidthKm": 5,
-   "kind": "expressway-works",
-   "name": "Delhi-Amritsar-Katra Expressway finishing works, Bhawanigarh section (Sangrur, Punjab)",
-   "activity": "Punjab packages ~90% complete with finishing works, interchange construction and re-tendered sections active through 2025-2026 (overall completion pushed to 2026-2028). Low-relief plains, snow-free in Nov-Dec \u2014 winter-safe physics window.",
-   "verified": {
-    "coords": "OpenStreetMap Nominatim 'Bhawanigarh' town node (expressway passes Bhawanigarh)",
-    "status": [
-     "Wikipedia DAK Expressway: Punjab section ~90% complete, packages re-tendered, deadline 2026-2028"
-    ],
-    "urls": [
-     "https://nominatim.openstreetmap.org/search?q=Bhawanigarh",
-     "https://en.wikipedia.org/wiki/Delhi%E2%80%93Amritsar%E2%80%93Katra_Expressway"
-    ]
-   },
-   "confidence": "HIGH"
-  },
-  {
-   "id": "navi_mumbai_apron",
-   "center": [
-    73.0657,
-    18.9914
-   ],
-   "halfWidthKm": 4,
-   "kind": "airport-finishing-works",
-   "name": "Navi Mumbai International Airport apron & terminal finishing works (Panvel, Raigad, Maharashtra)",
-   "activity": "Airport commissioned Dec 2025 with apron, taxiway and terminal finishing works continuing through 2026 \u2014 heavy concrete/paving activity on low-relief coastal plains, snow-free physics window.",
-   "verified": {
-    "coords": "OpenStreetMap Nominatim 'Navi Mumbai International Airport' node (Targhar, Panvel)",
-    "status": [
-     "Wikipedia Navi Mumbai International Airport"
-    ],
-    "urls": [
-     "https://nominatim.openstreetmap.org/search?q=Navi+Mumbai+International+Airport"
-    ]
-   },
-   "confidence": "HIGH"
-  },
-  {
-   "id": "nc_little_rann",
-   "center": [
-    71.05,
-    23.4
-   ],
-   "halfWidthKm": 4,
-   "kind": "NEGATIVE-CONTROL",
-   "name": "Little Rann of Kutch salt-flat core (Rapar Taluka, Kutch, Gujarat)",
-   "activity": "Stable tidal salt flat far from any construction. Gates MUST produce zero findings; any alert here is a false alarm and fails the mission audit.",
-   "verified": {
-    "coords": "OpenStreetMap Nominatim 'Little Rann of Kutch' wetland (bbox 23.09-23.63N, 70.71-71.39E); center chosen inside the core, >8 km from mapped roads",
-    "status": [
-     "Nominatim wetland feature"
-    ],
-    "urls": [
-     "https://nominatim.openstreetmap.org/search?q=Little+Rann+of+Kutch"
-    ]
-   },
-   "confidence": "HIGH"
-  },
-  {
-   "id": "nc_thar_dunes2",
-   "center": [
-    69.92,
-    26.55
-   ],
-   "halfWidthKm": 3.5,
-   "kind": "NEGATIVE-CONTROL",
-   "name": "Thar parabolic dune core, west of Desert NP agro-fringe (Jaisalmer district, Rajasthan)",
-   "activity": "Stable unbroken parabolic dune belt, verified barren via Sentinel-2 browse on 2026-12-25 (no fields, roads or structures in the box). Gates MUST produce zero verified findings.",
-   "verified": {
-    "coords": "mission S2 browse check 2026-12-25 + Wikipedia Desert National Park extent",
-    "status": [
-     "visual barren-verification by operator vision review"
-    ],
-    "urls": [
-     "https://en.wikipedia.org/wiki/Desert_National_Park"
-    ]
-   },
-   "confidence": "HIGH"
-  },
   {
    "id": "nyoma_alg",
    "center": [
@@ -176,6 +68,222 @@
    "confidence": "HIGH"
   },
   {
+   "id": "zojila_tunnel",
+   "center": [
+    75.4821,
+    34.2856
+   ],
+   "halfWidthKm": 5,
+   "kind": "tunnel-approach-works",
+   "name": "Zoji La Tunnel corridor (Kargil district, Ladakh)",
+   "activity": "13.15 km twin-tube tunnel under active excavation through 2026: 6 km bored from the East Portal by Jan 2026, ~85% overall complete, commissioning target 2027; portal yards, spoil handling and approach works are visibly changing.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim 'Zoji La Tunnel' node (mapped as under-construction highway feature)",
+    "status": [
+     "ladakh.gov.in DC Drass East Portal visit 2026-05-14",
+     "Wikipedia Zoji-la Tunnel ~85% complete"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Zoji+La+tunnel",
+     "https://ladakh.gov.in/dc-drass-visits-eastern-portal-of-zojila-tunnel-project-lauds-sincere-efforts-of-officials-workers-of-meil",
+     "https://en.wikipedia.org/wiki/Zoji-la_Tunnel"
+    ]
+   },
+   "confidence": "HIGH"
+  },
+  {
+   "id": "darbuk_shyok",
+   "center": [
+    78.1227,
+    34.0943
+   ],
+   "halfWidthKm": 6.0,
+   "kind": "frontier-highway-works",
+   "name": "Darbuk-Shyok-DBO axis road corridor (Ladakh)",
+   "activity": "Darbuk-Shyok-Daulat Beg Oldi axis: the single strategic all-weather road sustaining India's northernmost Ladakh outposts; publicly documented widening, bridging and fresh-surfacing works along the Shyok reach.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim: Durbuk, Leh district, Ladakh, India",
+    "status": [
+     "Nominatim geocode v7 watchlist build"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Darbuk%2C%20Ladakh%2C%20India"
+    ]
+   },
+   "confidence": "MED"
+  },
+  {
+   "id": "walong_kibithu",
+   "center": [
+    97.0166,
+    28.1288
+   ],
+   "halfWidthKm": 6.0,
+   "kind": "frontier-highway-works",
+   "name": "Walong-Kibithu frontier highway corridor (Anjaw, Arunachal Pradesh)",
+   "activity": "Walong-Kibithu axis on the Lohit frontier: the shoulder-widened all-weather highway sustaining India's easternmost Arunachal posts; open reporting documents ongoing realignment and surfacing works.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim: Walong, Walong Circle, Anjaw district, Arunachal Pradesh, 792104, India",
+    "status": [
+     "Nominatim geocode v7 watchlist build"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Walong%2C%20Anjaw%2C%20Arunachal%20Pradesh%2C%20India"
+    ]
+   },
+   "confidence": "MED"
+  },
+  {
+   "id": "chushul_pangong",
+   "center": [
+    78.6441,
+    33.6009
+   ],
+   "halfWidthKm": 5.0,
+   "kind": "frontier-corridor-works",
+   "name": "Chushul sector - Pangong Tso southern shore corridor (Ladakh)",
+   "activity": "Chushul sector facing the Pangong Tso line of approach: track upgrades, bridge construction and camp hardening documented in open reporting.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim: Chushul, Leh district, Ladakh, India",
+    "status": [
+     "Nominatim geocode v7 watchlist build"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Chushul%2C%20Ladakh%2C%20India"
+    ]
+   },
+   "confidence": "MED"
+  },
+  {
+   "id": "nathu_la",
+   "center": [
+    88.8309,
+    27.3868
+   ],
+   "halfWidthKm": 5.0,
+   "kind": "frontier-logistics-works",
+   "name": "Nathu La pass logistics corridor (Sikkim)",
+   "activity": "Nathu La pass and its trunk approach roads: documented widening, shelter construction and parking-apron works on the Sikkim-Tibet trade axis.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim: Nathu La \u4e43\u5806\u62c9\u5c71\u53e3, Sherathang, Gangtok subdivision, Gangtok, Sikkim, India",
+    "status": [
+     "Nominatim geocode v7 watchlist build"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Nathu%20La%2C%20Sikkim%2C%20India"
+    ]
+   },
+   "confidence": "MED"
+  },
+  {
+   "id": "mana_pass",
+   "center": [
+    79.4013,
+    30.9794
+   ],
+   "halfWidthKm": 5.0,
+   "kind": "frontier-road-works",
+   "name": "Mana pass - Badrinath border road corridor (Chamoli, Uttarakhand)",
+   "activity": "Mana pass axis beyond Badrinath: the border road to the pass (and the documented push beyond) with fresh cut-slope and surfacing works.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim: Mana Pass Road, Mana, Joshimath Tehsil, Chamoli, Uttarakhand, India",
+    "status": [
+     "Nominatim geocode v7 watchlist build"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Mana%20Pass%2C%20Uttarakhand%2C%20India"
+    ]
+   },
+   "confidence": "MED"
+  },
+  {
+   "id": "chardham_gangotri",
+   "center": [
+    78.9399,
+    30.9944
+   ],
+   "halfWidthKm": 4,
+   "kind": "highway-widening",
+   "name": "Char Dham all-weather road widening, Uttarkashi-Gangotri NH-34 (Uttarkashi district, Uttarakhand)",
+   "activity": "889 km Char Dham program ~75% complete with the remainder targeted for end-2026; active slope cutting, retaining works and widening on the Uttarkashi-Gangotri stretch.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim 'Gangotri' town node, Bhatwari, Uttarkashi",
+    "status": [
+     "Wikipedia Char Dham Highway",
+     "project 75% complete reporting"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Gangotri",
+     "https://en.wikipedia.org/wiki/Char_Dham_Highway"
+    ]
+   },
+   "confidence": "HIGH"
+  },
+  {
+   "id": "dak_punjab",
+   "center": [
+    76.0413,
+    30.2624
+   ],
+   "halfWidthKm": 5,
+   "kind": "expressway-works",
+   "name": "Delhi-Amritsar-Katra Expressway finishing works, Bhawanigarh section (Sangrur, Punjab)",
+   "activity": "Punjab packages ~90% complete with finishing works, interchange construction and re-tendered sections active through 2025-2026 (overall completion pushed to 2026-2028). Low-relief plains, snow-free in Nov-Dec \u2014 winter-safe physics window.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim 'Bhawanigarh' town node (expressway passes Bhawanigarh)",
+    "status": [
+     "Wikipedia DAK Expressway: Punjab section ~90% complete, packages re-tendered, deadline 2026-2028"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Bhawanigarh",
+     "https://en.wikipedia.org/wiki/Delhi%E2%80%93Amritsar%E2%80%93Katra_Expressway"
+    ]
+   },
+   "confidence": "HIGH"
+  },
+  {
+   "id": "great_nicobar",
+   "center": [
+    93.9328,
+    7.0088
+   ],
+   "halfWidthKm": 10.0,
+   "kind": "strategic-maritime-works",
+   "name": "Great Nicobar - Campbell Bay strategic maritime corridor",
+   "activity": "Great Nicobar development zone: the approved international trans-shipment port at Galathea Bay plus airfield/naval facility upgrades documented in public EIA and press reporting - a Malacca-Strait gateway build.",
+   "verified": {
+    "coords": "OpenStreetMap Nominatim: Campbell Bay, Great Nicobar, Nicobar, Andaman and Nicobar Islands, 744302, India",
+    "status": [
+     "Nominatim geocode v7 watchlist build"
+    ],
+    "urls": [
+     "https://nominatim.openstreetmap.org/search?q=Campbell%20Bay%2C%20Great%20Nicobar%2C%20Andaman%20and%20Nicobar%20Islands%2C%20India"
+    ]
+   },
+   "confidence": "MED"
+  },
+  {
+   "id": "vadhavan_port",
+   "center": [
+    72.66,
+    19.93
+   ],
+   "halfWidthKm": 6,
+   "kind": "port-reclamation",
+   "name": "Vadhavan Port reclamation (Palghar district, Maharashtra)",
+   "activity": "India's largest active port project: groundbreaking Aug 2024, offshore reclamation and breakwater works ongoing through 2025-2026, Rs 45,000 crore program \u2014 massive coastal earthwork change.",
+   "verified": {
+    "coords": "Wikipedia Vadhavan Port infobox 19.9300N 72.6600E",
+    "status": [
+     "Wikipedia: groundbreaking 2024-08-30, approvals 2025-02, cost update Jan 2026"
+    ],
+    "urls": [
+     "https://en.wikipedia.org/wiki/Vadhavan_Port"
+    ]
+   },
+   "confidence": "HIGH"
+  },
+  {
    "id": "thar_agri_expansion",
    "center": [
     70.25,
@@ -200,46 +308,64 @@
    "stagedBundleSha256": "c5bca59f812081ba774ddf6fd5bb0f6845d1cbda324d790115804c844cfd9af0"
   },
   {
-   "id": "vadhavan_port",
+   "id": "navi_mumbai_apron",
    "center": [
-    72.66,
-    19.93
+    73.0657,
+    18.9914
    ],
-   "halfWidthKm": 6,
-   "kind": "port-reclamation",
-   "name": "Vadhavan Port reclamation (Palghar district, Maharashtra)",
-   "activity": "India's largest active port project: groundbreaking Aug 2024, offshore reclamation and breakwater works ongoing through 2025-2026, Rs 45,000 crore program \u2014 massive coastal earthwork change.",
+   "halfWidthKm": 4,
+   "kind": "CIVIL-VALIDATION",
+   "name": "Navi Mumbai International Airport apron & terminal finishing works (Panvel, Raigad, Maharashtra)",
+   "activity": "Airport commissioned Dec 2025 with apron, taxiway and terminal finishing works continuing through 2026 \u2014 heavy concrete/paving activity on low-relief coastal plains, snow-free physics window. [v7: classified as civilian metro airport validation, not a strategic-corridor finding.]",
    "verified": {
-    "coords": "Wikipedia Vadhavan Port infobox 19.9300N 72.6600E",
+    "coords": "OpenStreetMap Nominatim 'Navi Mumbai International Airport' node (Targhar, Panvel)",
     "status": [
-     "Wikipedia: groundbreaking 2024-08-30, approvals 2025-02, cost update Jan 2026"
+     "Wikipedia Navi Mumbai International Airport"
     ],
     "urls": [
-     "https://en.wikipedia.org/wiki/Vadhavan_Port"
+     "https://nominatim.openstreetmap.org/search?q=Navi+Mumbai+International+Airport"
     ]
    },
    "confidence": "HIGH"
   },
   {
-   "id": "zojila_tunnel",
+   "id": "nc_little_rann",
    "center": [
-    75.4821,
-    34.2856
+    71.05,
+    23.4
    ],
-   "halfWidthKm": 5,
-   "kind": "tunnel-approach-works",
-   "name": "Zoji La Tunnel corridor (Kargil district, Ladakh)",
-   "activity": "13.15 km twin-tube tunnel under active excavation through 2026: 6 km bored from the East Portal by Jan 2026, ~85% overall complete, commissioning target 2027; portal yards, spoil handling and approach works are visibly changing.",
+   "halfWidthKm": 4,
+   "kind": "NEGATIVE-CONTROL",
+   "name": "Little Rann of Kutch salt-flat core (Rapar Taluka, Kutch, Gujarat)",
+   "activity": "Stable tidal salt flat far from any construction. Gates MUST produce zero findings; any alert here is a false alarm and fails the mission audit.",
    "verified": {
-    "coords": "OpenStreetMap Nominatim 'Zoji La Tunnel' node (mapped as under-construction highway feature)",
+    "coords": "OpenStreetMap Nominatim 'Little Rann of Kutch' wetland (bbox 23.09-23.63N, 70.71-71.39E); center chosen inside the core, >8 km from mapped roads",
     "status": [
-     "ladakh.gov.in DC Drass East Portal visit 2026-05-14",
-     "Wikipedia Zoji-la Tunnel ~85% complete"
+     "Nominatim wetland feature"
     ],
     "urls": [
-     "https://nominatim.openstreetmap.org/search?q=Zoji+La+tunnel",
-     "https://ladakh.gov.in/dc-drass-visits-eastern-portal-of-zojila-tunnel-project-lauds-sincere-efforts-of-officials-workers-of-meil",
-     "https://en.wikipedia.org/wiki/Zoji-la_Tunnel"
+     "https://nominatim.openstreetmap.org/search?q=Little+Rann+of+Kutch"
+    ]
+   },
+   "confidence": "HIGH"
+  },
+  {
+   "id": "nc_thar_dunes2",
+   "center": [
+    69.92,
+    26.55
+   ],
+   "halfWidthKm": 3.5,
+   "kind": "NEGATIVE-CONTROL",
+   "name": "Thar parabolic dune core, west of Desert NP agro-fringe (Jaisalmer district, Rajasthan)",
+   "activity": "Stable unbroken parabolic dune belt, verified barren via Sentinel-2 browse on 2026-12-25 (no fields, roads or structures in the box). Gates MUST produce zero verified findings.",
+   "verified": {
+    "coords": "mission S2 browse check 2026-12-25 + Wikipedia Desert National Park extent",
+    "status": [
+     "visual barren-verification by operator vision review"
+    ],
+    "urls": [
+     "https://en.wikipedia.org/wiki/Desert_National_Park"
     ]
    },
    "confidence": "HIGH"

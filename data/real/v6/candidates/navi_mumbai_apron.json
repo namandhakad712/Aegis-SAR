@@ -2395,9 +2395,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0045/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0045/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0045/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0045/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0045/composite.png"
+    "data/panels/navi_mumbai_apron_f0045/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.8% pure-black",
+    "opt_t0: 91.4% pure-black"
    ],
    "cropsCenterRC": [
     267,
@@ -2863,9 +2865,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0054/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0054/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0054/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0054/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0054/composite.png"
+    "data/panels/navi_mumbai_apron_f0054/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.7% pure-black",
+    "opt_t0: 91.3% pure-black"
    ],
    "cropsCenterRC": [
     286,
@@ -2922,9 +2926,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0055/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0055/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0055/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0055/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0055/composite.png"
+    "data/panels/navi_mumbai_apron_f0055/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.6% pure-black",
+    "opt_t0: 91.3% pure-black"
    ],
    "cropsCenterRC": [
     288,
@@ -2981,9 +2987,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0056/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0056/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0056/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0056/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0056/composite.png"
+    "data/panels/navi_mumbai_apron_f0056/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.8% pure-black",
+    "opt_t0: 91.4% pure-black"
    ],
    "cropsCenterRC": [
     287,
@@ -3091,9 +3099,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0058/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0058/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0058/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0058/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0058/composite.png"
+    "data/panels/navi_mumbai_apron_f0058/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.3% pure-black",
+    "opt_t0: 91.0% pure-black"
    ],
    "cropsCenterRC": [
     292,
@@ -3201,9 +3211,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0060/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0060/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0060/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0060/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0060/composite.png"
+    "data/panels/navi_mumbai_apron_f0060/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.8% pure-black",
+    "opt_t0: 91.4% pure-black"
    ],
    "cropsCenterRC": [
     301,
@@ -3514,9 +3526,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0066/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0066/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0066/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0066/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0066/composite.png"
+    "data/panels/navi_mumbai_apron_f0066/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.6% pure-black",
+    "opt_t0: 91.3% pure-black"
    ],
    "cropsCenterRC": [
     312,
@@ -3624,9 +3638,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0068/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0068/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0068/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0068/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0068/composite.png"
+    "data/panels/navi_mumbai_apron_f0068/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.8% pure-black",
+    "opt_t0: 91.4% pure-black"
    ],
    "cropsCenterRC": [
     318,
@@ -3783,9 +3799,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0071/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0071/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0071/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0071/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0071/composite.png"
+    "data/panels/navi_mumbai_apron_f0071/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 89.5% pure-black",
+    "opt_t0: 89.2% pure-black"
    ],
    "cropsCenterRC": [
     326,
@@ -4094,9 +4112,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0077/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0077/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0077/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0077/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0077/composite.png"
+    "data/panels/navi_mumbai_apron_f0077/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.6% pure-black",
+    "opt_t0: 91.3% pure-black"
    ],
    "cropsCenterRC": [
     327,
@@ -4204,9 +4224,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0079/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0079/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0079/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0079/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0079/composite.png"
+    "data/panels/navi_mumbai_apron_f0079/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.9% pure-black",
+    "opt_t0: 91.6% pure-black"
    ],
    "cropsCenterRC": [
     328,
@@ -4366,9 +4388,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0082/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0082/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0082/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0082/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0082/composite.png"
+    "data/panels/navi_mumbai_apron_f0082/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.9% pure-black",
+    "opt_t0: 91.6% pure-black"
    ],
    "cropsCenterRC": [
     336,
@@ -4475,9 +4499,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0084/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0084/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0084/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0084/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0084/composite.png"
+    "data/panels/navi_mumbai_apron_f0084/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.8% pure-black",
+    "opt_t0: 91.4% pure-black"
    ],
    "cropsCenterRC": [
     339,
@@ -4940,9 +4966,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0093/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0093/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0093/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0093/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0093/composite.png"
+    "data/panels/navi_mumbai_apron_f0093/dz_heat.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.4% pure-black",
+    "opt_t0: 91.0% pure-black"
    ],
    "cropsCenterRC": [
     373,
@@ -5911,9 +5939,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0112/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0112/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0112/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0112/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0112/composite.png"
+    "data/panels/navi_mumbai_apron_f0112/opt_t0.png"
+   ],
+   "panelVoids": [
+    "dz_heat: std=9.51 uniform",
+    "opt_t1: 91.8% pure-black"
    ],
    "cropsCenterRC": [
     510,
@@ -6322,9 +6352,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0120/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0120/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0120/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0120/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0120/composite.png"
+    "data/panels/navi_mumbai_apron_f0120/dz_heat.png",
+    "data/panels/navi_mumbai_apron_f0120/opt_t0.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.8% pure-black"
    ],
    "cropsCenterRC": [
     577,
@@ -6482,9 +6514,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0123/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0123/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0123/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0123/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0123/composite.png"
+    "data/panels/navi_mumbai_apron_f0123/dz_heat.png",
+    "data/panels/navi_mumbai_apron_f0123/opt_t0.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.0% pure-black"
    ],
    "cropsCenterRC": [
     593,
@@ -6794,9 +6828,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0129/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0129/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0129/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0129/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0129/composite.png"
+    "data/panels/navi_mumbai_apron_f0129/dz_heat.png",
+    "data/panels/navi_mumbai_apron_f0129/opt_t0.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 90.9% pure-black"
    ],
    "cropsCenterRC": [
     641,
@@ -7564,9 +7600,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0144/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0144/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0144/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0144/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0144/composite.png"
+    "data/panels/navi_mumbai_apron_f0144/dz_heat.png",
+    "data/panels/navi_mumbai_apron_f0144/opt_t0.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.8% pure-black"
    ],
    "cropsCenterRC": [
     723,
@@ -7724,9 +7762,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0147/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0147/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0147/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0147/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0147/composite.png"
+    "data/panels/navi_mumbai_apron_f0147/dz_heat.png",
+    "data/panels/navi_mumbai_apron_f0147/opt_t0.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 92.0% pure-black"
    ],
    "cropsCenterRC": [
     725,
@@ -7884,9 +7924,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0150/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0150/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0150/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0150/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0150/composite.png"
+    "data/panels/navi_mumbai_apron_f0150/dz_heat.png",
+    "data/panels/navi_mumbai_apron_f0150/opt_t0.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.8% pure-black"
    ],
    "cropsCenterRC": [
     730,
@@ -7943,9 +7985,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0151/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0151/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0151/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0151/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0151/composite.png"
+    "data/panels/navi_mumbai_apron_f0151/dz_heat.png",
+    "data/panels/navi_mumbai_apron_f0151/opt_t0.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.7% pure-black"
    ],
    "cropsCenterRC": [
     731,
@@ -8002,9 +8046,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0152/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0152/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0152/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0152/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0152/composite.png"
+    "data/panels/navi_mumbai_apron_f0152/dz_heat.png",
+    "data/panels/navi_mumbai_apron_f0152/opt_t0.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.5% pure-black"
    ],
    "cropsCenterRC": [
     734,
@@ -8163,9 +8209,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0155/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0155/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0155/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0155/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0155/composite.png"
+    "data/panels/navi_mumbai_apron_f0155/dz_heat.png",
+    "data/panels/navi_mumbai_apron_f0155/opt_t0.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 91.4% pure-black"
    ],
    "cropsCenterRC": [
     740,
@@ -8931,9 +8979,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0170/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0170/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0170/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0170/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0170/composite.png"
+    "data/panels/navi_mumbai_apron_f0170/dz_heat.png",
+    "data/panels/navi_mumbai_apron_f0170/opt_t0.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 89.7% pure-black"
    ],
    "cropsCenterRC": [
     767,
@@ -8990,9 +9040,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0171/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0171/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0171/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0171/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0171/composite.png"
+    "data/panels/navi_mumbai_apron_f0171/dz_heat.png",
+    "data/panels/navi_mumbai_apron_f0171/opt_t0.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 89.3% pure-black"
    ],
    "cropsCenterRC": [
     773,
@@ -9049,9 +9101,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0172/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0172/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0172/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0172/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0172/composite.png"
+    "data/panels/navi_mumbai_apron_f0172/dz_heat.png",
+    "data/panels/navi_mumbai_apron_f0172/opt_t0.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 87.7% pure-black"
    ],
    "cropsCenterRC": [
     778,
@@ -9311,9 +9365,11 @@
    "panels": [
     "data/panels/navi_mumbai_apron_f0177/sar_t0.png",
     "data/panels/navi_mumbai_apron_f0177/sar_t1.png",
-    "data/panels/navi_mumbai_apron_f0177/opt_t1.png",
-    "data/panels/navi_mumbai_apron_f0177/opt_t0.png",
-    "data/panels/navi_mumbai_apron_f0177/composite.png"
+    "data/panels/navi_mumbai_apron_f0177/dz_heat.png",
+    "data/panels/navi_mumbai_apron_f0177/opt_t0.png"
+   ],
+   "panelVoids": [
+    "opt_t1: 88.2% pure-black"
    ],
    "cropsCenterRC": [
     786,

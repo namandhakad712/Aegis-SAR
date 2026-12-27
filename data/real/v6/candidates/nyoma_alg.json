@@ -242,10 +242,11 @@
    "panels": [
     "data/panels/nyoma_alg_f0003/sar_t0.png",
     "data/panels/nyoma_alg_f0003/sar_t1.png",
+    "data/panels/nyoma_alg_f0003/dz_heat.png",
     "data/panels/nyoma_alg_f0003/opt_t1.png",
-    "data/panels/nyoma_alg_f0003/opt_t0.png",
-    "data/panels/nyoma_alg_f0003/composite.png"
+    "data/panels/nyoma_alg_f0003/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     90,
     329
@@ -401,10 +402,11 @@
    "panels": [
     "data/panels/nyoma_alg_f0006/sar_t0.png",
     "data/panels/nyoma_alg_f0006/sar_t1.png",
+    "data/panels/nyoma_alg_f0006/dz_heat.png",
     "data/panels/nyoma_alg_f0006/opt_t1.png",
-    "data/panels/nyoma_alg_f0006/opt_t0.png",
-    "data/panels/nyoma_alg_f0006/composite.png"
+    "data/panels/nyoma_alg_f0006/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     175,
     200
@@ -560,10 +562,11 @@
    "panels": [
     "data/panels/nyoma_alg_f0009/sar_t0.png",
     "data/panels/nyoma_alg_f0009/sar_t1.png",
+    "data/panels/nyoma_alg_f0009/dz_heat.png",
     "data/panels/nyoma_alg_f0009/opt_t1.png",
-    "data/panels/nyoma_alg_f0009/opt_t0.png",
-    "data/panels/nyoma_alg_f0009/composite.png"
+    "data/panels/nyoma_alg_f0009/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     184,
     459
@@ -619,10 +622,11 @@
    "panels": [
     "data/panels/nyoma_alg_f0010/sar_t0.png",
     "data/panels/nyoma_alg_f0010/sar_t1.png",
+    "data/panels/nyoma_alg_f0010/dz_heat.png",
     "data/panels/nyoma_alg_f0010/opt_t1.png",
-    "data/panels/nyoma_alg_f0010/opt_t0.png",
-    "data/panels/nyoma_alg_f0010/composite.png"
+    "data/panels/nyoma_alg_f0010/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     190,
     626
@@ -778,10 +782,11 @@
    "panels": [
     "data/panels/nyoma_alg_f0013/sar_t0.png",
     "data/panels/nyoma_alg_f0013/sar_t1.png",
+    "data/panels/nyoma_alg_f0013/dz_heat.png",
     "data/panels/nyoma_alg_f0013/opt_t1.png",
-    "data/panels/nyoma_alg_f0013/opt_t0.png",
-    "data/panels/nyoma_alg_f0013/composite.png"
+    "data/panels/nyoma_alg_f0013/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     197,
     461
@@ -887,10 +892,11 @@
    "panels": [
     "data/panels/nyoma_alg_f0015/sar_t0.png",
     "data/panels/nyoma_alg_f0015/sar_t1.png",
+    "data/panels/nyoma_alg_f0015/dz_heat.png",
     "data/panels/nyoma_alg_f0015/opt_t1.png",
-    "data/panels/nyoma_alg_f0015/opt_t0.png",
-    "data/panels/nyoma_alg_f0015/composite.png"
+    "data/panels/nyoma_alg_f0015/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     218,
     18
@@ -996,10 +1002,11 @@
    "panels": [
     "data/panels/nyoma_alg_f0017/sar_t0.png",
     "data/panels/nyoma_alg_f0017/sar_t1.png",
+    "data/panels/nyoma_alg_f0017/dz_heat.png",
     "data/panels/nyoma_alg_f0017/opt_t1.png",
-    "data/panels/nyoma_alg_f0017/opt_t0.png",
-    "data/panels/nyoma_alg_f0017/composite.png"
+    "data/panels/nyoma_alg_f0017/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     228,
     112
@@ -1105,10 +1112,11 @@
    "panels": [
     "data/panels/nyoma_alg_f0019/sar_t0.png",
     "data/panels/nyoma_alg_f0019/sar_t1.png",
+    "data/panels/nyoma_alg_f0019/dz_heat.png",
     "data/panels/nyoma_alg_f0019/opt_t1.png",
-    "data/panels/nyoma_alg_f0019/opt_t0.png",
-    "data/panels/nyoma_alg_f0019/composite.png"
+    "data/panels/nyoma_alg_f0019/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     241,
     735
@@ -1215,10 +1223,11 @@
    "panels": [
     "data/panels/nyoma_alg_f0021/sar_t0.png",
     "data/panels/nyoma_alg_f0021/sar_t1.png",
+    "data/panels/nyoma_alg_f0021/dz_heat.png",
     "data/panels/nyoma_alg_f0021/opt_t1.png",
-    "data/panels/nyoma_alg_f0021/opt_t0.png",
-    "data/panels/nyoma_alg_f0021/composite.png"
+    "data/panels/nyoma_alg_f0021/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     312,
     457
@@ -1425,8 +1434,10 @@
     "data/panels/nyoma_alg_f0025/sar_t0.png",
     "data/panels/nyoma_alg_f0025/sar_t1.png",
     "data/panels/nyoma_alg_f0025/opt_t1.png",
-    "data/panels/nyoma_alg_f0025/opt_t0.png",
-    "data/panels/nyoma_alg_f0025/composite.png"
+    "data/panels/nyoma_alg_f0025/opt_t0.png"
+   ],
+   "panelVoids": [
+    "dz_heat: std=8.03 uniform"
    ],
    "cropsCenterRC": [
     416,
@@ -1484,8 +1495,10 @@
     "data/panels/nyoma_alg_f0026/sar_t0.png",
     "data/panels/nyoma_alg_f0026/sar_t1.png",
     "data/panels/nyoma_alg_f0026/opt_t1.png",
-    "data/panels/nyoma_alg_f0026/opt_t0.png",
-    "data/panels/nyoma_alg_f0026/composite.png"
+    "data/panels/nyoma_alg_f0026/opt_t0.png"
+   ],
+   "panelVoids": [
+    "dz_heat: std=8.10 uniform"
    ],
    "cropsCenterRC": [
     441,
@@ -1543,8 +1556,10 @@
     "data/panels/nyoma_alg_f0027/sar_t0.png",
     "data/panels/nyoma_alg_f0027/sar_t1.png",
     "data/panels/nyoma_alg_f0027/opt_t1.png",
-    "data/panels/nyoma_alg_f0027/opt_t0.png",
-    "data/panels/nyoma_alg_f0027/composite.png"
+    "data/panels/nyoma_alg_f0027/opt_t0.png"
+   ],
+   "panelVoids": [
+    "dz_heat: std=8.00 uniform"
    ],
    "cropsCenterRC": [
     443,
@@ -1804,10 +1819,11 @@
    "panels": [
     "data/panels/nyoma_alg_f0032/sar_t0.png",
     "data/panels/nyoma_alg_f0032/sar_t1.png",
+    "data/panels/nyoma_alg_f0032/dz_heat.png",
     "data/panels/nyoma_alg_f0032/opt_t1.png",
-    "data/panels/nyoma_alg_f0032/opt_t0.png",
-    "data/panels/nyoma_alg_f0032/composite.png"
+    "data/panels/nyoma_alg_f0032/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     488,
     8
@@ -1964,10 +1980,11 @@
    "panels": [
     "data/panels/nyoma_alg_f0035/sar_t0.png",
     "data/panels/nyoma_alg_f0035/sar_t1.png",
+    "data/panels/nyoma_alg_f0035/dz_heat.png",
     "data/panels/nyoma_alg_f0035/opt_t1.png",
-    "data/panels/nyoma_alg_f0035/opt_t0.png",
-    "data/panels/nyoma_alg_f0035/composite.png"
+    "data/panels/nyoma_alg_f0035/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     515,
     775
@@ -2123,10 +2140,11 @@
    "panels": [
     "data/panels/nyoma_alg_f0038/sar_t0.png",
     "data/panels/nyoma_alg_f0038/sar_t1.png",
+    "data/panels/nyoma_alg_f0038/dz_heat.png",
     "data/panels/nyoma_alg_f0038/opt_t1.png",
-    "data/panels/nyoma_alg_f0038/opt_t0.png",
-    "data/panels/nyoma_alg_f0038/composite.png"
+    "data/panels/nyoma_alg_f0038/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     537,
     782

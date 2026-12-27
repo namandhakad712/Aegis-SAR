@@ -1,0 +1,87 @@
+{
+ "aoi": "chushul_pangong",
+ "protocol": "prosecutor must see it; skeptic must fail to reject it",
+ "results": [
+  {
+   "id": 61,
+   "caseId": "chushul_pangong_f0061",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The SAR before/after images show only faint speckle differences near the marker with no clearly resolved new structure, road, or hard surface, and the Sentinel-2 \"change\" panel appears to be a generic overlay without coherent optical change at that spot. I cannot identify a geographically specific construction signature from these pixels alone.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The T0 acquisition (Dec 18) is mid-winter while T1 (Nov 7) is pre-snowpack, and the delta-Z shows a broad, diffuse, non-linear speckled pattern of widespread dB-scale change rather than a compact anthropogenic footprint, while the Sentinel-2 image from the same T1 date shows unchanged bare terrain with no water, construction, or disturbance \u2014 consistent with a seasonal snow-cover state change betw",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 2,
+   "caseId": "chushul_pangong_f0002",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The radar frames show only faint speckle variation around the flagged point, with no resolvable new structure, road, or hard surface, and the optical context is too coarse/cloud-obscured to corroborate construction.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The delta-Z heatmap shows a coherent, elongated band of double-bounce increase tracking downslope in a curved pattern matching the terrain structure visible in both radar images \u2014 not isolated speckle. This linear, ridge-following geometry is consistent with a real surface change (e.g., moisture/water-state change in the valley trough) rather than layover, shadow, or decorrelation noise, so I cann",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 8,
+   "caseId": "chushul_pangong_f0008",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "In the T1 radar, a large dark patch with regular, angular bright edges appears immediately south/east of the marker\u2014absent at T0\u2014consistent with a new flat hard surface or structure footing (~4500 m\u00b2) altering radar backscatter; the S2 context is too featureless to refine further.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The delta-Z heatmap shows an elongated, drainage-like coherent streak (not speckle), and the T1 \"after\" image has large dark low-backclick patches in the same terrain \u2014 consistent with a moisture/ponding state change along a wadi or tidal flat following rain, not a man-made change.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 26,
+   "caseId": "chushul_pangong_f0026",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The marked patch sits on a steep, radar-shadowed slope, and the T0/T1 images show only diffuse speckle texture differences across the whole frame rather than a coherent, geographically localized brightening or geometric feature (no new road, pad, or structure footprint is resolvable). The optical context likewise shows no corresponding hard-surface or earthwork change at that location, so the flag",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The delta-Z heatmap shows bright and dark anomalies arranged in elongated, parallel streaks aligned with the ridge-and-valley texture visible in both SAR images, which is the classic signature of radar layover/shadow from steep terrain (e.g., a local incidence-angle or snow/wetness shift on the same slopes), not a localized target change \u2014 and the near-empty optical image confirms rugged, unvegeta",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 9,
+   "caseId": "chushul_pangong_f0009",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The radar epochs differ mainly in speckle texture around the flagged marker, with no crisp geometric feature (edge, road, rectangular structure) resolvable at the flagged point, and the optical context image shows no corresponding hard surface or construction signature. Without a geographically specific, visually identifiable change (e.g., a defined new structure or road alignment), the 2700 m\u00b2 fl",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The AFTER (T1) image shows large dark, smooth regions with adjacent bright rim highlights \u2014 classic specular water/flooded-soil signatures with edge double-bounce \u2014 and the delta-Z heatmap's coherent elongated orange streaks trace exactly those water-body edges, indicating a moisture/flood-state change on this low-relief valley floor, not man-made construction.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  }
+ ],
+ "verifiedCount": 0
+}

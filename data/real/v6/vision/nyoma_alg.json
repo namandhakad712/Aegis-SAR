@@ -102,14 +102,14 @@
    "id": 38,
    "caseId": "nyoma_alg_f0038",
    "prosecutor": {
-    "verdict": "COURT_ERROR",
-    "quote": "",
-    "model": null
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The T1 radar shows a modest brightening in speckle near the marker, but no clear geometric hard-surface signature or structure is discernible at the flagged patch, and the low-resolution optical context shows only bare/rocky terrain. I cannot identify a geographically specific construction change from these pixels alone.",
+    "model": "glm-5.3-flash"
    },
    "skeptic": {
-    "verdict": "COURT_ERROR",
-    "quote": "",
-    "model": null
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The delta-Z hotspots form elongated, ridge-parallel streaks on steep terrain visible in the optical basemap, classic radar layover/foreshortening where slope-facing geometry amplifies double-bounce; the flagged point sits on a bright mountain flank, not flat ground, so the change is geometric rather than a real target.",
+    "model": "glm-5.3-flash"
    },
    "verified": false,
    "hadOptical": true
@@ -118,14 +118,78 @@
    "id": 32,
    "caseId": "nyoma_alg_f0032",
    "prosecutor": {
-    "verdict": "COURT_ERROR",
-    "quote": "",
-    "model": null
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The 600 m\u00b2 patch at the arrow location shows only faint speckle-level backscatter variation between T0 and T1, with no clearly resolvable structure, road, or hard surface; the optical context is too coarse to corroborate construction.",
+    "model": "glm-5.3-flash"
    },
    "skeptic": {
-    "verdict": "COURT_ERROR",
-    "quote": "",
-    "model": null
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The delta-Z heatmap shows a coherent, elongated bright band running diagonally down the slope exactly where the optical image reveals a steep ridgeline with fresh white snow patches at the higher elevations, and T0's dark streak versus T1's bright lobes is consistent with a seasonal snow/snowline shift on that ridge altering double-bounce and volume scattering \u2014 not a man-made change.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 27,
+   "caseId": "nyoma_alg_f0027",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The flagged pixels show only a faint bright speck in the radar images with no coherent hard-surface or structure signature, and the Sentinel-2 context shows barren, stony ground with no visible road, building, or earthworks at that spot. The epoch labels are also inverted (T0 dated 2026-12-18 vs T1 2020-11-07), so no geographically specific construction change can be confirmed from the pixels alon",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The optical image shows a barren, rocky ridge-and-valley terrain with bright sloping faces, and the delta-Z hotspots are tiny isolated 1\u20133 pixel specks clustered on those slopes with no field, water, or structure boundary \u2014 consistent with layover/shadow flicker from rock outcrops between the two look geometries, not a real change.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 3,
+   "caseId": "nyoma_alg_f0003",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "At the marked pixel, the T0 radar shows a dark, low-backscatter patch that becomes a bright, high-backscatter feature in T1 (2026-11-07), consistent with new hard material (structure or graded surface) appearing on an otherwise barren slope; Sentinel-2 optical context confirms bare, undeveloped terrain with no comparable bright feature beforehand.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The delta-Z hotspot sits in a wadi drainage whose elongated orange enhancement runs downslope along the channel visible in both the SAR and the Sentinel-2 optical (bare rocky terrain, no vegetation or snow), consistent with a transient moisture/surface-roughness change from runoff after rain in this drainage network rather than any built structure.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 9,
+   "caseId": "nyoma_alg_f0009",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The flagged patch sits in steep, dissected valley terrain where radar layover/shadow speckle dominates both epochs, and the local before/after texture difference is not distinguishable from terrain-induced backscatter variability; the Sentinel-2 optical image shows bare rocky slopes but no clear new hard surface, structure, or road at the flagged location.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The delta-Z blobs form elongated streaks aligned with the ridge flanks visible in both radar scenes and the optical basemap \u2014 a classic radar layover/foreshortening pattern on steep mountainous terrain, not a discrete object signature. The \"hot\" pixels hug slope-facing aspects along drainage lines where incidence-angle geometry varies with local topography, so terrain distortion rather than real c",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 21,
+   "caseId": "nyoma_alg_f0021",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "At the flagged pixel (yellow marker, center-left of frame) the AFTER radar shows a slightly brighter, more contiguous return along a narrow linear drainage-like feature, but the change is small, speckle-dominated, and not clearly distinguishable as a new hard surface or structure; the optical context shows only barren terrain with no visible construction footprint at that spot.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The delta-Z hotspots form narrow elongated streaks aligned with the visible drainage/ridge structure in the radar imagery and the dissected valley-and-ridge terrain in the optical, consistent with radar layover/foreshortening on steep slopes changing between acquisition geometries rather than any real surface change; no field boundaries, waterline, or snowline is apparent in the barren optical sce",
+    "model": "glm-5.3-flash"
    },
    "verified": false,
    "hadOptical": true

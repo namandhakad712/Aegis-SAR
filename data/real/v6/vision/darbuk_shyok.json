@@ -1,0 +1,39 @@
+{
+ "aoi": "darbuk_shyok",
+ "protocol": "prosecutor must see it; skeptic must fail to reject it",
+ "results": [
+  {
+   "id": 13,
+   "caseId": "darbuk_shyok_f0013",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The flagged patch sits in the frame center (marked by the yellow dot), but the co-registered Sentinel-1 pixels before and after show only faint speckle variation with no discernible new hard surface, structure, or earthworks, and the Sentinel-2 optical context likewise shows just a subtle reflectance dot rather than a geographically specific construction footprint.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The flagged \"change\" is a bright point target already present at the identical pixel in BOTH the T0 (2020-12-17) and T1 (2020-10-30) radar images, so nothing changed there \u2014 it is a persistent corner-reflector-like scatterer/artifact, not a date-to-date difference. The delta-Z heatmap confirms this: scattered isolated single-pixel red responses with no coherent spatial structure, consistent with p",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  },
+  {
+   "id": 4,
+   "caseId": "darbuk_shyok_f0004",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The flagged patch appears only as a small diffuse yellow/orange speck near the frame center with no coherent geometric signature (no edge, linear road, or rectangular structure) in either radar epoch, and the optical overlay shows only an isolated dot with no visible constructed surface. The signal is a localized decorrelation blob, but at this scale nothing visibly confirms construction-specific ",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The delta-Z hotspot is a single compact double-bounce anomaly (~100\u2013200 m) with no ridge-aligned layover/shadow streaks, no broad seasonal speckle wash, and no coherent field or water-boundary change elsewhere; the optical AFTER frame shows terrain consistent with a small discrete structure appearing, so no specific natural mechanism explains it.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": true
+  }
+ ],
+ "verifiedCount": 0
+}

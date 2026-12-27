@@ -135,10 +135,11 @@
    "panels": [
     "data/panels/thar_agri_expansion_f0001/sar_t0.png",
     "data/panels/thar_agri_expansion_f0001/sar_t1.png",
+    "data/panels/thar_agri_expansion_f0001/dz_heat.png",
     "data/panels/thar_agri_expansion_f0001/opt_t1.png",
-    "data/panels/thar_agri_expansion_f0001/opt_t0.png",
-    "data/panels/thar_agri_expansion_f0001/composite.png"
+    "data/panels/thar_agri_expansion_f0001/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     334,
     721

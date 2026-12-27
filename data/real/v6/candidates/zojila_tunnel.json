@@ -595,10 +595,11 @@
    "panels": [
     "data/panels/zojila_tunnel_f0010/sar_t0.png",
     "data/panels/zojila_tunnel_f0010/sar_t1.png",
+    "data/panels/zojila_tunnel_f0010/dz_heat.png",
     "data/panels/zojila_tunnel_f0010/opt_t1.png",
-    "data/panels/zojila_tunnel_f0010/opt_t0.png",
-    "data/panels/zojila_tunnel_f0010/composite.png"
+    "data/panels/zojila_tunnel_f0010/opt_t0.png"
    ],
+   "panelVoids": [],
    "cropsCenterRC": [
     300,
     440

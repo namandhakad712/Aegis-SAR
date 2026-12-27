@@ -1,0 +1,474 @@
+{
+ "aoi": "nathu_la",
+ "grid": {
+  "rows": 1000,
+  "cols": 1000,
+  "res": 10.0,
+  "epsg": 32645,
+  "x0": 676045.0,
+  "y1": 3035605.0
+ },
+ "epochs": [
+  {
+   "tag": "T1",
+   "platform": "sentinel-1d",
+   "orbit": "ascending",
+   "utc": "2026-12-21T12:13:24.262777Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261221T121311_20261221T121336_006003_00B9BD_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T0",
+   "platform": "sentinel-1d",
+   "orbit": "ascending",
+   "utc": "2026-11-22T12:05:13.135890Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261122T120500_20261122T120525_005580_00AB07_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T2",
+   "platform": "sentinel-1d",
+   "orbit": "ascending",
+   "utc": "2026-11-10T12:05:13.407428Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261110T120500_20261110T120525_005405_00A500_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  }
+ ],
+ "sentinel2": {
+  "T0": {
+   "itemId": "S2C_T45RXL_20261124T044341_L2A",
+   "cloud": 5.681401,
+   "utc": "2026-11-24T04:51:01.306000Z",
+   "collection": "sentinel-2-c1-l2a"
+  },
+  "T1": {
+   "itemId": "S2C_T45RXL_20261224T044531_L2A",
+   "cloud": 1.52468,
+   "utc": "2026-12-24T04:51:03.008000Z",
+   "collection": "sentinel-2-c1-l2a"
+  }
+ },
+ "params": {
+  "zMin": 6.0,
+  "areaMinM2": 600.0,
+  "areaMaxM2": 50000.0,
+  "arMin": 4.0,
+  "lenMinM": 100.0,
+  "postingM": 10.0
+ },
+ "fieldStats": {
+  "median_dVV": -1.5557808876037598,
+  "mad_dVV": 2.1379919052124023,
+  "median_dVH": -0.7719054222106934,
+  "mad_dVH": 1.8177599906921387
+ },
+ "rejections": {
+  "G1_firewall": 1,
+  "G2_ndwi": 0,
+  "G3_ndsi": 0,
+  "G4_slope": 0,
+  "G5_snr": 0,
+  "G6_morphology": 3,
+  "G7_novelty": 0
+ },
+ "tallies": {
+  "scanned_m2": 100000000.0,
+  "firewall_m2": 10360000.0,
+  "steep_m2": 97400.0,
+  "low_evidence_m2": 89534400.0,
+  "candidate_m2": 10300.0,
+  "survivor_m2": 4500.0
+ },
+ "survivorCount": 3,
+ "candidateCount": 7,
+ "candidates": [
+  {
+   "id": 1,
+   "lat": 27.424816,
+   "lon": 88.819791,
+   "areaM2": 100.0,
+   "pixels": 1,
+   "bboxAspect": 1.0,
+   "lengthM": 10.0,
+   "zAll": 6.0,
+   "zVV": 5.11,
+   "zVH": 5.28,
+   "zCPR": -0.7,
+   "dVVdB": 14.65,
+   "dVHdB": 13.46,
+   "dCPRdB": -1.19,
+   "snrT1dB": -6.37,
+   "noveltyZ": 0.45,
+   "rowCol": [
+    80,
+    384
+   ],
+   "bboxRC": [
+    80,
+    80,
+    384,
+    384
+   ],
+   "gates": {
+    "G1_firewall": true,
+    "G2_ndwi": true,
+    "G3_ndsi": true,
+    "G4_slope": true,
+    "G5_snr": true,
+    "G6_morphology": false,
+    "G7_novelty": true
+   },
+   "metrics": {
+    "wcFirewallFrac": 0.0,
+    "ndwiFrac": 0.0,
+    "ndsiFrac": 0.0,
+    "slopeFrac": 0.0,
+    "snrT1dB": -6.37,
+    "noveltyZ": 0.45,
+    "dualPolMin": 5.11
+   },
+   "rejected": true,
+   "reasons": [
+    "area=100m2 ar=1.0 len=10m"
+   ]
+  },
+  {
+   "id": 2,
+   "lat": 27.401757,
+   "lon": 88.788368,
+   "areaM2": 2800.0,
+   "pixels": 28,
+   "bboxAspect": 1.33,
+   "lengthM": 80.0,
+   "zAll": 7.52,
+   "zVV": 6.35,
+   "zVH": 6.68,
+   "zCPR": -0.75,
+   "dVVdB": 18.58,
+   "dVHdB": 17.23,
+   "dCPRdB": -1.35,
+   "snrT1dB": -1.18,
+   "noveltyZ": 0.46,
+   "rowCol": [
+    340,
+    77
+   ],
+   "bboxRC": [
+    337,
+    342,
+    73,
+    80
+   ],
+   "gates": {
+    "G1_firewall": true,
+    "G2_ndwi": true,
+    "G3_ndsi": true,
+    "G4_slope": true,
+    "G5_snr": true,
+    "G6_morphology": true,
+    "G7_novelty": true
+   },
+   "metrics": {
+    "wcFirewallFrac": 0.0,
+    "ndwiFrac": 0.0,
+    "ndsiFrac": 0.0,
+    "slopeFrac": 0.0,
+    "snrT1dB": -1.18,
+    "noveltyZ": 0.46,
+    "dualPolMin": 6.35
+   },
+   "rejected": false,
+   "reasons": [],
+   "panels": [
+    "data/panels/nathu_la_f0002/sar_t0.png",
+    "data/panels/nathu_la_f0002/sar_t1.png",
+    "data/panels/nathu_la_f0002/dz_heat.png",
+    "data/panels/nathu_la_f0002/opt_t1.png",
+    "data/panels/nathu_la_f0002/opt_t0.png"
+   ],
+   "panelVoids": [],
+   "cropsCenterRC": [
+    340,
+    77
+   ]
+  },
+  {
+   "id": 3,
+   "lat": 27.376818,
+   "lon": 88.839124,
+   "areaM2": 1100.0,
+   "pixels": 11,
+   "bboxAspect": 1.0,
+   "lengthM": 40.0,
+   "zAll": 6.62,
+   "zVV": 5.39,
+   "zVH": 6.08,
+   "zCPR": -0.27,
+   "dVVdB": 15.54,
+   "dVHdB": 15.61,
+   "dCPRdB": 0.06,
+   "snrT1dB": -0.99,
+   "noveltyZ": 0.31,
+   "rowCol": [
+    609,
+    583
+   ],
+   "bboxRC": [
+    608,
+    611,
+    582,
+    585
+   ],
+   "gates": {
+    "G1_firewall": true,
+    "G2_ndwi": true,
+    "G3_ndsi": true,
+    "G4_slope": true,
+    "G5_snr": true,
+    "G6_morphology": true,
+    "G7_novelty": true
+   },
+   "metrics": {
+    "wcFirewallFrac": 0.0,
+    "ndwiFrac": 0.0,
+    "ndsiFrac": 0.0,
+    "slopeFrac": 0.0,
+    "snrT1dB": -0.99,
+    "noveltyZ": 0.31,
+    "dualPolMin": 5.39
+   },
+   "rejected": false,
+   "reasons": [],
+   "panels": [
+    "data/panels/nathu_la_f0003/sar_t0.png",
+    "data/panels/nathu_la_f0003/sar_t1.png",
+    "data/panels/nathu_la_f0003/opt_t1.png",
+    "data/panels/nathu_la_f0003/opt_t0.png"
+   ],
+   "panelVoids": [
+    "dz_heat: std=9.69 uniform"
+   ],
+   "cropsCenterRC": [
+    609,
+    583
+   ]
+  },
+  {
+   "id": 4,
+   "lat": 27.365617,
+   "lon": 88.8261,
+   "areaM2": 200.0,
+   "pixels": 2,
+   "bboxAspect": 2.0,
+   "lengthM": 20.0,
+   "zAll": 6.26,
+   "zVV": 6.38,
+   "zVH": 4.47,
+   "zCPR": -2.82,
+   "dVVdB": 18.65,
+   "dVHdB": 11.28,
+   "dCPRdB": -7.38,
+   "snrT1dB": 8.43,
+   "noveltyZ": 1.6,
+   "rowCol": [
+    735,
+    456
+   ],
+   "bboxRC": [
+    735,
+    735,
+    456,
+    457
+   ],
+   "gates": {
+    "G1_firewall": true,
+    "G2_ndwi": true,
+    "G3_ndsi": true,
+    "G4_slope": true,
+    "G5_snr": true,
+    "G6_morphology": false,
+    "G7_novelty": true
+   },
+   "metrics": {
+    "wcFirewallFrac": 0.0,
+    "ndwiFrac": 0.0,
+    "ndsiFrac": 0.0,
+    "slopeFrac": 0.0,
+    "snrT1dB": 8.43,
+    "noveltyZ": 1.6,
+    "dualPolMin": 4.47
+   },
+   "rejected": true,
+   "reasons": [
+    "area=200m2 ar=2.0 len=20m"
+   ]
+  },
+  {
+   "id": 5,
+   "lat": 27.357053,
+   "lon": 88.879735,
+   "areaM2": 5100.0,
+   "pixels": 51,
+   "bboxAspect": 1.2,
+   "lengthM": 120.0,
+   "zAll": 6.36,
+   "zVV": 5.76,
+   "zVH": 5.26,
+   "zCPR": -1.42,
+   "dVVdB": 16.69,
+   "dVHdB": 13.4,
+   "dCPRdB": -3.29,
+   "snrT1dB": 0.45,
+   "noveltyZ": 0.47,
+   "rowCol": [
+    822,
+    988
+   ],
+   "bboxRC": [
+    817,
+    828,
+    984,
+    993
+   ],
+   "gates": {
+    "G1_firewall": false,
+    "G2_ndwi": true,
+    "G3_ndsi": true,
+    "G4_slope": true,
+    "G5_snr": true,
+    "G6_morphology": true,
+    "G7_novelty": true
+   },
+   "metrics": {
+    "wcFirewallFrac": 0.1569,
+    "ndwiFrac": 0.0,
+    "ndsiFrac": 0.0588,
+    "slopeFrac": 0.0,
+    "snrT1dB": 0.45,
+    "noveltyZ": 0.47,
+    "dualPolMin": 5.26
+   },
+   "rejected": true,
+   "reasons": [
+    "firewall wc_frac=0.16"
+   ]
+  },
+  {
+   "id": 6,
+   "lat": 27.352509,
+   "lon": 88.841451,
+   "areaM2": 600.0,
+   "pixels": 6,
+   "bboxAspect": 1.0,
+   "lengthM": 30.0,
+   "zAll": 6.31,
+   "zVV": 4.51,
+   "zVH": 6.42,
+   "zCPR": 1.01,
+   "dVVdB": 12.75,
+   "dVHdB": 16.52,
+   "dCPRdB": 3.77,
+   "snrT1dB": 2.17,
+   "noveltyZ": 0.7,
+   "rowCol": [
+    878,
+    610
+   ],
+   "bboxRC": [
+    877,
+    879,
+    609,
+    611
+   ],
+   "gates": {
+    "G1_firewall": true,
+    "G2_ndwi": true,
+    "G3_ndsi": true,
+    "G4_slope": true,
+    "G5_snr": true,
+    "G6_morphology": true,
+    "G7_novelty": true
+   },
+   "metrics": {
+    "wcFirewallFrac": 0.0,
+    "ndwiFrac": 0.0,
+    "ndsiFrac": 0.0,
+    "slopeFrac": 0.0,
+    "snrT1dB": 2.17,
+    "noveltyZ": 0.7,
+    "dualPolMin": 4.51
+   },
+   "rejected": false,
+   "reasons": [],
+   "panels": [
+    "data/panels/nathu_la_f0006/sar_t0.png",
+    "data/panels/nathu_la_f0006/sar_t1.png",
+    "data/panels/nathu_la_f0006/opt_t1.png",
+    "data/panels/nathu_la_f0006/opt_t0.png"
+   ],
+   "panelVoids": [
+    "dz_heat: std=8.90 uniform"
+   ],
+   "cropsCenterRC": [
+    878,
+    610
+   ]
+  },
+  {
+   "id": 7,
+   "lat": 27.350785,
+   "lon": 88.84213,
+   "areaM2": 400.0,
+   "pixels": 4,
+   "bboxAspect": 1.5,
+   "lengthM": 30.0,
+   "zAll": 6.31,
+   "zVV": 5.19,
+   "zVH": 5.74,
+   "zCPR": -0.35,
+   "dVVdB": 14.88,
+   "dVHdB": 14.7,
+   "dCPRdB": -0.19,
+   "snrT1dB": 1.53,
+   "noveltyZ": 0.68,
+   "rowCol": [
+    897,
+    617
+   ],
+   "bboxRC": [
+    896,
+    898,
+    616,
+    617
+   ],
+   "gates": {
+    "G1_firewall": true,
+    "G2_ndwi": true,
+    "G3_ndsi": true,
+    "G4_slope": true,
+    "G5_snr": true,
+    "G6_morphology": false,
+    "G7_novelty": true
+   },
+   "metrics": {
+    "wcFirewallFrac": 0.0,
+    "ndwiFrac": 0.0,
+    "ndsiFrac": 0.0,
+    "slopeFrac": 0.0,
+    "snrT1dB": 1.53,
+    "noveltyZ": 0.68,
+    "dualPolMin": 5.19
+   },
+   "rejected": true,
+   "reasons": [
+    "area=400m2 ar=1.5 len=30m"
+   ]
+  }
+ ],
+ "log": {
+  "aoi": "nathu_la"
+ }
+}

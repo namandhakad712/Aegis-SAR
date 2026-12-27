@@ -70,14 +70,14 @@
    "id": 60,
    "caseId": "navi_mumbai_apron_f0060",
    "prosecutor": {
-    "verdict": "COURT_ERROR",
-    "quote": "",
-    "model": null
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The flagged 3500 m\u00b2 patch sits in the center of the frame, but the Sentinel-1 before/after chips show only diffuse speckle with no sharp new bright return, dark hard-surface signature, or linear structure at the marker to indicate construction. The optical context shows only low-contrast vegetation/mixed terrain, so no geographically specific change is visible in the pixels.",
+    "model": "glm-5.3-flash"
    },
    "skeptic": {
-    "verdict": "COURT_ERROR",
-    "quote": "",
-    "model": null
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The delta-Z shows multiple coherent, elongated NW-SE aligned patches of increased double-bounce spanning the full window, not isolated speckle bursts, and the S1 images show a uniformly dark, smooth low-relief surface with the Sentinel-2 tile equally featureless \u2014 consistent with a moisture/water-state change (wetting of flat tidal or playa terrain) rather than layover from any visible ridge or ag",
+    "model": "glm-5.3-flash"
    },
    "verified": false,
    "hadOptical": true
@@ -86,14 +86,14 @@
    "id": 150,
    "caseId": "navi_mumbai_apron_f0150",
    "prosecutor": {
-    "verdict": "COURT_ERROR",
-    "quote": "",
-    "model": null
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The two Sentinel-1 frames at the flagged patch show only speckled radar texture with no discernible localized brightening, darkening, or geometric feature at the marker, and the Sentinel-2 context is too coarse/cloudy to corroborate. I cannot point to a geographically specific change (new surface, structure, or earthworks) in the pixels as presented.",
+    "model": "glm-5.3-flash"
    },
    "skeptic": {
-    "verdict": "COURT_ERROR",
-    "quote": "",
-    "model": null
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The delta-Z heatmap shows coherent, elongated hotspots aligned along drainage-like features (not isolated single-pixel speckle), and the Sentinel-2 optical image is nearly black with no terrain or surface context, so I cannot identify a visible ridge, water body, field boundary, or snowline that would explain the change \u2014 no concrete natural mechanism is observable in the pixels provided.",
+    "model": "glm-5.3-flash"
    },
    "verified": false,
    "hadOptical": true
