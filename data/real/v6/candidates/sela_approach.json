@@ -10,46 +10,67 @@
  },
  "epochs": [
   {
-   "tag": "T1",
-   "platform": "sentinel-1d",
-   "orbit": "ascending",
-   "utc": "2026-12-23T11:56:54.800127Z",
-   "itemId": "S1D_IW_GRDH_1SDV_20261223T115642_20261223T115707_006032_00BAB4_rtc",
+   "tag": "T0",
+   "platform": "sentinel-1a",
+   "orbit": "descending",
+   "utc": "2025-08-25T23:47:17.138580Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20250825T234704_20250825T234729_060699_078DB0_rtc",
    "collection": "sentinel-1-rtc",
    "coverage": 1.0
   },
   {
-   "tag": "T0",
-   "platform": "sentinel-1d",
-   "orbit": "ascending",
-   "utc": "2026-11-17T11:56:56.408336Z",
-   "itemId": "S1D_IW_GRDH_1SDV_20261117T115643_20261117T115708_005507_00A876_rtc",
+   "tag": "T1",
+   "platform": "sentinel-1a",
+   "orbit": "descending",
+   "utc": "2025-11-29T23:47:15.750005Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20251129T234703_20251129T234728_062099_07C54F_rtc",
    "collection": "sentinel-1-rtc",
    "coverage": 1.0
   },
   {
    "tag": "T2",
+   "platform": "sentinel-1a",
+   "orbit": "descending",
+   "utc": "2026-05-28T23:47:07.919315Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20260528T234655_20260528T234720_064724_082780_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T3",
+   "platform": "sentinel-1a",
+   "orbit": "descending",
+   "utc": "2026-06-21T23:47:06.673430Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20260621T234654_20260621T234719_065074_0833C9_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T4",
    "platform": "sentinel-1d",
    "orbit": "ascending",
-   "utc": "2026-11-05T11:56:56.966874Z",
-   "itemId": "S1D_IW_GRDH_1SDV_20261105T115644_20261105T115709_005332_00A26C_rtc",
+   "utc": "2026-11-29T11:56:55.906553Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261129T115643_20261129T115708_005682_00AE92_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T5",
+   "platform": "sentinel-1d",
+   "orbit": "descending",
+   "utc": "2026-12-25T23:46:17.835102Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261225T234605_20261225T234630_006068_00BC07_rtc",
    "collection": "sentinel-1-rtc",
    "coverage": 1.0
   }
  ],
  "sentinel2": {
-  "T0": {
-   "itemId": "S2B_T46RCR_20261116T043626_L2A",
-   "cloud": 72.26221,
-   "utc": "2026-11-16T04:40:57.362000Z",
-   "collection": "sentinel-2-c1-l2a"
-  },
-  "T1": {
-   "itemId": "S2A_T46RCR_20261223T043910_L2A",
-   "cloud": 11.548641,
-   "utc": "2026-12-23T04:40:55.169000Z",
-   "collection": "sentinel-2-c1-l2a"
-  }
+  "T0": null,
+  "T1": null,
+  "T2": null,
+  "T3": null,
+  "T4": null,
+  "T5": null
  },
  "params": {
   "zMin": 6.0,
@@ -57,13 +78,16 @@
   "areaMaxM2": 50000.0,
   "arMin": 4.0,
   "lenMinM": 100.0,
-  "postingM": 10.0
+  "postingM": 10.0,
+  "eventEpoch": "T5",
+  "anchorEpoch": "T0",
+  "gate7": "earlyChangeZ<3 (absent at early seasonal anchor)"
  },
  "fieldStats": {
-  "median_dVV": -0.22448492050170898,
-  "mad_dVV": 1.1301705837249756,
-  "median_dVH": 0.061138153076171875,
-  "mad_dVH": 1.1347813606262207
+  "median_dVV": -1.9916603565216064,
+  "mad_dVV": 2.4624876976013184,
+  "median_dVH": -1.6104021072387695,
+  "mad_dVH": 2.3494434356689453
  },
  "rejections": {
   "G1_firewall": 0,
@@ -71,71 +95,20 @@
   "G3_ndsi": 0,
   "G4_slope": 0,
   "G5_snr": 0,
-  "G6_morphology": 1,
+  "G6_morphology": 0,
   "G7_novelty": 0
  },
  "tallies": {
   "scanned_m2": 100000000.0,
-  "firewall_m2": 7100.0,
-  "steep_m2": 4400.0,
-  "low_evidence_m2": 99988400.0,
-  "candidate_m2": 100.0,
+  "firewall_m2": 0.0,
+  "steep_m2": 0.0,
+  "low_evidence_m2": 100000000.0,
+  "candidate_m2": 0,
   "survivor_m2": 0
  },
  "survivorCount": 0,
- "candidateCount": 1,
- "candidates": [
-  {
-   "id": 1,
-   "lat": 27.342601,
-   "lon": 92.140928,
-   "areaM2": 100.0,
-   "pixels": 1,
-   "bboxAspect": 1.0,
-   "lengthM": 10.0,
-   "zAll": 6.11,
-   "zVV": 4.25,
-   "zVH": 4.77,
-   "zCPR": 0.4,
-   "dVVdB": 6.89,
-   "dVHdB": 8.08,
-   "dCPRdB": 1.19,
-   "snrT1dB": -9.35,
-   "noveltyZ": 1.39,
-   "rowCol": [
-    629,
-    845
-   ],
-   "bboxRC": [
-    629,
-    629,
-    845,
-    845
-   ],
-   "gates": {
-    "G1_firewall": true,
-    "G2_ndwi": true,
-    "G3_ndsi": true,
-    "G4_slope": true,
-    "G5_snr": true,
-    "G6_morphology": false,
-    "G7_novelty": true
-   },
-   "metrics": {
-    "wcFirewallFrac": 0.0,
-    "ndwiFrac": 0.0,
-    "ndsiFrac": 0.0,
-    "slopeFrac": 0.0,
-    "snrT1dB": -9.35,
-    "noveltyZ": 1.39,
-    "dualPolMin": 4.25
-   },
-   "rejected": true,
-   "reasons": [
-    "area=100m2 ar=1.0 len=10m"
-   ]
-  }
- ],
+ "candidateCount": 0,
+ "candidates": [],
  "log": {
   "aoi": "sela_approach"
  }

@@ -3,21 +3,85 @@
  "protocol": "prosecutor must see it; skeptic must fail to reject it",
  "results": [
   {
-   "id": 337,
-   "caseId": "vadhavan_port_f0337",
+   "id": 3,
+   "caseId": "vadhavan_port_f0003",
    "prosecutor": {
     "verdict": "PROSECUTOR_VISIBLE",
-    "quote": "At T0 the frame center contains a compact dark radar-shadow/depression patch (~600 m\u00b2) consistent with excavated earthworks, while at T1 that same central location shows altered speckle with a new curved bright/dark boundary, and the delta-z heatmap (z=6.43) confirms a strong localized positive backscatter increase exactly at that spot \u2014 a geographically specific change consistent with new hard ma",
+    "quote": "A bright, compact radar return appears at the orange ring in the 2026-12-23 pass where the 2025-08-23 anchor shows only dark, low-backscatter terrain, and the cumulative heatmap concentrates a strong crimson/amber anomaly at exactly that spot \u2014 consistent with a new hard surface or structure (~14500 m\u00b2) on the dark sloping ground along the drainage line.",
     "model": "glm-5.3-flash"
    },
    "skeptic": {
     "verdict": "SKEPTIC_REJECTED",
-    "quote": "The T0 image shows a compact, sharply bounded dark (low-backscatter) patch at the cluster location that largely fades into speckle by T1 \u2014 the classic signature of standing water or saturated smooth soil (specular reflection away from the sensor) drying out between passes, i.e., a moisture/ponding-state change, not built structure. The Sentinel-2 frame is black (no usable optical confirmation), so",
+    "quote": "The pixel evidence shows a water/moisture state change: the area immediately around the ring is radar-dark (smooth, specular water/wet surface) at T0 and turns radar-bright with a contiguous dark-to-bright signature across the marker in the T5 frame, with the X-ray heatmap change concentrated exactly on that dark patch boundary \u2014 a coherent wetland/tidal or ponded-water drying transition, not spec",
     "model": "glm-5.3-flash"
    },
    "verified": false,
-   "hadOptical": true
+   "hadOptical": false
+  },
+  {
+   "id": 12,
+   "caseId": "vadhavan_port_f0012",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "A compact cluster of amber/crimson change pixels appears in the lower-right portion of the scene (just left of the arrow tip in the radar frames), absent at the 2025-08-23 anchor and persistent by 2026-12-23 \u2014 a localized new radar-bright feature consistent with new construction (hard surface/structure) at that spot.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The cumulative heatmap shows only diffuse, randomly scattered orange speckles with no linear, edge, or ridged geometry, and the latest radar frame (Image 2) exhibits the same grainy decorrelated texture as the anchor with no visible water body, tidal margin, field boundary, or layover-inducing ridge \u2014 consistent with pure speckle decorrelation over 16 months rather than a real surface change.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": false
+  },
+  {
+   "id": 29,
+   "caseId": "vadhavan_port_f0029",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "At the flagged patch on the western edge of the dark water body, the T5 radar shows a new bright, compact hard-surface feature absent at T0, confirmed by the cumulative heatmap's elongated amber/crimson strip running north\u2013south along the shoreline, consistent with a new structure or road segment.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The dark, featureless region occupying the left half of both radar frames with a sharply relocated bright/dark boundary between T0 and T5 (and the coherent, elongated change signature in Image 3 tracking exactly along that boundary) is consistent with a water/tidal state change \u2014 the dark zone is open water or wet flats whose edge has shifted between epochs, not built change. No snow is visible in",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": false
+  },
+  {
+   "id": 21,
+   "caseId": "vadhavan_port_f0021",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "A compact bright amber change signature appears in the heatmap at the flagged location, and in the T5 radar the yellow-marker pixels sit within a new dark, sharply-bounded patch absent at T0, consistent with a small cleared/graded hard surface (structure or pad) on the hillside near the dark water body visible just north of the site.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_REJECTED",
+    "quote": "The T0 radar shows a large dark (low-backscatter) water/inundated patch immediately adjacent to the candidate, while at T5 that dark patch has visibly contracted/shifted and the candidate cell itself flips from a dark-to-bright boundary setting \u2014 a coherent wetland/tidal or soil-moisture state change in the visible water body's footprint, not structural change, and the orange heatmap blob simply t",
+    "model": "glm-5.3-flash"
+   },
+   "verified": false,
+   "hadOptical": false
+  },
+  {
+   "id": 5,
+   "caseId": "vadhavan_port_f0005",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "A cluster of amber/orange persistent backscatter change appears in the southeast/east-central portion of the scene (right side, below the yellow marker) in the cumulative heatmap, absent at T0 \u2014 consistent with new hard surfaces or structures appearing there by 2026-12-23, though the 10 m radar pairs themselves are too noisy to resolve a clear shape.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The T5 radar frame shows a broad, coherently darkened region northeast of the marker that is absent at T0, suggesting a real surface-state change (moisture/ponding or roughness shift), while the heatmap's clustered structure\u2014not speckle noise\u2014shows spatially organized change with no visible ridge geometry, water body, field boundaries, or snow in the optical mosaics to attribute it to. Without a n",
+    "model": "glm-5.3-flash"
+   },
+   "verified": true,
+   "hadOptical": false
   }
  ],
- "verifiedCount": 0
+ "verifiedCount": 1
 }

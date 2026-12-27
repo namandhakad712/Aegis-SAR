@@ -10,46 +10,67 @@
  },
  "epochs": [
   {
+   "tag": "T0",
+   "platform": "sentinel-1a",
+   "orbit": "descending",
+   "utc": "2025-08-28T01:10:26.826594Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20250828T011014_20250828T011039_060729_078ED9_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
    "tag": "T1",
+   "platform": "sentinel-1a",
+   "orbit": "descending",
+   "utc": "2025-11-20T01:10:26.609613Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20251120T011014_20251120T011039_061954_07BF99_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T2",
+   "platform": "sentinel-1a",
+   "orbit": "descending",
+   "utc": "2026-05-31T01:10:17.534784Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20260531T011005_20260531T011030_064754_082893_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T3",
+   "platform": "sentinel-1a",
+   "orbit": "descending",
+   "utc": "2026-06-24T01:10:16.154848Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20260624T011003_20260624T011028_065104_0834D4_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T4",
+   "platform": "sentinel-1d",
+   "orbit": "descending",
+   "utc": "2026-11-22T01:09:39.183046Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261122T010926_20261122T010951_005573_00AAC8_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T5",
    "platform": "sentinel-1d",
    "orbit": "descending",
    "utc": "2026-12-16T01:09:37.839950Z",
    "itemId": "S1D_IW_GRDH_1SDV_20261216T010925_20261216T010950_005923_00B6E6_rtc",
    "collection": "sentinel-1-rtc",
    "coverage": 1.0
-  },
-  {
-   "tag": "T0",
-   "platform": "sentinel-1d",
-   "orbit": "descending",
-   "utc": "2026-11-10T01:09:39.465166Z",
-   "itemId": "S1D_IW_GRDH_1SDV_20261110T010926_20261110T010951_005398_00A4C0_rtc",
-   "collection": "sentinel-1-rtc",
-   "coverage": 1.0
-  },
-  {
-   "tag": "T2",
-   "platform": "sentinel-1d",
-   "orbit": "descending",
-   "utc": "2026-10-17T01:09:39.934378Z",
-   "itemId": "S1D_IW_GRDH_1SDV_20261017T010927_20261017T010952_005048_0098B6_rtc",
-   "collection": "sentinel-1-rtc",
-   "coverage": 1.0
   }
  ],
  "sentinel2": {
-  "T0": {
-   "itemId": "S2B_T42QXL_20261110T055844_L2A",
-   "cloud": 0.090856,
-   "utc": "2026-11-10T06:02:45.973000Z",
-   "collection": "sentinel-2-c1-l2a"
-  },
-  "T1": {
-   "itemId": "S2C_T42QXL_20261215T055948_L2A",
-   "cloud": 0.121625,
-   "utc": "2026-12-15T06:02:45.357000Z",
-   "collection": "sentinel-2-c1-l2a"
-  }
+  "T0": null,
+  "T1": null,
+  "T2": null,
+  "T3": null,
+  "T4": null,
+  "T5": null
  },
  "params": {
   "zMin": 6.0,
@@ -57,29 +78,32 @@
   "areaMaxM2": 50000.0,
   "arMin": 4.0,
   "lenMinM": 100.0,
-  "postingM": 10.0
+  "postingM": 10.0,
+  "eventEpoch": "T5",
+  "anchorEpoch": "T0",
+  "gate7": "earlyChangeZ<3 (absent at early seasonal anchor)"
  },
  "fieldStats": {
-  "median_dVV": -0.17970561981201172,
-  "mad_dVV": 0.7007718086242676,
-  "median_dVH": -0.04397773742675781,
-  "mad_dVH": 1.0345630645751953
+  "median_dVV": 1.1404142379760742,
+  "mad_dVV": 2.097102165222168,
+  "median_dVH": -1.1005630493164062,
+  "mad_dVH": 1.1781539916992188
  },
  "rejections": {
   "G1_firewall": 0,
   "G2_ndwi": 0,
   "G3_ndsi": 0,
   "G4_slope": 0,
-  "G5_snr": 2,
+  "G5_snr": 1,
   "G6_morphology": 2,
-  "G7_novelty": 1
+  "G7_novelty": 0
  },
  "tallies": {
   "scanned_m2": 64000000.0,
-  "firewall_m2": 28500.0,
+  "firewall_m2": 32700.0,
   "steep_m2": 0.0,
-  "low_evidence_m2": 63942500.0,
-  "candidate_m2": 29000.0,
+  "low_evidence_m2": 63962400.0,
+  "candidate_m2": 4900.0,
   "survivor_m2": 0
  },
  "survivorCount": 0,
@@ -87,81 +111,38 @@
  "candidates": [
   {
    "id": 1,
-   "lat": 23.395532,
-   "lon": 71.084278,
-   "areaM2": 300.0,
-   "pixels": 3,
-   "bboxAspect": 1.0,
-   "lengthM": 20.0,
-   "zAll": 6.24,
-   "zVV": 4.03,
-   "zVH": 5.03,
-   "zCPR": 1.9,
-   "dVVdB": 4.01,
-   "dVHdB": 7.66,
-   "dCPRdB": 3.65,
-   "snrT1dB": -6.05,
-   "noveltyZ": 7.04,
+   "lat": 23.395353,
+   "lon": 71.084178,
+   "areaM2": 4700.0,
+   "pixels": 47,
+   "bboxAspect": 2.33,
+   "lengthM": 140.0,
+   "zAll": 6.36,
+   "zVV": 3.78,
+   "zVH": 6.18,
+   "zCPR": -0.28,
+   "dVVdB": 12.89,
+   "dVHdB": 9.69,
+   "dCPRdB": -3.19,
+   "snrT1dB": -7.01,
+   "noveltyZ": 0.67,
+   "epochZ": [
+    0.0,
+    -0.6,
+    1.47,
+    1.4,
+    5.17,
+    6.36
+   ],
    "rowCol": [
-    444,
-    751
+    446,
+    750
    ],
    "bboxRC": [
-    443,
-    444,
-    751,
+    439,
+    452,
+    747,
     752
-   ],
-   "gates": {
-    "G1_firewall": true,
-    "G2_ndwi": true,
-    "G3_ndsi": true,
-    "G4_slope": true,
-    "G5_snr": true,
-    "G6_morphology": false,
-    "G7_novelty": false
-   },
-   "metrics": {
-    "wcFirewallFrac": 0.0,
-    "ndwiFrac": 0.0,
-    "ndsiFrac": 0.0,
-    "slopeFrac": 0.0,
-    "snrT1dB": -6.05,
-    "noveltyZ": 7.04,
-    "dualPolMin": 4.03
-   },
-   "rejected": true,
-   "reasons": [
-    "area=300m2 ar=1.0 len=20m",
-    "noveltyZ=7.04"
-   ]
-  },
-  {
-   "id": 2,
-   "lat": 23.386642,
-   "lon": 71.060175,
-   "areaM2": 28400.0,
-   "pixels": 284,
-   "bboxAspect": 1.09,
-   "lengthM": 380.0,
-   "zAll": 8.4,
-   "zVV": 10.0,
-   "zVH": 2.18,
-   "zCPR": -3.83,
-   "dVVdB": 10.21,
-   "dVHdB": 3.29,
-   "dCPRdB": -6.92,
-   "snrT1dB": -11.78,
-   "noveltyZ": 1.23,
-   "rowCol": [
-    546,
-    506
-   ],
-   "bboxRC": [
-    528,
-    562,
-    490,
-    527
    ],
    "gates": {
     "G1_firewall": true,
@@ -177,48 +158,56 @@
     "ndwiFrac": 0.0,
     "ndsiFrac": 0.0,
     "slopeFrac": 0.0,
-    "snrT1dB": -11.78,
-    "noveltyZ": 1.23,
-    "dualPolMin": 2.18
+    "snrT1dB": -7.01,
+    "noveltyZ": 0.67,
+    "dualPolMin": 3.78
    },
    "rejected": true,
    "reasons": [
-    "dual-pol min=2.2<4"
+    "dual-pol min=3.8<4"
    ]
   },
   {
-   "id": 3,
-   "lat": 23.38325,
-   "lon": 71.070882,
-   "areaM2": 300.0,
-   "pixels": 3,
+   "id": 2,
+   "lat": 23.395303,
+   "lon": 71.087894,
+   "areaM2": 100.0,
+   "pixels": 1,
    "bboxAspect": 1.0,
-   "lengthM": 20.0,
-   "zAll": 6.41,
-   "zVV": 7.89,
-   "zVH": 1.41,
-   "zCPR": -3.28,
-   "dVVdB": 8.02,
-   "dVHdB": 2.11,
-   "dCPRdB": -5.91,
-   "snrT1dB": -14.07,
-   "noveltyZ": 0.98,
+   "lengthM": 10.0,
+   "zAll": 6.18,
+   "zVV": 4.65,
+   "zVH": 5.03,
+   "zCPR": -1.75,
+   "dVVdB": 15.59,
+   "dVHdB": 7.68,
+   "dCPRdB": -7.91,
+   "snrT1dB": -6.19,
+   "noveltyZ": 0.25,
+   "epochZ": [
+    0.0,
+    -0.25,
+    2.37,
+    1.97,
+    5.45,
+    6.18
+   ],
    "rowCol": [
-    582,
-    616
+    446,
+    788
    ],
    "bboxRC": [
-    581,
-    582,
-    616,
-    617
+    446,
+    446,
+    788,
+    788
    ],
    "gates": {
     "G1_firewall": true,
     "G2_ndwi": true,
     "G3_ndsi": true,
     "G4_slope": true,
-    "G5_snr": false,
+    "G5_snr": true,
     "G6_morphology": false,
     "G7_novelty": true
    },
@@ -227,14 +216,71 @@
     "ndwiFrac": 0.0,
     "ndsiFrac": 0.0,
     "slopeFrac": 0.0,
-    "snrT1dB": -14.07,
-    "noveltyZ": 0.98,
-    "dualPolMin": 1.41
+    "snrT1dB": -6.19,
+    "noveltyZ": 0.25,
+    "dualPolMin": 4.65
    },
    "rejected": true,
    "reasons": [
-    "dual-pol min=1.4<4",
-    "area=300m2 ar=1.0 len=20m"
+    "area=100m2 ar=1.0 len=10m"
+   ]
+  },
+  {
+   "id": 3,
+   "lat": 23.395141,
+   "lon": 71.086522,
+   "areaM2": 100.0,
+   "pixels": 1,
+   "bboxAspect": 1.0,
+   "lengthM": 10.0,
+   "zAll": 6.02,
+   "zVV": 4.86,
+   "zVH": 4.57,
+   "zCPR": -2.2,
+   "dVVdB": 16.26,
+   "dVHdB": 6.89,
+   "dCPRdB": -9.37,
+   "snrT1dB": -5.99,
+   "noveltyZ": 1.43,
+   "epochZ": [
+    0.0,
+    -1.43,
+    1.53,
+    1.73,
+    6.57,
+    6.02
+   ],
+   "rowCol": [
+    448,
+    774
+   ],
+   "bboxRC": [
+    448,
+    448,
+    774,
+    774
+   ],
+   "gates": {
+    "G1_firewall": true,
+    "G2_ndwi": true,
+    "G3_ndsi": true,
+    "G4_slope": true,
+    "G5_snr": true,
+    "G6_morphology": false,
+    "G7_novelty": true
+   },
+   "metrics": {
+    "wcFirewallFrac": 0.0,
+    "ndwiFrac": 0.0,
+    "ndsiFrac": 0.0,
+    "slopeFrac": 0.0,
+    "snrT1dB": -5.99,
+    "noveltyZ": 1.43,
+    "dualPolMin": 4.57
+   },
+   "rejected": true,
+   "reasons": [
+    "area=100m2 ar=1.0 len=10m"
    ]
   }
  ],

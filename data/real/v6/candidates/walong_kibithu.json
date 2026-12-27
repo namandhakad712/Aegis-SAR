@@ -10,46 +10,67 @@
  },
  "epochs": [
   {
+   "tag": "T0",
+   "platform": "sentinel-1a",
+   "orbit": "descending",
+   "utc": "2025-08-27T23:30:33.945475Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20250827T233019_20250827T233048_060728_078ECF_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
    "tag": "T1",
+   "platform": "sentinel-1a",
+   "orbit": "descending",
+   "utc": "2025-11-19T23:30:33.734744Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20251119T233019_20251119T233048_061953_07BF8E_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T2",
+   "platform": "sentinel-1a",
+   "orbit": "descending",
+   "utc": "2026-05-30T23:30:24.649798Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20260530T233010_20260530T233039_064753_08288A_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T3",
+   "platform": "sentinel-1a",
+   "orbit": "descending",
+   "utc": "2026-06-23T23:30:23.272547Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20260623T233008_20260623T233037_065103_0834CC_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T4",
+   "platform": "sentinel-1d",
+   "orbit": "ascending",
+   "utc": "2026-11-26T11:32:27.045751Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261126T113214_20261126T113239_005638_00AD0F_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T5",
    "platform": "sentinel-1d",
    "orbit": "ascending",
    "utc": "2026-12-20T11:32:26.069253Z",
    "itemId": "S1D_IW_GRDH_1SDV_20261220T113213_20261220T113238_005988_00B92C_rtc",
    "collection": "sentinel-1-rtc",
    "coverage": 1.0
-  },
-  {
-   "tag": "T0",
-   "platform": "sentinel-1d",
-   "orbit": "descending",
-   "utc": "2026-11-21T23:29:38.517462Z",
-   "itemId": "S1D_IW_GRDH_1SDV_20261121T232926_20261121T232951_005572_00AAC0_rtc",
-   "collection": "sentinel-1-rtc",
-   "coverage": 1.0
-  },
-  {
-   "tag": "T2",
-   "platform": "sentinel-1d",
-   "orbit": "descending",
-   "utc": "2026-11-09T23:29:38.802681Z",
-   "itemId": "S1D_IW_GRDH_1SDV_20261109T232926_20261109T232951_005397_00A4B8_rtc",
-   "collection": "sentinel-1-rtc",
-   "coverage": 1.0
   }
  ],
  "sentinel2": {
-  "T0": {
-   "itemId": "S2B_T47RKM_20261120T041349_L2A",
-   "cloud": 0.596119,
-   "utc": "2026-11-20T04:20:35.722000Z",
-   "collection": "sentinel-2-c1-l2a"
-  },
-  "T1": {
-   "itemId": "S2B_T47RKM_20261220T041634_L2A",
-   "cloud": 0.022389,
-   "utc": "2026-12-20T04:20:35.386000Z",
-   "collection": "sentinel-2-c1-l2a"
-  }
+  "T0": null,
+  "T1": null,
+  "T2": null,
+  "T3": null,
+  "T4": null,
+  "T5": null
  },
  "params": {
   "zMin": 6.0,
@@ -57,13 +78,16 @@
   "areaMaxM2": 50000.0,
   "arMin": 4.0,
   "lenMinM": 100.0,
-  "postingM": 10.0
+  "postingM": 10.0,
+  "eventEpoch": "T5",
+  "anchorEpoch": "T0",
+  "gate7": "earlyChangeZ<3 (absent at early seasonal anchor)"
  },
  "fieldStats": {
-  "median_dVV": -0.38758230209350586,
-  "mad_dVV": 3.4304754734039307,
-  "median_dVH": -0.7715640068054199,
-  "mad_dVH": 3.043409824371338
+  "median_dVV": -1.2096924781799316,
+  "mad_dVV": 3.4286839962005615,
+  "median_dVH": -1.6428918838500977,
+  "mad_dVH": 3.019624710083008
  },
  "rejections": {
   "G1_firewall": 0,
@@ -76,9 +100,9 @@
  },
  "tallies": {
   "scanned_m2": 144000000.0,
-  "firewall_m2": 3096600.0,
-  "steep_m2": 938100.0,
-  "low_evidence_m2": 139965300.0,
+  "firewall_m2": 118400.0,
+  "steep_m2": 0.0,
+  "low_evidence_m2": 143881600.0,
   "candidate_m2": 0,
   "survivor_m2": 0
  },

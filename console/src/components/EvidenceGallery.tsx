@@ -6,6 +6,7 @@ import { PanelMedia, SwipeCompare } from './SwipeCompare';
 export interface EvidenceGalleryProps {
   manifest: Manifest;
   onFlyToCase: (caseId: string) => void;
+  onOpenLightbox: (c: ManifestCase, idx?: number) => void;
 }
 
 function badgeClass(value: string): string {
@@ -50,7 +51,7 @@ async function copyText(text: string): Promise<boolean> {
  * chip, optical corroboration (or its honest absence), the prosecutor and
  * skeptic quotes verbatim, exact GPS, and a one-click fly-to-3D.
  */
-export default function EvidenceGallery({ manifest, onFlyToCase }: EvidenceGalleryProps) {
+export default function EvidenceGallery({ manifest, onFlyToCase, onOpenLightbox }: EvidenceGalleryProps) {
   const cases = manifest.cases.filter((c) => !c.confounder);
 
   return (
@@ -72,19 +73,27 @@ export default function EvidenceGallery({ manifest, onFlyToCase }: EvidenceGalle
 
       <div className="gal-grid">
         {cases.map((c) => (
-          <GalleryCard key={c.case_id} c={c} onFlyToCase={onFlyToCase} />
+          <GalleryCard key={c.case_id} c={c} onFlyToCase={onFlyToCase} onOpenLightbox={onOpenLightbox} />
         ))}
       </div>
     </section>
   );
 }
 
-function GalleryCard({ c, onFlyToCase }: { c: ManifestCase; onFlyToCase: (id: string) => void }) {
+function GalleryCard({
+  c,
+  onFlyToCase,
+  onOpenLightbox,
+}: {
+  c: ManifestCase;
+  onFlyToCase: (id: string) => void;
+  onOpenLightbox: (c: ManifestCase, idx?: number) => void;
+}) {
   const [copied, setCopied] = gpsCopyState();
   const before = c.audit.panels[0] ?? '';
   const after = c.audit.panels[1] ?? '';
   const chips = c.audit.panels.slice(2, 5);
-  const chipLabels = ['Δ DOUBLE-BOUNCE HEATMAP', 'SENTINEL-2 OPTICAL', 'OPTICAL · FIRST PASS'];
+  const chipLabels = ['Δ CHANGE HEATMAP', 'SENTINEL-2 OPTICAL', 'OPTICAL · FIRST PASS'];
   const gpsText = coordText(c.coordinates_dd);
 
   async function onCopy(): Promise<void> {
@@ -117,7 +126,13 @@ function GalleryCard({ c, onFlyToCase }: { c: ManifestCase; onFlyToCase: (id: st
       <div className="gal-chips">
         {chips.map((p, i) => (
           <figure key={i} className="gal-chip">
-            <PanelMedia path={p} alt={chipLabels[i] ?? `chip ${i + 1}`} />
+            <button
+              className="gal-chip-btn"
+              aria-label={`Open ${chipLabels[i] ?? `chip ${i + 1}`} in lightbox`}
+              onClick={() => onOpenLightbox(c, 2 + i)}
+            >
+              <PanelMedia path={p} alt={chipLabels[i] ?? `chip ${i + 1}`} />
+            </button>
             <figcaption className="mono">{chipLabels[i] ?? `CHIP ${i + 1}`}</figcaption>
           </figure>
         ))}

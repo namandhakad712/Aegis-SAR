@@ -8,6 +8,8 @@ export interface AegisDebugHooks {
   __AEGIS_FOCUS__: (lng: number, lat: number) => Promise<void>;
   __AEGIS_PICK_READY__: () => boolean;
   __AEGIS_PICK__: (x: number, y: number) => string | null;
+  /** v7 QA: current map center + zoom (India-framing gate). */
+  __AEGIS_CENTER__: () => { lng: number; lat: number; zoom: number } | null;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   __AEGIS_LAYER__: () => any;
 }
@@ -19,6 +21,7 @@ declare global {
     __AEGIS_PICK_READY__?: AegisDebugHooks['__AEGIS_PICK_READY__'];
     __AEGIS_PICK__?: AegisDebugHooks['__AEGIS_PICK__'];
     __AEGIS_LAYER__?: AegisDebugHooks['__AEGIS_LAYER__'];
+    __AEGIS_CENTER__?: AegisDebugHooks['__AEGIS_CENTER__'];
   }
 }
 
@@ -29,6 +32,7 @@ export function setDebugHooks(hooks: AegisDebugHooks): void {
   window.__AEGIS_PICK_READY__ = hooks.__AEGIS_PICK_READY__;
   window.__AEGIS_PICK__ = hooks.__AEGIS_PICK__;
   window.__AEGIS_LAYER__ = hooks.__AEGIS_LAYER__;
+  window.__AEGIS_CENTER__ = hooks.__AEGIS_CENTER__;
 }
 
 export function clearDebugHooks(): void {
@@ -37,4 +41,5 @@ export function clearDebugHooks(): void {
   window.__AEGIS_PICK_READY__ = undefined;
   window.__AEGIS_PICK__ = undefined;
   window.__AEGIS_LAYER__ = undefined;
+  window.__AEGIS_CENTER__ = undefined;
 }

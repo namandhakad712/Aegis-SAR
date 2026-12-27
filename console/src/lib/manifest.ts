@@ -8,7 +8,7 @@
  * the honest AWAITING INTEL state.
  */
 
-export const EXPECTED_SCHEMA = 'aegis.manifest/1.0';
+export const EXPECTED_SCHEMAS = ['aegis.manifest/1.0', 'aegis.manifest/2.0'] as const;
 
 export interface TimelineEvent {
   utc: string;
@@ -59,6 +59,33 @@ export interface CaseVerdicts {
   confidence: string;
 }
 
+export interface EpochInfo {
+  tag: string;
+  date: string;
+  utc: string;
+  sensor: string;
+  item_id: string;
+}
+
+/** v2 per-epoch drapes: parallel arrays indexed by epoch (null = absent). */
+export interface CaseDrapes {
+  /** [west, south, east, north] georeference of the AOI drape window. */
+  bounds: [number, number, number, number];
+  sar: string[];
+  opt: string[];
+  xray: (string | null)[];
+}
+
+/** Annotated + plain chip set for one epoch of one case. */
+export interface EpochChips {
+  tag: string;
+  sar?: string;
+  sarPlain?: string;
+  opt?: string;
+  optPlain?: string;
+  xray?: string;
+}
+
 export interface ManifestCase {
   case_id: string;
   sector_id: string;
@@ -70,6 +97,14 @@ export interface ManifestCase {
   area_m2: number;
   /** Real GLO-30 ground elevation at the anchor (meters). Drives 3D beacons. */
   elevation_m?: number;
+  /** v7 tier: strategic corridors vs civilian validation sites. */
+  tier?: 'STRATEGIC' | 'CIVIL';
+  epochs?: EpochInfo[];
+  drapes?: CaseDrapes;
+  /** Detection footprint ring in lon/lat (bbox of the cluster, closed). */
+  contour?: [number, number][];
+  /** Pre-rendered annotated chips per epoch (gallery/filmstrip/lightbox). */
+  epochChips?: EpochChips[];
   first_seen_utc: string;
   last_seen_utc: string;
   timeline: TimelineEvent[];
@@ -200,6 +235,89 @@ function parseTimeline(v: unknown, path: string): TimelineEvent[] {
   });
 }
 
+function optEpochs(v: unknown, path: string): EpochInfo[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const out: EpochInfo[] = [];
+  for (let i = 0; i < v.length; i++) {
+    const e = v[i];
+    if (!isRecord(e)) fail(`${path}[${i}]`, 'epoch must be an object');
+    out.push({
+      tag: typeof e['tag'] === 'string' ? e['tag'] : `T${i}`,
+      date: typeof e['date'] === 'string' ? e['date'] : '',
+      utc: typeof e['utc'] === 'string' ? e['utc'] : '',
+      sensor: typeof e['sensor'] === 'string' ? e['sensor'] : 'SENTINEL-1 RTC',
+      item_id: typeof e['item_id'] === 'string' ? e['item_id'] : '',
+    });
+  }
+  return out;
+}
+
+function optDraper(v: unknown, path: string): CaseDrapes | undefined {
+  if (!isRecord(v)) return undefined;
+  const b = v['bounds'];
+  if (
+    !Array.isArray(b) ||
+    b.length !== 4 ||
+    !b.every((x): x is number => typeof x === 'number' && Number.isFinite(x))
+  ) {
+    fail(`${path}.drapes`, 'bounds must be [W, S, E, N]');
+  }
+  const arr = (k: string): string[] => {
+    const raw = v[k];
+    if (!Array.isArray(raw)) return [];
+    return raw.map((x) => (typeof x === 'string' ? x : ''));
+  };
+  const xarr = (k: string): (string | null)[] => {
+    const raw = v[k];
+    if (!Array.isArray(raw)) return [];
+    return raw.map((x) => (typeof x === 'string' && x.length > 0 ? x : null));
+  };
+  return {
+    bounds: [b[0], b[1], b[2], b[3]],
+    sar: arr('sar'),
+    opt: arr('opt'),
+    xray: xarr('xray'),
+  };
+}
+
+function optChips(v: unknown, path: string): EpochChips[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const out: EpochChips[] = [];
+  for (let i = 0; i < v.length; i++) {
+    const e = v[i];
+    if (!isRecord(e)) fail(`${path}[${i}]`, 'epoch chip must be an object');
+    const str = (k: string): string | undefined =>
+      typeof e[k] === 'string' && (e[k] as string).length > 0 ? (e[k] as string) : undefined;
+    out.push({
+      tag: typeof e['tag'] === 'string' ? e['tag'] : `T${i}`,
+      sar: str('sar'),
+      sarPlain: str('sarPlain'),
+      opt: str('opt'),
+      optPlain: str('optPlain'),
+      xray: str('xray'),
+    });
+  }
+  return out;
+}
+
+function optContour(v: unknown, path: string): [number, number][] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const ring: [number, number][] = [];
+  for (let i = 0; i < v.length; i++) {
+    const p = v[i];
+    if (
+      !Array.isArray(p) ||
+      p.length !== 2 ||
+      typeof p[0] !== 'number' ||
+      typeof p[1] !== 'number'
+    ) {
+      fail(`${path}[${i}]`, 'contour point must be [lon, lat]');
+    }
+    ring.push([p[0], p[1]]);
+  }
+  return ring;
+}
+
 function parseSector(v: unknown, index: number): ManifestSector {
   const path = `sectors[${index}]`;
   if (!isRecord(v)) fail(path, 'sector must be an object');
@@ -245,6 +363,11 @@ function parseCase(v: unknown, index: number): ManifestCase {
     center: reqLonLat(v, 'center', path),
     area_m2: reqNumber(v, 'area_m2', path),
     elevation_m: typeof v['elevation_m'] === 'number' && Number.isFinite(v['elevation_m']) ? v['elevation_m'] : undefined,
+    tier: v['tier'] === 'CIVIL' ? ('CIVIL' as const) : v['tier'] === 'STRATEGIC' ? ('STRATEGIC' as const) : undefined,
+    epochs: optEpochs(v['epochs'], `${path}.epochs`),
+    drapes: optDraper(v['drapes'], `${path}.drapes`),
+    contour: optContour(v['contour'], `${path}.contour`),
+    epochChips: optChips(v['epochChips'], `${path}.epochChips`),
     first_seen_utc: reqString(v, 'first_seen_utc', path),
     last_seen_utc: reqString(v, 'last_seen_utc', path),
     timeline: parseTimeline(v['timeline'], `${path}.timeline`),
@@ -310,8 +433,8 @@ function parseConfounder(v: unknown, index: number): ManifestConfounder {
 export function parseManifest(raw: unknown): Manifest {
   if (!isRecord(raw)) throw new ManifestParseError('manifest must be a JSON object');
   const schema = raw['schema'];
-  if (schema !== EXPECTED_SCHEMA) {
-    throw new ManifestParseError(`schema must be ${EXPECTED_SCHEMA}, got ${String(schema)}`);
+  if (!EXPECTED_SCHEMAS.includes(schema as (typeof EXPECTED_SCHEMAS)[number])) {
+    throw new ManifestParseError(`schema must be one of ${EXPECTED_SCHEMAS.join(', ')}, got ${String(schema)}`);
   }
   const sectorsRaw = raw['sectors'];
   const casesRaw = raw['cases'];
@@ -319,7 +442,7 @@ export function parseManifest(raw: unknown): Manifest {
   if (!Array.isArray(sectorsRaw)) throw new ManifestParseError('sectors must be an array');
   if (!Array.isArray(casesRaw)) throw new ManifestParseError('cases must be an array');
   return {
-    schema,
+    schema: String(schema),
     generated_utc: reqString(raw, 'generated_utc', 'manifest'),
     sectors: sectorsRaw.map((s, i) => parseSector(s, i)),
     cases: casesRaw.map((c, i) => parseCase(c, i)),

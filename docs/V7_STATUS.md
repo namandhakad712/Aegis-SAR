@@ -43,3 +43,20 @@
   via page.mouse with the divider given an explicit wide grab handle.
 - Per doctrine the console was NOT deployed to gh-pages; live site still
   runs v6 (c5c6b2c). main holds v7 source; CI not yet re-run.
+
+---
+# v8 ADDENDUM (2026-12-27)
+- 6-epoch multi-season stacks staged for 17 AOIs (91/102 S2 cloud-masked
+  median composites; 6 epochs honestly absent at >60% cloud even at ±35d).
+- Physics v8 (anti-snow): event = latest vs summer-2025 anchor; G7 now
+  earlyChangeZ<3 (change must be ABSENT at the early anchor). 52 survivors.
+- Courtroom with multi-season framing: 14/29 verified = 7 STRATEGIC
+  (nyoma f0001, darbuk f0010, chushul f0047, mana f0018+f0025, nathu_la
+  f0007, vadhavan f0005) + 7 CIVIL (navi). NCs 0 alarms. 0 court-errors.
+- Console v8: CSS-Grid docked workspace, NATIVE range-backed curtain
+  (fill/keyboard deterministic), bottom filmstrip with PLAY + PIN A/B,
+  tier filter tabs, Swarm&Audit view (worker matrix, proof cards, audit
+  table), Lightbox epoch stepping.
+- 7 mechanical gates GREEN at 1440/1280/375 (0 failures).
+- z-ai vision flagged curtain-view overlap defects (FAIL verdict,
+  docs/V8_QA_VERDICTS.md) -> gh-pages NOT deployed by doctrine; fixes queued.

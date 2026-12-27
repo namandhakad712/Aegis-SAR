@@ -3,37 +3,53 @@
  "protocol": "prosecutor must see it; skeptic must fail to reject it",
  "results": [
   {
-   "id": 13,
-   "caseId": "darbuk_shyok_f0013",
+   "id": 9,
+   "caseId": "darbuk_shyok_f0009",
    "prosecutor": {
-    "verdict": "PROSECUTOR_UNCLEAR",
-    "quote": "The flagged patch sits in the frame center (marked by the yellow dot), but the co-registered Sentinel-1 pixels before and after show only faint speckle variation with no discernible new hard surface, structure, or earthworks, and the Sentinel-2 optical context likewise shows just a subtle reflectance dot rather than a geographically specific construction footprint.",
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "The radar brightness at the flagged patch increases markedly between 2025-08-30 and 2026-12-18, and the optical mosaics show a new pale/gray hard-surface patch (cleared ground or fresh gravel/apron) appearing on the valley floor at the marker, adjacent to the dark ridgeline \u2014 absent in the anchor mosaic.",
     "model": "glm-5.3-flash"
    },
    "skeptic": {
     "verdict": "SKEPTIC_REJECTED",
-    "quote": "The flagged \"change\" is a bright point target already present at the identical pixel in BOTH the T0 (2020-12-17) and T1 (2020-10-30) radar images, so nothing changed there \u2014 it is a persistent corner-reflector-like scatterer/artifact, not a date-to-date difference. The delta-Z heatmap confirms this: scattered isolated single-pixel red responses with no coherent spatial structure, consistent with p",
+    "quote": "The optical mosaics show a prominent diagonally-trending ridge/escarpment running right through the scene, and the radar frames show the classic alternating bright/dark layover-shadow bands along that same ridge line \u2014 the candidate point sits on the ridge flank where a small shift in look geometry between the two passes displaces the layover band, producing apparent change with no real ground mod",
     "model": "glm-5.3-flash"
    },
    "verified": false,
    "hadOptical": true
   },
   {
-   "id": 4,
-   "caseId": "darbuk_shyok_f0004",
+   "id": 10,
+   "caseId": "darbuk_shyok_f0010",
    "prosecutor": {
-    "verdict": "PROSECUTOR_UNCLEAR",
-    "quote": "The flagged patch appears only as a small diffuse yellow/orange speck near the frame center with no coherent geometric signature (no edge, linear road, or rectangular structure) in either radar epoch, and the optical overlay shows only an isolated dot with no visible constructed surface. The signal is a localized decorrelation blob, but at this scale nothing visibly confirms construction-specific ",
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "At the flagged patch just east of the wadi channel/road corridor (marked marker), the optical mosaics show new pale earthen excavation/earthworks and graded ground appearing between August 2025 and December 2026 that is absent at T0, and the radar backscatter at the marker strengthens slightly \u2014 consistent with fresh earthworks/site preparation rather than vegetation or water change.",
     "model": "glm-5.3-flash"
    },
    "skeptic": {
     "verdict": "SKEPTIC_CANNOT_REJECT",
-    "quote": "The delta-Z hotspot is a single compact double-bounce anomaly (~100\u2013200 m) with no ridge-aligned layover/shadow streaks, no broad seasonal speckle wash, and no coherent field or water-boundary change elsewhere; the optical AFTER frame shows terrain consistent with a small discrete structure appearing, so no specific natural mechanism explains it.",
+    "quote": "Both optical mosaics show the same arid, unvegetated valley with identical drainage and ridge patterns and no snow, water, or moisture shift, and the radar change signature sits in a coherent bright/dark pattern that persists at the same location rather than a diffuse speckle field. Without visible snow, water-state change, ridge layover geometry, or agricultural structure in these pixels, I canno",
+    "model": "glm-5.3-flash"
+   },
+   "verified": true,
+   "hadOptical": true
+  },
+  {
+   "id": 12,
+   "caseId": "darbuk_shyok_f0012",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_UNCLEAR",
+    "quote": "The radar pair shows only subtle speckle differences near the flagged marker on an arid, sparsely developed slope, and the optical mosaics are largely cloud-degraded with no clearly discernible new hard surface, structure, or road at the patch. I cannot confidently attribute a geographically specific construction signature from these pixels alone.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The optical mosaics show a snow-free, arid mountain-basin scene with no visible water body, flooded field, cultivated plot, or channel migration at the marker in either epoch, and while the radar frames show strong ridge layover/foreshortening striping, the marked change sits off the bright layover band and its radar signature difference between epochs isn't explained by a stable-geometry artifact",
     "model": "glm-5.3-flash"
    },
    "verified": false,
    "hadOptical": true
   }
  ],
- "verifiedCount": 0
+ "verifiedCount": 1
 }

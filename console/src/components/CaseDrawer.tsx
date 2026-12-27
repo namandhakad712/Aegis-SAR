@@ -7,6 +7,7 @@ export interface CaseDrawerProps {
   caseFile: ManifestCase | null;
   sectorName: string | null;
   onClose: () => void;
+  onOpenLightbox: (c: ManifestCase, idx?: number) => void;
 }
 
 type TabId = 'brief' | 'evidence' | 'physics';
@@ -40,7 +41,7 @@ function googleEarthUrl(lat: number, lon: number): string {
  *   3. PHYSICS & PROVENANCE   — exact deltas, gates, granules, COGs, SHA-256
  * Every rendered value traces back to the manifest — nothing is invented here.
  */
-export default function CaseDrawer({ caseFile, sectorName, onClose }: CaseDrawerProps) {
+export default function CaseDrawer({ caseFile, sectorName, onClose, onOpenLightbox }: CaseDrawerProps) {
   const [tab, setTab] = useState<TabId>('brief');
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef<number | null>(null);
@@ -266,9 +267,15 @@ export default function CaseDrawer({ caseFile, sectorName, onClose }: CaseDrawer
               {auxPanels.map((p, i) => (
                 <div className="panel-card" key={i}>
                   <div className="panel-label">{AUX_LABELS[i] ?? `CHIP ${i + 1}`}</div>
-                  <div className="panel-media">
-                    <PanelMedia path={p} alt={AUX_LABELS[i] ?? `Evidence chip ${i + 1}`} />
-                  </div>
+                  <button
+                    className="gal-chip-btn"
+                    aria-label={`Open ${AUX_LABELS[i] ?? `chip ${i + 1}`} in lightbox`}
+                    onClick={() => onOpenLightbox(c, 2 + i)}
+                  >
+                    <div className="panel-media">
+                      <PanelMedia path={p} alt={AUX_LABELS[i] ?? `Evidence chip ${i + 1}`} />
+                    </div>
+                  </button>
                 </div>
               ))}
             </div>

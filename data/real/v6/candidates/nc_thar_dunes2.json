@@ -10,16 +10,43 @@
  },
  "epochs": [
   {
-   "tag": "T1",
-   "platform": "sentinel-1d",
-   "orbit": "descending",
-   "utc": "2026-12-21T01:17:14.480872Z",
-   "itemId": "S1D_IW_GRDH_1SDV_20261221T011701_20261221T011726_005996_00B97F_rtc",
+   "tag": "T0",
+   "platform": "sentinel-1a",
+   "orbit": "ascending",
+   "utc": "2025-08-30T13:28:03.976413Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20250830T132751_20250830T132816_060766_079045_rtc",
    "collection": "sentinel-1-rtc",
    "coverage": 1.0
   },
   {
-   "tag": "T0",
+   "tag": "T1",
+   "platform": "sentinel-1a",
+   "orbit": "ascending",
+   "utc": "2025-11-22T13:28:03.540619Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20251122T132751_20251122T132816_061991_07C108_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T2",
+   "platform": "sentinel-1a",
+   "orbit": "ascending",
+   "utc": "2026-05-21T13:27:55.855998Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20260521T132741_20260521T132810_064616_0823B2_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T3",
+   "platform": "sentinel-1a",
+   "orbit": "ascending",
+   "utc": "2026-06-26T13:27:53.676517Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20260626T132739_20260626T132808_065141_08361B_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T4",
    "platform": "sentinel-1d",
    "orbit": "descending",
    "utc": "2026-11-27T01:17:15.446989Z",
@@ -28,28 +55,22 @@
    "coverage": 1.0
   },
   {
-   "tag": "T2",
+   "tag": "T5",
    "platform": "sentinel-1d",
    "orbit": "descending",
-   "utc": "2026-11-15T01:17:15.887859Z",
-   "itemId": "S1D_IW_GRDH_1SDV_20261115T011703_20261115T011728_005471_00A73D_rtc",
+   "utc": "2026-12-21T01:17:14.480872Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261221T011701_20261221T011726_005996_00B97F_rtc",
    "collection": "sentinel-1-rtc",
    "coverage": 1.0
   }
  ],
  "sentinel2": {
-  "T0": {
-   "itemId": "S2C_T42RWQ_20261128T060205_L2A",
-   "cloud": 0.000275,
-   "utc": "2026-11-28T06:11:45.913000Z",
-   "collection": "sentinel-2-c1-l2a"
-  },
-  "T1": {
-   "itemId": "S2A_T42RWQ_20261220T061141_L2A",
-   "cloud": 8.112178,
-   "utc": "2026-12-20T06:11:49.192000Z",
-   "collection": "sentinel-2-c1-l2a"
-  }
+  "T0": null,
+  "T1": null,
+  "T2": null,
+  "T3": null,
+  "T4": null,
+  "T5": null
  },
  "params": {
   "zMin": 6.0,
@@ -57,13 +78,16 @@
   "areaMaxM2": 50000.0,
   "arMin": 4.0,
   "lenMinM": 100.0,
-  "postingM": 10.0
+  "postingM": 10.0,
+  "eventEpoch": "T5",
+  "anchorEpoch": "T0",
+  "gate7": "earlyChangeZ<3 (absent at early seasonal anchor)"
  },
  "fieldStats": {
-  "median_dVV": 0.11189746856689453,
-  "mad_dVV": 1.1246047019958496,
-  "median_dVH": -0.10347461700439453,
-  "mad_dVH": 1.0917129516601562
+  "median_dVV": 0.6919136047363281,
+  "mad_dVV": 1.6153202056884766,
+  "median_dVH": -0.598872184753418,
+  "mad_dVH": 1.3705635070800781
  },
  "rejections": {
   "G1_firewall": 0,
@@ -71,46 +95,112 @@
   "G3_ndsi": 0,
   "G4_slope": 0,
   "G5_snr": 1,
-  "G6_morphology": 1,
+  "G6_morphology": 2,
   "G7_novelty": 0
  },
  "tallies": {
   "scanned_m2": 49000000.0,
   "firewall_m2": 0.0,
   "steep_m2": 0.0,
-  "low_evidence_m2": 48999700.0,
-  "candidate_m2": 300.0,
+  "low_evidence_m2": 48999400.0,
+  "candidate_m2": 600.0,
   "survivor_m2": 0
  },
  "survivorCount": 0,
- "candidateCount": 1,
+ "candidateCount": 2,
  "candidates": [
   {
    "id": 1,
-   "lat": 26.532762,
-   "lon": 69.906253,
-   "areaM2": 300.0,
-   "pixels": 3,
+   "lat": 26.574005,
+   "lon": 69.922944,
+   "areaM2": 100.0,
+   "pixels": 1,
    "bboxAspect": 1.0,
-   "lengthM": 20.0,
-   "zAll": 6.29,
-   "zVV": 6.78,
-   "zVH": 2.15,
-   "zCPR": -3.36,
-   "dVVdB": 11.42,
-   "dVHdB": 3.38,
-   "dCPRdB": -8.04,
-   "snrT1dB": -11.86,
-   "noveltyZ": 0.64,
+   "lengthM": 10.0,
+   "zAll": 6.18,
+   "zVV": 6.02,
+   "zVH": 4.02,
+   "zCPR": -2.36,
+   "dVVdB": 15.11,
+   "dVHdB": 7.57,
+   "dCPRdB": -7.54,
+   "snrT1dB": -3.14,
+   "noveltyZ": 1.75,
+   "epochZ": [
+    0.0,
+    1.75,
+    3.69,
+    2.31,
+    4.43,
+    6.18
+   ],
    "rowCol": [
-    542,
-    214
+    84,
+    377
    ],
    "bboxRC": [
-    541,
-    542,
-    213,
-    214
+    84,
+    84,
+    377,
+    377
+   ],
+   "gates": {
+    "G1_firewall": true,
+    "G2_ndwi": true,
+    "G3_ndsi": true,
+    "G4_slope": true,
+    "G5_snr": true,
+    "G6_morphology": false,
+    "G7_novelty": true
+   },
+   "metrics": {
+    "wcFirewallFrac": 0.0,
+    "ndwiFrac": 0.0,
+    "ndsiFrac": 0.0,
+    "slopeFrac": 0.0,
+    "snrT1dB": -3.14,
+    "noveltyZ": 1.75,
+    "dualPolMin": 4.02
+   },
+   "rejected": true,
+   "reasons": [
+    "area=100m2 ar=1.0 len=10m"
+   ]
+  },
+  {
+   "id": 2,
+   "lat": 26.541533,
+   "lon": 69.945872,
+   "areaM2": 500.0,
+   "pixels": 5,
+   "bboxAspect": 1.0,
+   "lengthM": 30.0,
+   "zAll": 6.32,
+   "zVV": 9.18,
+   "zVH": 1.09,
+   "zCPR": -7.5,
+   "dVVdB": 22.67,
+   "dVHdB": 1.61,
+   "dCPRdB": -21.06,
+   "snrT1dB": 0.14,
+   "noveltyZ": 0.33,
+   "epochZ": [
+    0.0,
+    0.3,
+    -0.6,
+    -0.87,
+    6.97,
+    6.32
+   ],
+   "rowCol": [
+    442,
+    608
+   ],
+   "bboxRC": [
+    441,
+    443,
+    607,
+    609
    ],
    "gates": {
     "G1_firewall": true,
@@ -126,14 +216,14 @@
     "ndwiFrac": 0.0,
     "ndsiFrac": 0.0,
     "slopeFrac": 0.0,
-    "snrT1dB": -11.86,
-    "noveltyZ": 0.64,
-    "dualPolMin": 2.15
+    "snrT1dB": 0.14,
+    "noveltyZ": 0.33,
+    "dualPolMin": 1.09
    },
    "rejected": true,
    "reasons": [
-    "dual-pol min=2.2<4",
-    "area=300m2 ar=1.0 len=20m"
+    "dual-pol min=1.1<4",
+    "area=500m2 ar=1.0 len=30m"
    ]
   }
  ],

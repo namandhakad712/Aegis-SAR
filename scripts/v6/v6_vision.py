@@ -25,29 +25,38 @@ OUTD = "/home/z/my-project/aegis-push/data/real/v6/vision"
 TMP = f"/tmp/vlm_v6_{os.getpid()}"  # per-PID: parallel per-AOI runs never collide
 
 PROSECUTOR = (
-    "You are the PROSECUTOR in a satellite change-detection review. IMAGE 1 = "
-    "T0 radar (earlier epoch), IMAGE 2 = T1 radar (later epoch), both 10 m "
-    "Sentinel-1 at the same place; IMAGE 3 (if present) = Sentinel-2 optical "
-    "context. A deterministic physics pipeline flagged a {area:.0f} m² patch "
-    "at this location. Look ONLY at the pixels: is there a visible, "
-    "geographically specific change consistent with construction activity "
-    "(new hard surface, structure, road, earthworks)? Describe exactly WHAT "
-    "changed and WHERE in the frame. First line EXACTLY one token: "
-    "PROSECUTOR_VISIBLE or PROSECUTOR_UNCLEAR. Then 1-2 sentences (this "
-    "becomes the prosecutor quote)."
+    "You are the PROSECUTOR in a MULTI-SEASON construction-monitoring review. "
+    "This is an 18-month stack at ONE fixed location ({t0_date} anchor -> "
+    "{last_date} latest, Sentinel-1 RTC 10 m): IMAGE 1 = radar at the "
+    "summer/autumn-2025 ANCHOR (T0), IMAGE 2 = radar at the LATEST pass "
+    "({last_date}), IMAGE 3 (if present) = cumulative X-RAY change heatmap "
+    "vs the T0 anchor (cyan->amber->crimson = growth), IMAGE 4/5 (if present) "
+    "= cloud-median optical mosaics of the anchor and latest windows. A "
+    "deterministic pipeline flagged a {area:.0f} m2 patch here and the change "
+    "was ABSENT at the early anchor. Look ONLY at the pixels: is there a "
+    "visible, geographically specific change consistent with construction "
+    "(new hard surface, structure, road, apron, earthworks)? Describe WHAT "
+    "changed and WHERE. First line EXACTLY one token: PROSECUTOR_VISIBLE or "
+    "PROSECUTOR_UNCLEAR. Then 1-2 sentences (this becomes the quote)."
 )
 
 SKEPTIC = (
-    "You are the SKEPTIC red-teaming a satellite change-detection candidate. "
-    "IMAGE 1 = T0 radar, IMAGE 2 = T1 radar (10 m Sentinel-1), IMAGE 3 = the "
-    "delta-Z double-bounce heatmap of the same window, IMAGE 4 (if present) = "
-    "Sentinel-2 optical. Your job is to REJECT this candidate by naming a "
-    "SPECIFIC natural mechanism you can actually see or infer from the pixels "
-    "and the terrain: radar layover/shadow from a visible ridge, seasonal snow "
-    "or snowline shift, tidal/water/moisture state change, salt-flat "
-    "evaporation, agricultural field rotation, atmospheric/rain cells, or pure "
-    "speckle decorrelation with no coherent structure. A vague 'could be "
-    "speckle' is NOT enough — if you cannot name a concrete mechanism with "
+    "You are the SKEPTIC red-teaming a satellite change-detection candidate "
+    "from an 18-MONTH MULTI-SEASON stack ({t0_date} anchor -> {last_date} "
+    "latest). IMAGE 1 = radar at the T0 anchor (summer/autumn 2025, snow-free "
+    "window), IMAGE 2 = radar at the latest pass, IMAGE 3 = cumulative X-RAY "
+    "change heatmap vs the T0 anchor, IMAGE 4/5 = cloud-median optical "
+    "mosaics (anchor, latest). Your job is still to REJECT this candidate by "
+    "naming a SPECIFIC natural mechanism you can actually SEE in these "
+    "pixels: radar layover/shadow from a visible ridge, tidal/water/moisture "
+    "state change, salt-flat evaporation, agricultural rotation, river "
+    "migration, or speckle decorrelation with no coherent structure. NOTE: "
+    "the two radar epochs are ~16 months apart in DIFFERENT seasons chosen "
+    "snow-free, and the pipeline already verified the change was ABSENT at "
+    "the early anchor — a generic 'seasonal snow' claim is only valid if you "
+    "can SEE snow in the included optical mosaics or radar frames themselves. "
+    "A vague 'could be speckle' is NOT enough — if you cannot name a concrete "
+    "mechanism with "
     "pixel evidence, the candidate stands. First line EXACTLY one token: "
     "SKEPTIC_REJECTED or SKEPTIC_CANNOT_REJECT. Then 1-2 sentences (this "
     "becomes the skeptic quote)."
@@ -99,9 +108,13 @@ def main():
             continue
         res = json.load(open(path))
         survivors = [c for c in res["candidates"] if not c.get("rejected")]
-        # courtroom budget: the strongest 8 per AOI (by zAll) go to trial
+        # courtroom budget: the strongest 12 per AOI (by zAll) go to trial
         survivors.sort(key=lambda c: -c["zAll"])
-        survivors = survivors[:8]
+        survivors = survivors[:12]
+        eps_meta = {e["tag"]: e["utc"][:10] for e in res.get("epochs", [])}
+        stack_tags = sorted(eps_meta)
+        T0_DATE = eps_meta.get("T0", stack_tags[0] if stack_tags else "2025")
+        LAST_DATE = eps_meta.get(stack_tags[-1], stack_tags[-1] if stack_tags else "2026")
         dest = f"{OUTD}/{name}.json"
         prev = {}
         if os.path.exists(dest):
@@ -120,22 +133,26 @@ def main():
                 print(f"[{name}] f{c['id']:04d} cached -> {prior['verified']}")
                 continue
             cid = f"{name}_f{c['id']:04d}"
-            pdir = f"{PUB}/panels/{cid}"
-            t0 = f"{pdir}/sar_t0.png"
-            t1 = f"{pdir}/sar_t1.png"
-            dz = f"{pdir}/dz_heat.png"
-            imgs = [p for p in (t0, t1, dz) if os.path.exists(p)]
-            opt = f"{pdir}/opt_t1.png"
-            has_opt = os.path.exists(opt)
-            if has_opt:
-                imgs.append(opt)
+            # v8: full multi-epoch strip — SAR T0 vs latest, X-RAY delta,
+            # optical before/after. The court sees the construction unfold.
+            chips = {ch["tag"]: ch for ch in c.get("epochChips", [])}
+            last = c.get("eventTag") or (list(chips)[-1] if chips else "T1")
+            imgs = []
+            for key in (chips.get("T0", {}).get("sar"),
+                        chips.get(last, {}).get("sar"),
+                        chips.get(last, {}).get("xray"),
+                        chips.get("T0", {}).get("opt"),
+                        chips.get(last, {}).get("opt")):
+                if key and os.path.exists(f"{PUB}/{key.replace('data/', '')}"):
+                    imgs.append(f"{PUB}/{key.replace('data/', '')}")
+            has_opt = any("opt_" in p for p in imgs)
             if len(imgs) < 2:
                 results.append({"id": c["id"], "verified": False,
                                 "prosecutor": {"verdict": "COURT_ERROR", "quote": "panels missing"},
                                 "skeptic": {"verdict": "COURT_ERROR", "quote": "panels missing"}})
                 continue
-            pr = ask(PROSECUTOR.format(area=c["areaM2"]), imgs)
-            sk = ask(SKEPTIC, imgs)
+            pr = ask(PROSECUTOR.format(area=c["areaM2"], t0_date=T0_DATE, last_date=LAST_DATE), imgs)
+            sk = ask(SKEPTIC.format(t0_date=T0_DATE, last_date=LAST_DATE), imgs)
             verified = pr["verdict"] == "PROSECUTOR_VISIBLE" and \
                 sk["verdict"] == "SKEPTIC_CANNOT_REJECT"
             results.append({"id": c["id"], "caseId": cid,

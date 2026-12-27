@@ -10,46 +10,67 @@
  },
  "epochs": [
   {
+   "tag": "T0",
+   "platform": "sentinel-1a",
+   "orbit": "ascending",
+   "utc": "2025-08-30T13:28:03.976413Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20250830T132751_20250830T132816_060766_079045_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
    "tag": "T1",
+   "platform": "sentinel-1a",
+   "orbit": "ascending",
+   "utc": "2025-11-29T13:19:53.676247Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20251129T131941_20251129T132006_062093_07C50D_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T2",
+   "platform": "sentinel-1a",
+   "orbit": "ascending",
+   "utc": "2026-05-21T13:27:55.855998Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20260521T132741_20260521T132810_064616_0823B2_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 0.996
+  },
+  {
+   "tag": "T3",
+   "platform": "sentinel-1a",
+   "orbit": "ascending",
+   "utc": "2026-06-26T13:27:53.676517Z",
+   "itemId": "S1A_IW_GRDH_1SDV_20260626T132739_20260626T132808_065141_08361B_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 0.996
+  },
+  {
+   "tag": "T4",
+   "platform": "sentinel-1d",
+   "orbit": "descending",
+   "utc": "2026-11-27T01:17:15.446989Z",
+   "itemId": "S1D_IW_GRDH_1SDV_20261127T011702_20261127T011727_005646_00AD5E_rtc",
+   "collection": "sentinel-1-rtc",
+   "coverage": 1.0
+  },
+  {
+   "tag": "T5",
    "platform": "sentinel-1d",
    "orbit": "descending",
    "utc": "2026-12-21T01:17:14.480872Z",
    "itemId": "S1D_IW_GRDH_1SDV_20261221T011701_20261221T011726_005996_00B97F_rtc",
    "collection": "sentinel-1-rtc",
    "coverage": 1.0
-  },
-  {
-   "tag": "T0",
-   "platform": "sentinel-1d",
-   "orbit": "descending",
-   "utc": "2026-11-15T01:17:15.887859Z",
-   "itemId": "S1D_IW_GRDH_1SDV_20261115T011703_20261115T011728_005471_00A73D_rtc",
-   "collection": "sentinel-1-rtc",
-   "coverage": 1.0
-  },
-  {
-   "tag": "T2",
-   "platform": "sentinel-1d",
-   "orbit": "descending",
-   "utc": "2026-11-03T01:17:16.383345Z",
-   "itemId": "S1D_IW_GRDH_1SDV_20261103T011703_20261103T011728_005296_00A13C_rtc",
-   "collection": "sentinel-1-rtc",
-   "coverage": 1.0
   }
  ],
  "sentinel2": {
-  "T0": {
-   "itemId": "S2C_T42RXQ_20261115T055104_L2A",
-   "cloud": 8.3e-05,
-   "utc": "2026-11-15T06:01:45.375000Z",
-   "collection": "sentinel-2-c1-l2a"
-  },
-  "T1": {
-   "itemId": "S2A_T42RXQ_20261220T061141_L2A",
-   "cloud": 14.892994,
-   "utc": "2026-12-20T06:11:47.185000Z",
-   "collection": "sentinel-2-c1-l2a"
-  }
+  "T0": null,
+  "T1": null,
+  "T2": null,
+  "T3": null,
+  "T4": null,
+  "T5": null
  },
  "params": {
   "zMin": 6.0,
@@ -57,13 +78,16 @@
   "areaMaxM2": 50000.0,
   "arMin": 4.0,
   "lenMinM": 100.0,
-  "postingM": 10.0
+  "postingM": 10.0,
+  "eventEpoch": "T5",
+  "anchorEpoch": "T0",
+  "gate7": "earlyChangeZ<3 (absent at early seasonal anchor)"
  },
  "fieldStats": {
-  "median_dVV": 0.20941591262817383,
-  "mad_dVV": 1.2147612571716309,
-  "median_dVH": -0.24358844757080078,
-  "mad_dVH": 1.1576099395751953
+  "median_dVV": -1.884505271911621,
+  "mad_dVV": 1.8301005363464355,
+  "median_dVH": -3.044375419616699,
+  "mad_dVH": 1.9196577072143555
  },
  "rejections": {
   "G1_firewall": 0,
@@ -76,101 +100,49 @@
  },
  "tallies": {
   "scanned_m2": 64000000.0,
-  "firewall_m2": 1900.0,
+  "firewall_m2": 0.0,
   "steep_m2": 0.0,
-  "low_evidence_m2": 63996900.0,
-  "candidate_m2": 1200.0,
-  "survivor_m2": 1100.0
+  "low_evidence_m2": 63999700.0,
+  "candidate_m2": 300.0,
+  "survivor_m2": 0
  },
- "survivorCount": 1,
- "candidateCount": 2,
+ "survivorCount": 0,
+ "candidateCount": 1,
  "candidates": [
   {
    "id": 1,
-   "lat": 26.355637,
-   "lon": 70.282277,
-   "areaM2": 1100.0,
-   "pixels": 11,
+   "lat": 26.355727,
+   "lon": 70.282278,
+   "areaM2": 300.0,
+   "pixels": 3,
    "bboxAspect": 1.0,
-   "lengthM": 40.0,
-   "zAll": 7.31,
-   "zVV": 5.52,
-   "zVH": 5.04,
-   "zCPR": -0.53,
-   "dVVdB": 10.15,
-   "dVHdB": 8.41,
-   "dCPRdB": -1.74,
-   "snrT1dB": -0.66,
-   "noveltyZ": 1.2,
+   "lengthM": 20.0,
+   "zAll": 6.26,
+   "zVV": 6.43,
+   "zVH": 4.57,
+   "zCPR": -1.63,
+   "dVVdB": 15.57,
+   "dVHdB": 9.96,
+   "dCPRdB": -5.6,
+   "snrT1dB": 2.04,
+   "noveltyZ": 0.44,
+   "epochZ": [
+    0.0,
+    0.44,
+    0.43,
+    0.61,
+    3.39,
+    6.26
+   ],
    "rowCol": [
-    334,
+    333,
     721
    ],
    "bboxRC": [
-    332,
-    335,
-    720,
-    723
-   ],
-   "gates": {
-    "G1_firewall": true,
-    "G2_ndwi": true,
-    "G3_ndsi": true,
-    "G4_slope": true,
-    "G5_snr": true,
-    "G6_morphology": true,
-    "G7_novelty": true
-   },
-   "metrics": {
-    "wcFirewallFrac": 0.0,
-    "ndwiFrac": 0.0,
-    "ndsiFrac": 0.0,
-    "slopeFrac": 0.0,
-    "snrT1dB": -0.66,
-    "noveltyZ": 1.2,
-    "dualPolMin": 5.04
-   },
-   "rejected": false,
-   "reasons": [],
-   "panels": [
-    "data/panels/thar_agri_expansion_f0001/sar_t0.png",
-    "data/panels/thar_agri_expansion_f0001/sar_t1.png",
-    "data/panels/thar_agri_expansion_f0001/dz_heat.png",
-    "data/panels/thar_agri_expansion_f0001/opt_t1.png",
-    "data/panels/thar_agri_expansion_f0001/opt_t0.png"
-   ],
-   "panelVoids": [],
-   "cropsCenterRC": [
+    333,
     334,
-    721
-   ]
-  },
-  {
-   "id": 2,
-   "lat": 26.355639,
-   "lon": 70.282077,
-   "areaM2": 100.0,
-   "pixels": 1,
-   "bboxAspect": 1.0,
-   "lengthM": 10.0,
-   "zAll": 6.51,
-   "zVV": 5.06,
-   "zVH": 4.35,
-   "zCPR": -0.67,
-   "dVVdB": 9.32,
-   "dVHdB": 7.22,
-   "dCPRdB": -2.11,
-   "snrT1dB": -5.95,
-   "noveltyZ": 0.32,
-   "rowCol": [
-    334,
-    719
-   ],
-   "bboxRC": [
-    334,
-    334,
-    719,
-    719
+    721,
+    722
    ],
    "gates": {
     "G1_firewall": true,
@@ -183,16 +155,16 @@
    },
    "metrics": {
     "wcFirewallFrac": 0.0,
-    "ndwiFrac": 0.0,
-    "ndsiFrac": 0.0,
+    "ndwiFrac": null,
+    "ndsiFrac": null,
     "slopeFrac": 0.0,
-    "snrT1dB": -5.95,
-    "noveltyZ": 0.32,
-    "dualPolMin": 4.35
+    "snrT1dB": 2.04,
+    "noveltyZ": 0.44,
+    "dualPolMin": 4.57
    },
    "rejected": true,
    "reasons": [
-    "area=100m2 ar=1.0 len=10m"
+    "area=300m2 ar=1.0 len=20m"
    ]
   }
  ],

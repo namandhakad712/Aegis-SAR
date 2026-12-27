@@ -3,53 +3,21 @@
  "protocol": "prosecutor must see it; skeptic must fail to reject it",
  "results": [
   {
-   "id": 2,
-   "caseId": "nathu_la_f0002",
+   "id": 7,
+   "caseId": "nathu_la_f0007",
    "prosecutor": {
     "verdict": "PROSECUTOR_VISIBLE",
-    "quote": "A bright, compact hard-surface signature appears at the marked patch center in the T1 radar (2020-11-10) that is absent in the T0 image (2020-12-21 shows only speckled bare/vegetated terrain there), and the Sentinel-2 optical AFTER frame confirms a pale, disturbed-earth/clearing patch at the same spot \u2014 consistent with new construction-related earthworks or a structure at that location.",
-    "model": "glm-5.3-flash"
-   },
-   "skeptic": {
-    "verdict": "SKEPTIC_REJECTED",
-    "quote": "The Sentinel-2 AFTER frame shows fresh snow patches blanketing the higher slopes across the window, so the T1 double-bounce hotspot sits exactly on a high-relief ridge face where a seasonal snowline shift (or accompanying layover on that bright snow-dusted slope) plausibly flips the radar return \u2014 the delta-Z red anomaly follows the terrain grain rather than any man-made footprint.",
-    "model": "glm-5.3-flash"
-   },
-   "verified": false,
-   "hadOptical": true
-  },
-  {
-   "id": 3,
-   "caseId": "nathu_la_f0003",
-   "prosecutor": {
-    "verdict": "PROSECUTOR_VISIBLE",
-    "quote": "At the flagged patch just above the yellow marker, a small bright (radar-backscatter-increasing) blob appears in the T1 radar that is absent at T0, and the Sentinel-2 AFTER image shows a new lighter/hard-surface tone at the same spot \u2014 consistent with a new structure or cleared hard surface at that hillside location.",
-    "model": "glm-5.3-flash"
-   },
-   "skeptic": {
-    "verdict": "SKEPTIC_REJECTED",
-    "quote": "Seasonal snow-state change: the T0 image (2020-12-21) shows a coherent bright double-bounce patch absent in T1 (2020-11-10), exactly where the delta-Z heatmap flags red, and the Sentinel-2 optical (2020-11-10) shows a high-relief mountain landscape with visible snow patches on adjacent peaks \u2014 consistent with an early-December snowfall/snowline drop raising backscatter, not a structural change.",
-    "model": "glm-5.3-flash"
-   },
-   "verified": false,
-   "hadOptical": true
-  },
-  {
-   "id": 6,
-   "caseId": "nathu_la_f0006",
-   "prosecutor": {
-    "verdict": "PROSECUTOR_UNCLEAR",
-    "quote": "The flagged patch shows only a subtle brightening in the T1 radar with no clear new structure, road, or hard surface distinguishable at 10 m resolution, and the optical context shows only diffuse orange disturbance signatures rather than a geographically specific construction footprint. Without a discrete, visible change in shape or texture at the marker location, the evidence is not sufficient to",
+    "quote": "A new bright radar return (yellow blob) appears in the T5 image at the flagged point, centered on the yellow marker near the valley floor \u2014 absent at T0 \u2014 indicating a new hard surface or structure, though the low-resolution optical mosaics show no clearly discernible corresponding change.",
     "model": "glm-5.3-flash"
    },
    "skeptic": {
     "verdict": "SKEPTIC_CANNOT_REJECT",
-    "quote": "The delta-Z heatmap shows coherent, spatially clustered double-bounce gains (not isolated speckle), and the Sentinel-2 optical confirms bright reflective patches at the same locations, indicating a real surface change such as moisture/water-state transition in the low-lying terrain rather than layover or snow effects.",
+    "quote": "The optical mosaics show no snow cover or water/moisture difference between epochs, no agricultural field boundaries or channel migration are visible, and the change dot sits on a dark, textured radar background with no coherent ridge geometry that would produce layover/shadow \u2014 so I cannot name a concrete pixel-evidenced natural mechanism to reject it.",
     "model": "glm-5.3-flash"
    },
-   "verified": false,
+   "verified": true,
    "hadOptical": true
   }
  ],
- "verifiedCount": 0
+ "verifiedCount": 1
 }

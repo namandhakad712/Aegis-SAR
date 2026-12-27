@@ -6,7 +6,7 @@
  * hashes. Absent / invalid feeds surface honestly — nothing is invented.
  */
 
-export const TELEMETRY_SCHEMA = 'aegis.telemetry/1.0';
+export const TELEMETRY_SCHEMAS = ['aegis.telemetry/1.0', 'aegis.telemetry/2.0'] as const;
 
 export interface TelemetryTotals {
   aoisWatched: number;
@@ -46,6 +46,30 @@ export interface NCPanel {
   epochs: string[];
 }
 
+/** v2 — one parallel finder-worker row for the Swarm Matrix. */
+export interface WorkerRow {
+  id: string;
+  name: string;
+  aois: string[];
+  scannedM2: number;
+  epochsRendered: number;
+  candidates: number;
+  tried: number;
+  skepticRejected: number;
+  verified: number;
+  lastRunUtc: string;
+}
+
+/** v2 — skeptic-rejected confounder WITH visual proof imagery. */
+export interface ConfounderCard {
+  caseId: string;
+  aoi: string;
+  title: string;
+  img: string;
+  reasons: string[];
+  zAll: number;
+}
+
 export interface Telemetry {
   schema: string;
   generatedUtc: string;
@@ -53,6 +77,8 @@ export interface Telemetry {
   treemap: TreemapCell[];
   ledger: LedgerRun[];
   negativeControls: NCPanel[];
+  workers?: WorkerRow[];
+  confounderCards?: ConfounderCard[];
 }
 
 export type TelemetryStatus = 'ok' | 'invalid';
@@ -81,8 +107,8 @@ function strArr(v: unknown): string[] {
 
 function parseTelemetry(raw: unknown): Telemetry {
   if (!isRecord(raw)) throw new Error('telemetry must be a JSON object');
-  if (raw['schema'] !== TELEMETRY_SCHEMA) {
-    throw new Error(`schema must be ${TELEMETRY_SCHEMA}, got ${String(raw['schema'])}`);
+  if (!TELEMETRY_SCHEMAS.includes(raw['schema'] as (typeof TELEMETRY_SCHEMAS)[number])) {
+    throw new Error(`schema must be one of ${TELEMETRY_SCHEMAS.join(', ')}, got ${String(raw['schema'])}`);
   }
   const totalsRaw = isRecord(raw['totals']) ? raw['totals'] : {};
   const treemap = Array.isArray(raw['treemap'])
@@ -129,8 +155,38 @@ function parseTelemetry(raw: unknown): Telemetry {
         };
       })
     : [];
+  const workers = Array.isArray(raw['workers'])
+    ? raw['workers'].map((w, i) => {
+        if (!isRecord(w)) throw new Error(`workers[${i}] must be an object`);
+        return {
+          id: str(w['id']),
+          name: str(w['name']),
+          aois: strArr(w['aois']),
+          scannedM2: num(w['scannedM2']),
+          epochsRendered: num(w['epochsRendered']),
+          candidates: num(w['candidates']),
+          tried: num(w['tried']),
+          skepticRejected: num(w['skepticRejected']),
+          verified: num(w['verified']),
+          lastRunUtc: str(w['lastRunUtc']),
+        };
+      })
+    : undefined;
+  const cards = Array.isArray(raw['confounderCards'])
+    ? raw['confounderCards'].map((c, i) => {
+        if (!isRecord(c)) throw new Error(`confounderCards[${i}] must be an object`);
+        return {
+          caseId: str(c['caseId']),
+          aoi: str(c['aoi']),
+          title: str(c['title']),
+          img: str(c['img']),
+          reasons: strArr(c['reasons']),
+          zAll: num(c['zAll']),
+        };
+      })
+    : undefined;
   return {
-    schema: TELEMETRY_SCHEMA,
+    schema: TELEMETRY_SCHEMAS[1],
     generatedUtc: str(raw['generatedUtc']),
     totals: {
       aoisWatched: num(totalsRaw['aoisWatched']),
@@ -143,6 +199,8 @@ function parseTelemetry(raw: unknown): Telemetry {
     treemap,
     ledger,
     negativeControls: ncs,
+    workers,
+    confounderCards: cards,
   };
 }
 

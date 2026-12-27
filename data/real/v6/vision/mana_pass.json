@@ -1,0 +1,39 @@
+{
+ "aoi": "mana_pass",
+ "protocol": "prosecutor must see it; skeptic must fail to reject it",
+ "results": [
+  {
+   "id": 25,
+   "caseId": "mana_pass_f0025",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "At the flagged marker, the T5 radar (2026-12-25) shows a prominent new bright, rough-textured hard-surface/earthwork patch adjacent to a dark linear feature that was absent in the smooth T0 (2025-08-29) radar, matching the crimson-amber cumulative heatmap blob east of the marker; the optical mosaic corroborates with new dark linear/area structure appearing by T5.",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The X-ray heatmap shows a coherent, elongated NW\u2013SE radar change structure that does not match any visible ridge layover/shadow geometry in the SAR frames, and the optical mosaics are mostly cloud-obscured with no visible snow, water-body boundary, field pattern, or channel migration at the marker to attribute it to. With no pixel evidence for a specific natural mechanism, the candidate stands.",
+    "model": "glm-5.3-flash"
+   },
+   "verified": true,
+   "hadOptical": true
+  },
+  {
+   "id": 18,
+   "caseId": "mana_pass_f0018",
+   "prosecutor": {
+    "verdict": "PROSECUTOR_VISIBLE",
+    "quote": "The X-ray heatmap shows a concentrated crimson/amber change blob centered at the flagged marker, expanding over what was dark (vegetated/slope) terrain at T0, and the T5 radar shows brightened, rougher backscatter there consistent with new hard surface or earthworks. Optical mosaics are largely cloud-obscured, but the radar-plus-heatmap co-location pins a ~1200 m\u00b2 construction-grade disturbance at",
+    "model": "glm-5.3-flash"
+   },
+   "skeptic": {
+    "verdict": "SKEPTIC_CANNOT_REJECT",
+    "quote": "The T5 radar frame shows broad brightening consistent with a real surface change, but I cannot point to a visible ridge causing layover, a water/tidal boundary, agricultural field geometry, or snow in either optical mosaic (both appear nearly featureless white/hazy), so no specific natural mechanism is supportable from these pixels. Absent concrete pixel evidence, the coherent heatmap structure st",
+    "model": "glm-5.3-flash"
+   },
+   "verified": true,
+   "hadOptical": true
+  }
+ ],
+ "verifiedCount": 2
+}
